@@ -1,0 +1,26 @@
+@import '@fontsource/noto-serif-sc/500.css';
+@import '@fontsource/noto-serif-sc/700.css';
+@import '@fontsource/noto-serif-sc/900.css';
+@import '@fontsource/noto-sans-sc/400.css';
+@import '@fontsource/noto-sans-sc/500.css';
+@import '@fontsource/noto-sans-sc/700.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #050608;
+  color: #f4f1ea;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --font-serif: 'Noto Serif SC', 'STZhongsongLocal', 'STZhongsong', 'SimSun', serif;
+  --font-sans: 'Noto Sans SC', 'NotoSansSCLocal', 'Microsoft YaHei', sans-serif;
+}

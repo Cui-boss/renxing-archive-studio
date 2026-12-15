@@ -1,0 +1,856 @@
+import React, { useEffect, useState } from 'react';
+import { AbsoluteFill, continueRender, delayRender, staticFile } from 'remotion';
+import '../styles/fonts.css';
+
+export type CoverMotif =
+  | 'moon_window'
+  | 'glowing_eyes'
+  | 'lamp_table'
+  | 'cards_gold'
+  | 'crowd_ignite'
+  | 'book_glow';
+
+export interface DouyinCoverProps {
+  series?: string;
+  episode?: string;
+  tag?: string;
+  title?: string;
+  enTitle?: string;
+  hookPrefix?: string;
+  hookHighlight?: string;
+  watermark?: string;
+  motif?: CoverMotif;
+  accent?: 'gold' | 'crimson' | 'ice';
+  layout?: 'vertical34' | 'horizontal169';
+}
+
+/**
+ * Dynamic Font Gate for ANY user-supplied Chinese cover text
+ * Guarantees 100% zero Chinese garbling / missing glyphs even when generating new episodes.
+ */
+const DynamicFontGate: React.FC<{ corpus: string; children: React.ReactNode }> = ({
+  corpus,
+  children,
+}) => {
+  const [handle] = useState(() => delayRender('Loading cover Chinese fonts'));
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        await Promise.allSettled([
+          document.fonts.load('500 32px "Noto Serif SC"', corpus),
+          document.fonts.load('700 64px "Noto Serif SC"', corpus),
+          document.fonts.load('900 110px "Noto Serif SC"', corpus),
+          document.fonts.load('400 28px "Noto Sans SC"', corpus),
+          document.fonts.load('600 36px "Noto Sans SC"', corpus),
+          document.fonts.load('700 42px "Noto Sans SC"', corpus),
+        ]);
+        await document.fonts.ready;
+      } finally {
+        if (!cancelled) {
+          setReady(true);
+          continueRender(handle);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [corpus, handle]);
+
+  return (
+    <>
+      <div
+        aria-hidden
+        style={{
+          position: 'absolute',
+          left: -9999,
+          top: -9999,
+          opacity: 0.001,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 500 }}>{corpus}</span>
+        <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 700 }}>{corpus}</span>
+        <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 900 }}>{corpus}</span>
+        <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 500 }}>{corpus}</span>
+        <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{corpus}</span>
+      </div>
+      {ready ? children : null}
+    </>
+  );
+};
+
+/**
+ * 6 Built-in Signature @十月Archive Dark-Gold Visual Vignettes
+ * Keeps the entire Douyin profile grid unmistakably cohesive while giving each video its own iconic illustration.
+ */
+const CoverMotifArtwork: React.FC<{
+  motif: CoverMotif;
+  accentHex: string;
+  accentSoft: string;
+  width: number;
+  height: number;
+}> = ({ motif, accentHex, accentSoft, width, height }) => {
+  const uid = `m-${motif}`;
+  return (
+    <svg width={width} height={height} viewBox="0 0 640 420" style={{ display: 'block' }}>
+      <defs>
+        <radialGradient id={`${uid}-glow`} cx="50%" cy="46%" r="54%">
+          <stop offset="0%" stopColor={accentHex} stopOpacity="0.44" />
+          <stop offset="55%" stopColor={accentSoft} stopOpacity="0.14" />
+          <stop offset="100%" stopColor={accentSoft} stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#9c5414" />
+          <stop offset="56%" stopColor="#e4912a" />
+          <stop offset="100%" stopColor="#ffd578" />
+        </linearGradient>
+        <filter id={`${uid}-blur`} x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="8" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {/* Ambient radial light backdrop */}
+      <ellipse cx="320" cy="195" rx="285" ry="185" fill={`url(#${uid}-glow)`} />
+
+      {/* Fine golden dust particles */}
+      {[
+        [105, 86, 2.2],
+        [168, 145, 1.8],
+        [224, 62, 2.8],
+        [435, 78, 2.4],
+        [512, 134, 1.9],
+        [545, 224, 2.5],
+        [130, 265, 2.1],
+        [478, 282, 2.6],
+        [312, 48, 2.0],
+        [380, 112, 1.6],
+      ].map(([x, y, r], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill={accentHex} opacity={0.45 + (i % 3) * 0.18} />
+      ))}
+
+      {motif === 'moon_window' && (
+        <g>
+          {/* Warm amber moonlight window */}
+          <rect x="176" y="34" width="288" height="252" rx="4" fill={`url(#${uid}-sky)`} />
+          {/* Crescent moon */}
+          <path
+            d="M 254 84 A 18 18 0 1 0 261 114 A 14 14 0 1 1 254 84 Z"
+            fill="#fff9ec"
+            opacity="0.95"
+          />
+          {/* Window mullions */}
+          <rect x="176" y="34" width="288" height="252" fill="none" stroke="#0d0b08" strokeWidth="12" />
+          <rect x="315" y="34" width="10" height="252" fill="#0d0b08" />
+          <rect x="176" y="160" width="288" height="10" fill="#0d0b08" />
+          <rect x="162" y="284" width="316" height="10" fill="#120f0b" />
+          {/* Volumetric beam */}
+          <polygon points="176,294 464,294 565,410 75,410" fill={accentHex} opacity="0.16" />
+          {/* Sculpted front silhouette with golden rim ONLY on head & shoulders */}
+          <path
+            d="M 225 415 C 228 335 250 305 292 292 L 302 280 C 288 265 282 242 284 218 C 286 186 302 170 320 170 C 338 170 354 186 356 218 C 358 242 352 265 338 280 L 348 292 C 390 305 412 335 415 415 Z"
+            fill="#090806"
+          />
+          <path
+            d="M 226 392 C 229 334 250 305 292 292 L 302 280 C 288 265 282 242 284 218 C 286 186 302 170 320 170 C 338 170 354 186 356 218 C 358 242 352 265 338 280 L 348 292 C 390 305 411 334 414 392"
+            fill="none"
+            stroke={accentHex}
+            strokeWidth="2.8"
+            strokeOpacity="0.84"
+          />
+          {/* Subtle floating warm chat cards */}
+          <rect x="82" y="102" width="76" height="26" rx="8" fill="#1e160a" stroke={accentHex} strokeOpacity="0.65" strokeWidth="1.2" />
+          <rect x="486" y="138" width="84" height="26" rx="8" fill="#1e160a" stroke={accentHex} strokeOpacity="0.65" strokeWidth="1.2" />
+          <rect x="470" y="76" width="66" height="22" rx="7" fill="#1e160a" stroke={accentHex} strokeOpacity="0.45" strokeWidth="1" />
+        </g>
+      )}
+
+      {motif === 'glowing_eyes' && (
+        <g>
+          {/* Subtle venetian blinds behind */}
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <rect
+              key={i}
+              x="95"
+              y={66 + i * 26}
+              width="450"
+              height="10"
+              rx="2"
+              fill={accentHex}
+              opacity={0.22 - i * 0.02}
+            />
+          ))}
+          {/* Shoulders & Headphones */}
+          <path
+            d="M 162 415 L 166 320 C 170 250 218 214 278 202 L 288 184 L 352 184 L 362 202 C 422 214 470 250 474 320 L 478 415 Z"
+            fill="#0d0c0b"
+            stroke={accentHex}
+            strokeOpacity="0.58"
+            strokeWidth="2.4"
+          />
+          <path d="M 244 128 C 244 48 396 48 396 128" fill="none" stroke="#181614" strokeWidth="13" />
+          <path d="M 244 128 C 244 48 396 48 396 128" fill="none" stroke={accentHex} strokeOpacity="0.55" strokeWidth="2" />
+          <rect x="234" y="108" width="22" height="54" rx="9" fill="#12100e" stroke={accentHex} strokeOpacity="0.5" strokeWidth="1.8" />
+          <rect x="384" y="108" width="22" height="54" rx="9" fill="#12100e" stroke={accentHex} strokeOpacity="0.5" strokeWidth="1.8" />
+          {/* Head */}
+          <path
+            d="M 258 126 C 258 72 286 58 320 58 C 354 58 382 72 382 126 C 382 174 364 214 320 216 C 276 214 258 174 258 126 Z"
+            fill="#100e0c"
+            stroke={accentHex}
+            strokeOpacity="0.7"
+            strokeWidth="2.2"
+          />
+          {/* Glowing Eyes */}
+          <g filter={`url(#${uid}-blur)`}>
+            <rect x="280" y="122" width="28" height="16" rx="3" fill={accentHex} />
+            <rect x="332" y="122" width="28" height="16" rx="3" fill={accentHex} />
+            <rect x="285" y="125" width="18" height="10" rx="2" fill="#fff7e2" opacity="0.72" />
+            <rect x="337" y="125" width="18" height="10" rx="2" fill="#fff7e2" opacity="0.72" />
+          </g>
+          {/* Glowing Chest Phone */}
+          <g transform="translate(320, 316) rotate(5)">
+            <rect x="-32" y="-56" width="64" height="112" rx="8" fill="#090807" stroke={accentHex} strokeWidth="2.4" />
+          </g>
+        </g>
+      )}
+
+      {motif === 'lamp_table' && (
+        <g>
+          {/* Overhead pendant lamp */}
+          <line x1="320" y1="0" x2="320" y2="74" stroke="#3a3328" strokeWidth="3" />
+          <path d="M 268 104 C 268 74 292 68 320 68 C 348 68 372 74 372 104 Z" fill="#181410" stroke={accentHex} strokeOpacity="0.6" strokeWidth="1.5" />
+          <ellipse cx="320" cy="105" rx="44" ry="7" fill={accentHex} filter={`url(#${uid}-blur)`} />
+          <polygon points="274,106 366,106 565,395 75,395" fill={accentHex} opacity="0.16" />
+          {/* Shared table */}
+          <rect x="112" y="346" width="416" height="10" rx="2" fill="#120f0b" />
+          <line x1="138" y1="347" x2="502" y2="347" stroke={accentHex} strokeOpacity="0.65" strokeWidth="2" />
+          {/* Two facing silhouettes */}
+          <path
+            d="M 164 410 L 160 326 C 160 288 182 268 206 260 L 214 246 C 200 236 196 214 202 194 C 209 174 234 166 250 176 C 264 184 268 202 264 218 L 270 227 L 262 232 L 260 242 C 256 252 248 256 236 256 L 236 268 C 252 278 262 296 266 318 L 302 326 L 302 338 L 252 340 L 248 410 Z"
+            fill="#0a0806"
+            stroke={accentHex}
+            strokeWidth="2.4"
+            strokeOpacity="0.82"
+          />
+          <g transform="translate(640, 0) scale(-1, 1)">
+            <path
+              d="M 164 410 L 160 326 C 160 288 182 268 206 260 L 214 246 C 200 236 196 214 202 194 C 209 174 234 166 250 176 C 264 184 268 202 264 218 L 270 227 L 262 232 L 260 242 C 256 252 248 256 236 256 L 236 268 C 252 278 262 296 266 318 L 302 326 L 302 338 L 252 340 L 248 410 Z"
+              fill="#0a0806"
+              stroke={accentHex}
+              strokeWidth="2.4"
+              strokeOpacity="0.82"
+            />
+          </g>
+          {/* Floating luminous bubbles (clear above right silhouette's head) */}
+          <rect x="330" y="138" width="114" height="28" rx="9" fill="#251a0b" stroke={accentHex} strokeWidth="1.4" />
+          <rect x="364" y="96" width="96" height="24" rx="8" fill="#1e1509" stroke={accentHex} strokeOpacity="0.65" strokeWidth="1.2" />
+        </g>
+      )}
+
+      {motif === 'cards_gold' && (
+        <g>
+          {/* Fanned 3 luxury black-gold cards */}
+          <g transform="translate(222, 224) rotate(-14)">
+            <rect x="-66" y="-102" width="132" height="204" rx="12" fill="#111012" stroke={accentHex} strokeOpacity="0.42" strokeWidth="1.8" />
+            <rect x="-56" y="-92" width="112" height="184" rx="8" fill="none" stroke={accentHex} strokeOpacity="0.22" strokeWidth="1" />
+          </g>
+          <g transform="translate(418, 224) rotate(14)">
+            <rect x="-66" y="-102" width="132" height="204" rx="12" fill="#111012" stroke={accentHex} strokeOpacity="0.42" strokeWidth="1.8" />
+            <rect x="-56" y="-92" width="112" height="184" rx="8" fill="none" stroke={accentHex} strokeOpacity="0.22" strokeWidth="1" />
+          </g>
+          <g transform="translate(320, 206)">
+            <rect x="-78" y="-120" width="156" height="240" rx="14" fill="#1c1409" stroke={accentHex} strokeWidth="2.8" filter={`url(#${uid}-blur)`} />
+            <rect x="-66" y="-108" width="132" height="216" rx="9" fill="#120d06" stroke={accentHex} strokeOpacity="0.65" strokeWidth="1.2" />
+            <circle cx="0" cy="0" r="36" fill="none" stroke={accentHex} strokeWidth="1.8" />
+            <path d="M 0 -22 C 8 -22 12 -16 11 -8 C 10 -2 6 2 6 6 L 11 22 L -11 22 L -6 6 C -6 2 -10 -2 -11 -8 C -12 -16 -8 -22 0 -22 Z" fill={accentHex} />
+          </g>
+        </g>
+      )}
+
+      {motif === 'crowd_ignite' && (
+        <g>
+          {[
+            { x: 145, y: 270, s: 0.56, lit: false },
+            { x: 495, y: 270, s: 0.56, lit: false },
+            { x: 228, y: 315, s: 0.7, lit: true },
+            { x: 412, y: 315, s: 0.7, lit: true },
+            { x: 320, y: 288, s: 0.86, lit: true },
+          ].map((p, idx) => {
+            const c = p.lit ? accentHex : '#79a8db';
+            return (
+              <g key={idx} transform={`translate(${p.x}, ${p.y}) scale(${p.s})`}>
+                <path
+                  d="M -92 160 L -88 58 C -84 14 -60 -12 -24 -20 L -18 -34 L 18 -34 L 24 -20 C 60 -12 84 14 88 58 L 92 160 Z"
+                  fill={p.lit ? '#1c1408' : '#0f141e'}
+                  stroke={c}
+                  strokeOpacity={p.lit ? 0.75 : 0.35}
+                  strokeWidth="2.5"
+                />
+                <path
+                  d="M -36 -84 C -36 -116 -18 -124 0 -124 C 18 -124 36 -116 36 -84 C 36 -54 24 -34 0 -33 C -24 -34 -36 -54 -36 -84 Z"
+                  fill={p.lit ? '#1f1609' : '#101520'}
+                  stroke={c}
+                  strokeOpacity={p.lit ? 0.85 : 0.4}
+                  strokeWidth="2.2"
+                />
+                <rect x="-22" y="-86" width="16" height="9" rx="2" fill={c} filter={`url(#${uid}-blur)`} />
+                <rect x="6" y="-86" width="16" height="9" rx="2" fill={c} filter={`url(#${uid}-blur)`} />
+              </g>
+            );
+          })}
+        </g>
+      )}
+
+      {motif === 'book_glow' && (
+        <g>
+          {/* Floating glowing open manuscript / tilted golden archive card */}
+          <g transform="translate(320, 212) rotate(-7)">
+            <rect x="-158" y="-116" width="316" height="232" rx="10" fill="#19140c" stroke={accentHex} strokeWidth="2.4" />
+            <rect x="-142" y="-100" width="284" height="200" rx="6" fill="none" stroke={accentHex} strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="-108" y1="-58" x2="108" y2="-58" stroke={accentHex} strokeOpacity="0.35" strokeWidth="7" strokeLinecap="round" />
+            <line x1="-108" y1="-30" x2="64" y2="-30" stroke={accentHex} strokeOpacity="0.25" strokeWidth="7" strokeLinecap="round" />
+            {/* Highlighted glowing gold strip */}
+            <rect x="-112" y="-2" width="224" height="32" rx="5" fill={accentHex} opacity="0.86" filter={`url(#${uid}-blur)`} />
+            <line x1="-94" y1="14" x2="88" y2="14" stroke="#181208" strokeWidth="6" strokeLinecap="round" />
+            <line x1="-108" y1="54" x2="96" y2="54" stroke={accentHex} strokeOpacity="0.28" strokeWidth="7" strokeLinecap="round" />
+            <line x1="-108" y1="78" x2="48" y2="78" stroke={accentHex} strokeOpacity="0.2" strokeWidth="7" strokeLinecap="round" />
+          </g>
+        </g>
+      )}
+
+    </svg>
+  );
+};
+
+/**
+ * UNIVERSAL DOUYIN PROFILE GRID COVER COMPONENT
+ * Supports:
+ *  - 'vertical34' (1080x1440): Gold-standard Douyin 3-column profile grid portrait cover
+ *  - 'horizontal169' (1920x1080): Horizontal cover for video intro / Bilibili / WeChat Channels
+ *
+ * Strictly engineered around Douyin mobile safe zones:
+ *  - Fixed vertical coordinates so every video aligns horizontally across the 3-column grid
+ *  - Bottom-left 170px cleared for Douyin ♡ likes counter
+ *  - Top-right corner cleared for Douyin 置顶 badge
+ *  - Massive high-contrast Songti title legible even at tiny 115px phone grid thumbnails
+ */
+export const DouyinCover: React.FC<DouyinCoverProps> = ({
+  series = '人性定律',
+  episode = '第 01 期',
+  tag = '社交破冰 · 反直觉',
+  title = '富兰克林效应',
+  enTitle = 'BEN FRANKLIN EFFECT',
+  hookPrefix = '想让人喜欢你，',
+  hookHighlight = '别急着讨好',
+  watermark = '人性档案 Archive',
+  motif = 'moon_window',
+  accent = 'gold',
+  layout = 'vertical34',
+}) => {
+  const palette =
+    accent === 'crimson'
+      ? {
+          main: '#ff6b6b',
+          bright: '#ffe4e1',
+          soft: '#b83232',
+          bgCenter: '#200e0f',
+          bgEdge: '#070506',
+        }
+      : accent === 'ice'
+      ? {
+          main: '#89c2f7',
+          bright: '#e8f4ff',
+          soft: '#3a6fa8',
+          bgCenter: '#0d1929',
+          bgEdge: '#05070c',
+        }
+      : {
+          main: '#f2bf5e',
+          bright: '#fff6de',
+          soft: '#b8761a',
+          bgCenter: '#241808',
+          bgEdge: '#060504',
+        };
+
+  const corpus = [
+    series,
+    episode,
+    tag,
+    title,
+    enTitle,
+    hookPrefix,
+    hookHighlight,
+    watermark,
+    '◆·✦',
+  ].join('');
+
+  // Dynamic font size so 4-char, 5-char, 6-char, or 7-char titles ALWAYS fit cleanly on ONE monumental line!
+  const len = title.length;
+  const verticalTitleSize = len <= 4 ? 148 : len === 5 ? 132 : len === 6 ? 116 : 100;
+  const horizTitleSize = len <= 4 ? 132 : len === 5 ? 118 : len === 6 ? 104 : 92;
+  const hookLen = (hookPrefix + hookHighlight).length;
+  const verticalHookSize = hookLen >= 14 ? 38 : 44;
+
+  if (layout === 'horizontal169') {
+    return (
+      <DynamicFontGate corpus={corpus}>
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(ellipse 76% 78% at 32% 48%, ${palette.bgCenter} 0%, ${palette.bgEdge} 78%)`,
+            overflow: 'hidden',
+          }}
+        >
+          {/* Film grain */}
+          <AbsoluteFill
+            style={{
+              backgroundImage: `url(${staticFile('grain.png')})`,
+              backgroundRepeat: 'repeat',
+              opacity: 0.045,
+              mixBlendMode: 'overlay',
+            }}
+          />
+
+          {/* Outer luxury black-gold double card frame */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 38,
+              borderRadius: 24,
+              border: `2px solid ${palette.main}88`,
+              boxShadow: `inset 0 0 80px ${palette.main}1a`,
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 52,
+              borderRadius: 16,
+              border: `1px solid ${palette.main}38`,
+            }}
+          />
+
+          {/* Left Visual Motif Stage (true alpha fade at bottom — zero box seam!) */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 96,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: 720,
+              display: 'flex',
+              justifyContent: 'center',
+              WebkitMaskImage:
+                'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 99%)',
+              maskImage:
+                'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 99%)',
+            }}
+          >
+            <CoverMotifArtwork
+              motif={motif}
+              accentHex={palette.main}
+              accentSoft={palette.soft}
+              width={700}
+              height={460}
+            />
+          </div>
+
+          {/* Right Typography Hierarchy */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 850,
+              right: 110,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+            }}
+          >
+            {/* Series + Episode top pill */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 16,
+                fontFamily: 'var(--font-serif)',
+                fontWeight: 700,
+                fontSize: 30,
+                letterSpacing: '0.18em',
+                color: palette.main,
+                marginBottom: 24,
+              }}
+            >
+              <span>{series}</span>
+              <span style={{ fontSize: 18 }}>◆</span>
+              <span style={{ color: '#e6dfd0' }}>{episode}</span>
+            </div>
+
+            {/* Monumental Title */}
+            <div
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontWeight: 900,
+                fontSize: horizTitleSize,
+                letterSpacing: '0.1em',
+                lineHeight: 1.15,
+                color: palette.bright,
+                textShadow: `0 0 44px ${palette.main}66, 0 6px 20px rgba(0,0,0,0.92)`,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {title}
+            </div>
+
+            {/* English subtitle + hairline */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 18,
+                marginTop: 22,
+                marginBottom: 38,
+                width: '100%',
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: 'Georgia, serif',
+                  fontSize: 24,
+                  letterSpacing: '0.24em',
+                  color: `${palette.main}cc`,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {enTitle}
+              </div>
+              <div
+                style={{
+                  flex: 1,
+                  height: 1.5,
+                  background: `linear-gradient(90deg, ${palette.main}88, transparent)`,
+                }}
+              />
+            </div>
+
+            {/* High-CTR Hook Sentence */}
+            <div
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontWeight: 700,
+                fontSize: 44,
+                letterSpacing: '0.07em',
+                color: '#ebe6dc',
+                padding: '16px 28px',
+                borderRadius: 12,
+                background: 'rgba(255, 200, 96, 0.08)',
+                borderLeft: `4px solid ${palette.main}`,
+              }}
+            >
+              <span>{hookPrefix}</span>
+              <span style={{ color: palette.main }}>{hookHighlight}</span>
+            </div>
+
+            {/* Bottom Tag & Watermark */}
+            <div
+              style={{
+                marginTop: 34,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 24,
+                fontFamily: 'var(--font-sans)',
+                fontSize: 22,
+                color: 'rgba(224,218,205,0.62)',
+                letterSpacing: '0.1em',
+              }}
+            >
+              <span>{tag}</span>
+              <span style={{ color: `${palette.main}66` }}>|</span>
+              <span style={{ fontFamily: 'var(--font-serif)' }}>{watermark}</span>
+            </div>
+          </div>
+        </AbsoluteFill>
+      </DynamicFontGate>
+    );
+  }
+
+  // DEFAULT: Vertical 3:4 Douyin Mobile Profile Grid Master Cover (1080 x 1440)
+  return (
+    <DynamicFontGate corpus={corpus}>
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse 92% 62% at 50% 34%, ${palette.bgCenter} 0%, #0d0a06 54%, ${palette.bgEdge} 100%)`,
+          overflow: 'hidden',
+        }}
+      >
+        {/* Subtle overhead golden light beam tying cover directly to video intro */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: -80,
+            transform: 'translateX(-50%)',
+            width: 560,
+            height: 760,
+            background: `linear-gradient(180deg, ${palette.main}36 0%, ${palette.main}14 55%, transparent 100%)`,
+            filter: 'blur(34px)',
+          }}
+        />
+
+        {/* Subtle organic film grain */}
+        <AbsoluteFill
+          style={{
+            backgroundImage: `url(${staticFile('grain.png')})`,
+            backgroundRepeat: 'repeat',
+            opacity: 0.045,
+            mixBlendMode: 'overlay',
+          }}
+        />
+
+        {/* Double Luxury Black-Gold Frame (creates iconic uniform bookshelf symmetry in 3-column grid!) */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 34,
+            borderRadius: 28,
+            border: `2.5px solid ${palette.main}99`,
+            boxShadow: `0 0 42px ${palette.main}26, inset 0 0 70px ${palette.main}14`,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 50,
+            borderRadius: 18,
+            border: `1px solid ${palette.main}42`,
+          }}
+        />
+
+        {/* Corner micro-diamond accents */}
+        {[
+          { left: 64, top: 64 },
+          { right: 64, top: 64 },
+          { left: 64, bottom: 64 },
+          { right: 64, bottom: 64 },
+        ].map((pos, idx) => (
+          <div
+            key={idx}
+            style={{
+              position: 'absolute',
+              ...pos,
+              width: 10,
+              height: 10,
+              background: palette.main,
+              transform: 'rotate(45deg)',
+              opacity: 0.65,
+            }}
+          />
+        ))}
+
+        {/* 1. FIXED-Y TOP SERIES HEADER BAR (aligns seamlessly across all 3 grid columns!) */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 94,
+            left: 86,
+            right: 86,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 18,
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 18,
+              fontFamily: 'var(--font-serif)',
+              fontWeight: 700,
+              fontSize: 36,
+              letterSpacing: '0.2em',
+              color: '#efe7d4',
+              textShadow: `0 0 22px ${palette.main}44`,
+            }}
+          >
+            <span>{series}</span>
+            <span style={{ color: palette.main, fontSize: 20 }}>◆</span>
+            <span style={{ color: palette.main }}>{episode}</span>
+          </div>
+
+          {/* Thin ornamental gold horizontal hairline */}
+          <div
+            style={{
+              width: '100%',
+              height: 1.5,
+              background: `linear-gradient(90deg, transparent 0%, ${palette.main}99 24%, ${palette.bright}cc 50%, ${palette.main}99 76%, transparent 100%)`,
+            }}
+          />
+        </div>
+
+        {/* 2. FIXED-Y UPPER-MIDDLE ICONIC VISUAL MOTIF STAGE (true alpha fade, zero seam) */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 192,
+            left: 0,
+            right: 0,
+            display: 'flex',
+            justifyContent: 'center',
+            WebkitMaskImage:
+              'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 99%)',
+            maskImage:
+              'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 99%)',
+          }}
+        >
+          <CoverMotifArtwork
+            motif={motif}
+            accentHex={palette.main}
+            accentSoft={palette.soft}
+            width={740}
+            height={485}
+          />
+        </div>
+
+        {/* 3. FIXED-Y CENTER-LOWER MONUMENTAL TITLE BLOCK (ultra-legible at small phone grid size!) */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 695,
+            left: 72,
+            right: 72,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+          }}
+        >
+          {/* Sleek Topic Pill Tag */}
+          <div
+            style={{
+              padding: '9px 28px',
+              borderRadius: 999,
+              border: `1.5px solid ${palette.main}88`,
+              background: 'rgba(20, 14, 6, 0.78)',
+              fontFamily: 'var(--font-sans)',
+              fontWeight: 600,
+              fontSize: 26,
+              letterSpacing: '0.16em',
+              color: palette.main,
+              marginBottom: 28,
+            }}
+          >
+            {tag}
+          </div>
+
+          {/* Giant Single-Line Embossed Songti Title inside FIXED-HEIGHT slot for Swiss-grid horizontal alignment! */}
+          <div
+            style={{
+              height: 168,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: 'var(--font-serif)',
+              fontWeight: 900,
+              fontSize: verticalTitleSize,
+              lineHeight: 1.08,
+              letterSpacing: '0.1em',
+              color: palette.bright,
+              textAlign: 'center',
+              textShadow: `0 0 48px ${palette.main}72, 0 6px 22px rgba(0,0,0,0.95)`,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {title}
+          </div>
+
+          {/* Ornamental divider + English Law Name (exact same Y across 4/5/6-char titles!) */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 18,
+              width: 680,
+              marginTop: 18,
+              marginBottom: 42,
+            }}
+          >
+            <div
+              style={{
+                flex: 1,
+                height: 1.5,
+                background: `linear-gradient(90deg, transparent, ${palette.main}aa)`,
+              }}
+            />
+            <div
+              style={{
+                fontFamily: 'Georgia, serif',
+                fontSize: 23,
+                letterSpacing: '0.22em',
+                color: `${palette.main}dd`,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {enTitle}
+            </div>
+            <div
+              style={{
+                flex: 1,
+                height: 1.5,
+                background: `linear-gradient(90deg, ${palette.main}aa, transparent)`,
+              }}
+            />
+          </div>
+
+          {/* 4. HIGH-CTR HOOK BANNER (exact same Y across all 3 columns, safely ABOVE bottom-left likes!) */}
+          <div
+            style={{
+              width: 820,
+              padding: '22px 32px',
+              borderRadius: 16,
+              background:
+                'linear-gradient(90deg, rgba(242,191,94,0.03) 0%, rgba(242,191,94,0.14) 50%, rgba(242,191,94,0.03) 100%)',
+              borderTop: `1px solid ${palette.main}44`,
+              borderBottom: `1px solid ${palette.main}44`,
+              textAlign: 'center',
+              fontFamily: 'var(--font-serif)',
+              fontWeight: 700,
+              fontSize: verticalHookSize,
+              letterSpacing: '0.07em',
+              lineHeight: 1.35,
+              color: '#f2ede3',
+              textShadow: '0 3px 14px rgba(0,0,0,0.95)',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <span>{hookPrefix}</span>
+            <span style={{ color: palette.main }}>{hookHighlight}</span>
+          </div>
+        </div>
+
+        {/* 5. BOTTOM SAFE ZONE (Bottom-left cleared for Douyin ♡ likes; Bottom-right holds quiet Archive stamp) */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 84,
+            right: 84,
+            fontFamily: 'var(--font-serif)',
+            fontWeight: 500,
+            fontSize: 24,
+            letterSpacing: '0.12em',
+            color: 'rgba(232, 224, 206, 0.48)',
+          }}
+        >
+          {watermark}
+        </div>
+      </AbsoluteFill>
+    </DynamicFontGate>
+  );
+};

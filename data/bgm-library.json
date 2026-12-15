@@ -1,0 +1,35 @@
+{
+  "updatedAt": "2026-12-15",
+  "note": "轮换规则：尽量避免连续 2 期使用同一首 BGM，降低老粉审美疲劳与抖音同质化限流风险。新增曲目运行 node scripts/register-bgm.cjs <音频路径> --id <id> --name \"<曲名>\" --clean true",
+  "tracks": [
+    {
+      "id": "ep4_classic_drop",
+      "name": "经典慢弦转高能电子Drop（第4期基准）",
+      "file": "assets/bgm/ep4_classic_drop.mp3",
+      "mood": "冷清慢板弦乐铺垫 → 18.15s高能电子House反转",
+      "isCleanInstrumental": false,
+      "durationSec": 69.03,
+      "durationFrames30fps": 2071,
+      "bpm": 133.33,
+      "dropSec": 18.1,
+      "dropFrame30fps": 543,
+      "strongAccentsSec": [
+        0,
+        3.2,
+        18.2,
+        22.75,
+        27.3,
+        32.75,
+        37.7,
+        42.7,
+        50.9,
+        58.4,
+        65.45
+      ],
+      "usedInEpisodes": [
+        1
+      ],
+      "notes": "提取自参考视频，含原片微弱底音；建议补充 4-6 首干净纯音乐轮换防抖音限流。"
+    }
+  ]
+}

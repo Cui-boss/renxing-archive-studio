@@ -1,0 +1,170 @@
+{
+  "account": {
+    "name": "人性档案 Archive",
+    "series": "人性定律",
+    "defaultOpeningMode": "2s_hook_then_cards",
+    "coverOutputs": ["3:4", "16:9"]
+  },
+  "published": [
+    {
+      "episode": 1,
+      "episodeLabel": "第 01 期",
+      "id": "ben-franklin-effect",
+      "title": "富兰克林效应",
+      "enTitle": "BEN FRANKLIN EFFECT",
+      "tag": "社交破冰 · 反直觉",
+      "publishedAt": "2026-12-15",
+      "bgmId": "ep4_classic_drop",
+      "openingMode": "cards_direct",
+      "verifiedSource": "本杰明·富兰克林自传（1791）；Jecker & Landy（1969）心理学实验证实",
+      "usedVisualMotifs": [
+        "moon_window",
+        "dark_phone_chat",
+        "glowing_eyes_blinds",
+        "crowd_ignite",
+        "manuscript_highlight",
+        "lamp_table"
+      ],
+      "coverMotif": "moon_window",
+      "episodeDir": "episodes/ep01_富兰克林效应"
+    }
+  ],
+  "backlog": [
+    {
+      "id": "thank-dont-sorry",
+      "title": "以谢代歉",
+      "enTitle": "THANK, DON'T SORRY",
+      "tag": "高情商 · 话术反转",
+      "summary": "迟到、添麻烦或发错消息时，别一直说“对不起我错了”，换成“谢谢你耐心等我 / 谢谢你帮我指出”，瞬间把对方的焦躁转化为被认可的成就感。",
+      "viralHook": "越卑微道歉越显得你理亏且提醒对方你犯了错；一句“谢谢”把对方抬上宽容高位，反直觉且立刻能照抄。",
+      "customVisualMetaphors": [
+        "冷蓝裂纹陶瓷杯在反复“对不起”中裂痕扩大 → 改口“谢谢”后裂纹流淌金缮暖金光修补完整",
+        "暗室失衡天平：左端沉重红石（愧疚与指责）瞬间切换为右端发光金羽（尊重与认可）",
+        "低头弯腰的卑微剪影切换为平视微笑、光束汇聚的并肩剪影"
+      ],
+      "verifiedSource": "社会心理学框架效应（Tversky & Kahneman, 1981）与正向情绪归因应用",
+      "suggestedCoverMotif": "lamp_table",
+      "status": "backlog",
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "stealing-thunder",
+      "title": "抢先自曝",
+      "enTitle": "STEALING THUNDER",
+      "tag": "危机化解 · 控场术",
+      "summary": "工作失误、面试短板或怕被对手抓把柄时，在别人揭穿之前由你自己主动、平静地先说出来，负面杀伤力会直接砍半，反而赢得坦诚高信任。",
+      "viralHook": "藏着掖着被揭发是“心虚欺骗”，自己先说破是“坦荡可控”，职场汇报与面试反杀刚需。",
+      "customVisualMetaphors": [
+        "暗室审讯台头顶刺眼红灯扫射 → 主角自己伸手拉亮头顶暖金聚光灯掌握主场",
+        "满屏射向主角的冷红利箭，在主角主动掀开暗牌化成的金色光盾前碎成漫天星尘",
+        "聚光灯下“被动挨打的阴影”反转成“手握遥控器的控场者”"
+      ],
+      "verifiedSource": "Williams, Bourgeois & Croyle（1993）· Journal of Applied Social Psychology",
+      "suggestedCoverMotif": "cards_gold",
+      "status": "backlog",
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "bystander-effect",
+      "title": "旁观者效应",
+      "enTitle": "BYSTANDER EFFECT",
+      "tag": "职场推进 · 求助术",
+      "summary": "在工作群里问“谁能帮忙看下”永远无人回应；一旦精准点名具体某一个人并给出小动作指令，推诿瞬间瓦解、效率翻倍。",
+      "viralHook": "扎心打工人痛点：群里发消息全员装死不是大家冷漠，是人越多“责任弥散”越严重。",
+      "customVisualMetaphors": [
+        "整栋深蓝摩天大楼上百扇亮窗，一声群发求救后灯光像多米诺骨牌接连熄灭",
+        "单束暖金探照灯精准锁定其中一扇窗，窗内瞬间灯火通明、门扉敞开",
+        "散落漂浮的“责任”光球被无数人互相推远 → 落进唯一指明者的掌心瞬间点亮"
+      ],
+      "verifiedSource": "Darley & Latané（1968）· Journal of Personality and Social Psychology",
+      "suggestedCoverMotif": "crowd_ignite",
+      "status": "backlog",
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "zeigarnik-effect",
+      "title": "蔡格尼克效应",
+      "enTitle": "ZEIGARNIK EFFECT",
+      "tag": "拿捏注意力 · 反拖延",
+      "summary": "大脑对“已经做完的事”转头就忘，却对“做到一半、差一点没收尾的事”念念不忘——既可用于聊天留悬念让人惦记，也能用“先做 2 分钟”治好重度拖延症。",
+      "viralHook": "一招两用：聊天怎么让人一直惦记你 + 为什么越完美收尾越容易被遗忘，极强收藏转发欲。",
+      "customVisualMetaphors": [
+        "暗黑空间中一面发光拼图画框，独缺最后一块闪烁的金色拼图，吸引视线死死锁定",
+        "反复卡在 99% 脉动发光的巨型环形进度条",
+        "紧闭黑门无人问津 vs 虚掩留出一道耀眼暖金光缝的门"
+      ],
+      "verifiedSource": "Bluma Zeigarnik（1927）· 柏林大学经典记忆心理学实验",
+      "suggestedCoverMotif": "book_glow",
+      "status": "backlog",
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "door-in-the-face",
+      "title": "留面子效应",
+      "enTitle": "DOOR-IN-THE-FACE",
+      "tag": "谈判博弈 · 提要求",
+      "summary": "直接提你想要的条件往往被一口回绝；先提一个明显偏高、大概率被拒的大要求，被拒后立刻“退一步”提出真正想要的小要求，对方出于互惠愧疚极易答应。",
+      "viralHook": "谈薪、砍价、借东西、向老板批预算全能用，极具“拿捏人心”的爽感。",
+      "customVisualMetaphors": [
+        "一扇高耸冰冷的厚重铁门轰然拍上拒绝 → 铁门旁顺势亮起一扇轻巧推开的暖金侧门",
+        "陡峭高墙（大要求）轰然倒塌，化作一条轻松迈过的三层暖金台阶（真实诉求）",
+        "双方心理筹码天平因“我让了一步”而触发自动回弹平衡"
+      ],
+      "verifiedSource": "Cialdini et al.（1975）· Journal of Personality and Social Psychology",
+      "suggestedCoverMotif": "cards_gold",
+      "status": "backlog",
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "peak-end-rule",
+      "title": "峰终定律",
+      "enTitle": "PEAK-END RULE",
+      "tag": "约会面试 · 记忆操控",
+      "summary": "人对一段经历的评价，根本不取决于全程平均分，而几乎全由“最惊艳的峰值瞬间”和“结束前最后 5 分钟的感受”决定。",
+      "viralHook": "解释了为什么“全程老实巴交却没被记住”vs“开头平淡但结尾惊艳直接拿下”，情感+职场双杀。",
+      "customVisualMetaphors": [
+        "一条绵长暗淡的折线时间轴在冷雾中逐渐隐去，唯有最高峰顶点与终点落幕燃起两颗炽热金星",
+        "整排灰暗平庸的电影胶片格里，高潮帧与终幕帧骤然透出暖琥珀光晕",
+        "沙漏流尽瞬间，底部沉积的不是平淡灰沙而是发光金砂"
+      ],
+      "verifiedSource": "Daniel Kahneman et al.（1993）· Psychological Science",
+      "suggestedCoverMotif": "book_glow",
+      "status": "backlog",
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "spotlight-effect",
+      "title": "聚光灯效应",
+      "enTitle": "SPOTLIGHT EFFECT",
+      "tag": "治愈社恐 · 反内耗",
+      "summary": "你出一点小糗就觉得全世界都在嘲笑你、失眠复盘一整晚；实验证明，别人对你的关注度不到你以为的一半，大家脑子里只装着自己。",
+      "viralHook": "极强情绪治愈与共鸣，评论区天然高互动（“刚才走路绊了一下现在还脚趾抠地”）。",
+      "customVisualMetaphors": [
+        "孤单剪影站在暗黑舞台正中，头顶一束巨大灼热的冷白聚光灯把他烤得缩成一团",
+        "镜头急速拉远至上帝俯视视角——瞬间揭晓台下上百个观众每个人头顶都各自罩着一束只照向自己的聚光灯",
+        "头顶灼热冷光悄然散去，化作柔和自在的暖金色星空"
+      ],
+      "verifiedSource": "Gilovich, Medvec & Savitsky（2000）· Journal of Personality and Social Psychology",
+      "suggestedCoverMotif": "crowd_ignite",
+      "status": "backlog",
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "ikea-effect",
+      "title": "宜家效应",
+      "enTitle": "IKEA EFFECT",
+      "tag": "职场过稿 · 拿捏老板",
+      "summary": "你辛辛苦苦交出一份 100% 完美的方案，老板反手就挑刺否决；故意留出 10% 的空白请对方亲手提意见、改一笔，一旦融入他的劳动，他会拼命帮你保过。",
+      "viralHook": "打工人直呼救命的真实规律：人天生偏爱自己亲手参与组装过的东西，哪怕只拧了一颗螺丝。",
+      "customVisualMetaphors": [
+        "冰冷精致的完全密封黑盒被一只手漠然推开拒收",
+        "换上一套留出最后一枚缺口的精密机械齿轮阵 → 对方亲手嵌入发光金齿轮，整台装置轰鸣点亮运转",
+        "冷灰设计图纸在对方落笔勾画一笔后，整张蓝图染成璀璨暖金"
+      ],
+      "verifiedSource": "Norton, Mochon & Ariely（2012）· Journal of Consumer Psychology",
+      "suggestedCoverMotif": "lamp_table",
+      "status": "backlog",
+      "addedAt": "2026-12-15"
+    }
+  ]
+}

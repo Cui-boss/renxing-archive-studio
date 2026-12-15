@@ -1,0 +1,22 @@
+# Dependencies (always run `npm install` natively on each OS!)
+node_modules/
+
+# Rendered outputs & large media artifacts (keep Git fast & lightweight)
+out/
+*.mp4
+*.mov
+*.mkv
+
+# Intermediate uncompressed audio & copied system TTFs (rebuilt automatically)
+public/audio/*.wav
+public/audio/master_mix.*
+public/fonts/*.ttf
+public/fonts/*.TTF
+scripts/bgm_analysis.json
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.remotion/
