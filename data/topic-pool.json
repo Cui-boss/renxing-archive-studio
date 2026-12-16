@@ -27,6 +27,30 @@
       ],
       "coverMotif": "moon_window",
       "episodeDir": "episodes/ep01_富兰克林效应"
+    },
+    {
+      "episode": 2,
+      "episodeLabel": "第 02 期",
+      "id": "spotlight-effect",
+      "title": "聚光灯效应",
+      "enTitle": "SPOTLIGHT EFFECT",
+      "tag": "治愈社恐 · 反内耗",
+      "publishedAt": "2026-12-16",
+      "bgmId": "ep4_classic_drop",
+      "openingMode": "cards_direct",
+      "verifiedSource": "Gilovich, Medvec & Savitsky（2000）· Journal of Personality and Social Psychology（康奈尔大学 T 恤实验：46% 预估 vs 23% 实际）",
+      "usedVisualMotifs": [
+        "3d_golden_sand_cards",
+        "electric_gaze_profile_head",
+        "laser_x_slashed_archways",
+        "3d_spotlight_pillars_ocean",
+        "incandescent_prism_pedestal",
+        "neon_paper_plaque_and_lightning_split",
+        "skull_lightning_text_shatter",
+        "golden_portal_and_twin_profiles"
+      ],
+      "coverMotif": "crowd_ignite",
+      "episodeDir": "episodes/ep02_聚光灯效应"
     }
   ],
   "backlog": [
@@ -133,23 +157,6 @@
       "addedAt": "2026-12-15"
     },
     {
-      "id": "spotlight-effect",
-      "title": "聚光灯效应",
-      "enTitle": "SPOTLIGHT EFFECT",
-      "tag": "治愈社恐 · 反内耗",
-      "summary": "你出一点小糗就觉得全世界都在嘲笑你、失眠复盘一整晚；实验证明，别人对你的关注度不到你以为的一半，大家脑子里只装着自己。",
-      "viralHook": "极强情绪治愈与共鸣，评论区天然高互动（“刚才走路绊了一下现在还脚趾抠地”）。",
-      "customVisualMetaphors": [
-        "孤单剪影站在暗黑舞台正中，头顶一束巨大灼热的冷白聚光灯把他烤得缩成一团",
-        "镜头急速拉远至上帝俯视视角——瞬间揭晓台下上百个观众每个人头顶都各自罩着一束只照向自己的聚光灯",
-        "头顶灼热冷光悄然散去，化作柔和自在的暖金色星空"
-      ],
-      "verifiedSource": "Gilovich, Medvec & Savitsky（2000）· Journal of Personality and Social Psychology",
-      "suggestedCoverMotif": "crowd_ignite",
-      "status": "backlog",
-      "addedAt": "2026-12-15"
-    },
-    {
       "id": "ikea-effect",
       "title": "宜家效应",
       "enTitle": "IKEA EFFECT",
@@ -165,6 +172,40 @@
       "suggestedCoverMotif": "lamp_table",
       "status": "backlog",
       "addedAt": "2026-12-15"
+    },
+    {
+      "id": "pratfall-effect",
+      "title": "出丑效应",
+      "enTitle": "PRATFALL EFFECT",
+      "tag": "人设破冰 · 魅力反转",
+      "summary": "你拼命端着完美人设，反而让人觉得假、有距离感；在展现过硬实力后，偶尔露出一个无伤大雅的小失误（比如洒了杯咖啡、口误自嘲），亲和力与好感度反而暴涨。",
+      "viralHook": "颠覆“不能出糗”的社交焦虑：完美让人敬而远之，实力派的一点小破绽才让人瞬间上头；同时埋入关键前提“菜鸡出丑只会更减分”，天然引发评论区玩梗互动。",
+      "customVisualMetaphors": [
+        "暗黑展厅中一尊冰冷无瑕的冷蓝玻璃雕像被警戒线隔离，人群驻足却不敢靠近 → 表面溅落一滴暖金咖啡渍并裂开温柔光纹，警戒线瞬间消散、人群光点靠拢",
+        "高空悬吊的满分金色奖杯旁，一杯失手倾倒的咖啡在黑桌面上晕开成发光的琥珀涟漪",
+        "冰冷金属面具裂开一角，露出底下温润暖金的人性光晕（对比“空心纸杯翻倒直接碎裂”的边界警示）"
+      ],
+      "verifiedSource": "Aronson, Willerman & Floyd（1966）· Psychonomic Science（经典洒咖啡实验）",
+      "suggestedCoverMotif": "lamp_table",
+      "status": "backlog",
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "forbidden-fruit-reactance",
+      "title": "禁果效应",
+      "enTitle": "PSYCHOLOGICAL REACTANCE",
+      "tag": "反控制 · 逆反拿捏",
+      "summary": "你越死命催促、禁止或苦口婆心劝一个人“必须听我的”，他大脑越觉得自由被剥夺，本能跟你拧着干；反过来把选择权交还给他、甚至轻轻拉起边界，他反而主动靠拢。",
+      "viralHook": "情感催复、职场说服、亲子沟通全场景通杀！直击“越劝越不听、越禁越想看”的人性暗开关，极易引发共鸣转发。",
+      "customVisualMetaphors": [
+        "暗黑长廊里一扇挂着刺眼红字“严禁推开”的重锁铁门，门缝渗出诱人的暖金微光，无数视线与手掌本能伸向门把",
+        "冷蓝高压弹簧被上方重压越压越紧，积蓄刺目红光猛然反弹炸开 → 撤去重压改为暖金掌心托举，弹簧舒展归位",
+        "双岔光门对比：强行写着“只能走这边”的红色指示牌被一脚踢开，留白自由选择的金色通道主动被推开"
+      ],
+      "verifiedSource": "Jack W. Brehm（1966）· A Theory of Psychological Reactance；Pennebaker & Sanders（1976）实验证实",
+      "suggestedCoverMotif": "cards_gold",
+      "status": "backlog",
+      "addedAt": "2026-12-16"
     }
   ]
 }

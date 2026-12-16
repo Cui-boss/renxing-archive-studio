@@ -10,6 +10,7 @@ out/
 # Intermediate uncompressed audio & copied system TTFs (rebuilt automatically)
 public/audio/*.wav
 public/audio/master_mix.*
+public/audio/ep*_mix.*
 public/fonts/*.ttf
 public/fonts/*.TTF
 scripts/bgm_analysis.json

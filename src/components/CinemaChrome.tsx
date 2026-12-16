@@ -1,32 +1,65 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, staticFile, useCurrentFrame } from 'remotion';
-import { CITATIONS, DURATION_IN_FRAMES, SUBTITLES } from '../timeline';
+import {
+  CITATIONS,
+  CitationCue,
+  DURATION_IN_FRAMES,
+  SUBTITLES,
+  SubtitleCue,
+} from '../timeline';
+
+export interface CinemaChromeProps {
+  subtitles?: SubtitleCue[];
+  citations?: CitationCue[];
+  durationInFrames?: number;
+  seriesLabel?: string;
+  episodeLabel?: string;
+  badgeRevealFrame?: number;
+  watermark?: string;
+  subtitleFontSize?: number;
+  subtitleBottom?: number;
+}
 
 /**
- * Cinema-grade persistent overlay matching @十月Archive Ep4:
+ * Cinema-grade persistent overlay matching @人性档案 Archive:
  * - Fine film grain (eliminates 8-bit dark gradient banding)
  * - Soft dark vignette
  * - Top-left episode badge (after Intro)
  * - Top-center muted academic citation
  * - Top-right thin-framed Archive watermark
- * - Bottom centered Songti subtitles with gold/red emphasis
+ * - Bottom centered monumental Songti subtitles with gold/red emphasis
  */
-export const CinemaChrome: React.FC = () => {
+export const CinemaChrome: React.FC<CinemaChromeProps> = ({
+  subtitles = SUBTITLES,
+  citations = CITATIONS,
+  durationInFrames = DURATION_IN_FRAMES,
+  seriesLabel = '人性定律',
+  episodeLabel = '精选篇',
+  badgeRevealFrame = 116,
+  watermark = '人性档案 Archive',
+  subtitleFontSize = 46,
+  subtitleBottom = 58,
+}) => {
   const frame = useCurrentFrame();
 
-  const activeSub = SUBTITLES.find((s) => frame >= s.start && frame <= s.end);
-  const activeCite = CITATIONS.find((c) => frame >= c.start && frame <= c.end);
+  const activeSub = subtitles.find((s) => frame >= s.start && frame <= s.end);
+  const activeCite = citations.find((c) => frame >= c.start && frame <= c.end);
 
-  // Subtle top-left badge fades in after Card Intro (frame 120)
-  const topLeftOpacity = interpolate(frame, [116, 130], [0, 0.72], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  // Subtle top-left badge fades in after Card Intro
+  const topLeftOpacity = interpolate(
+    frame,
+    [badgeRevealFrame, badgeRevealFrame + 14],
+    [0, 0.72],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    }
+  );
 
   // Final gentle fade to black in last 12 frames
   const endFade = interpolate(
     frame,
-    [DURATION_IN_FRAMES - 14, DURATION_IN_FRAMES - 1],
+    [durationInFrames - 14, durationInFrames - 1],
     [0, 1],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
@@ -108,9 +141,9 @@ export const CinemaChrome: React.FC = () => {
             textShadow: '0 2px 10px rgba(0,0,0,0.85)',
           }}
         >
-          <span>人性定律</span>
+          <span>{seriesLabel}</span>
           <span style={{ color: '#d4a351', fontSize: 13 }}>◆</span>
-          <span>精选篇</span>
+          <span>{episodeLabel}</span>
         </div>
       )}
 
@@ -119,17 +152,21 @@ export const CinemaChrome: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 40,
-            left: 0,
-            right: 0,
+            top: 34,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            padding: '5px 20px',
+            borderRadius: 999,
+            background: 'rgba(6, 8, 12, 0.56)',
             textAlign: 'center',
-            opacity: citeOpacity,
+            opacity: Math.min(0.86, citeOpacity * 1.35),
             fontFamily: 'var(--font-serif)',
             fontWeight: 500,
             fontSize: 18,
             letterSpacing: '0.06em',
-            color: '#c9c6bd',
-            textShadow: '0 2px 10px rgba(0,0,0,0.9)',
+            color: '#e0dcd2',
+            textShadow: '0 2px 12px rgba(0,0,0,0.95)',
+            whiteSpace: 'nowrap',
           }}
         >
           {activeCite.text}
@@ -154,7 +191,7 @@ export const CinemaChrome: React.FC = () => {
           textShadow: '0 1px 6px rgba(0,0,0,0.7)',
         }}
       >
-        人性档案 Archive
+        {watermark}
       </div>
 
       {/* Bottom cinema subtitle bar */}
@@ -162,9 +199,9 @@ export const CinemaChrome: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            bottom: 58,
-            left: 80,
-            right: 80,
+            bottom: subtitleBottom,
+            left: 56,
+            right: 56,
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
@@ -175,33 +212,35 @@ export const CinemaChrome: React.FC = () => {
           <div
             style={{
               fontFamily: 'var(--font-serif)',
-              fontWeight: 700,
-              fontSize: 46,
-              lineHeight: 1.32,
+              fontWeight: subtitleFontSize >= 58 ? 900 : 700,
+              fontSize: subtitleFontSize,
+              lineHeight: 1.26,
               letterSpacing: '0.07em',
               textAlign: 'center',
-              padding: '6px 26px',
+              padding: subtitleFontSize >= 58 ? '4px 18px' : '6px 26px',
               borderRadius: 10,
               background:
-                'linear-gradient(90deg, rgba(5,6,9,0) 0%, rgba(5,6,9,0.52) 16%, rgba(5,6,9,0.52) 84%, rgba(5,6,9,0) 100%)',
+                subtitleFontSize >= 58
+                  ? 'radial-gradient(ellipse 80% 70% at 50% 55%, rgba(4,4,6,0.62) 0%, rgba(4,4,6,0) 100%)'
+                  : 'linear-gradient(90deg, rgba(5,6,9,0) 0%, rgba(5,6,9,0.52) 16%, rgba(5,6,9,0.52) 84%, rgba(5,6,9,0) 100%)',
               textShadow:
-                '0 3px 16px rgba(0,0,0,0.96), 0 1px 3px rgba(0,0,0,0.98)',
+                '0 4px 24px rgba(0,0,0,0.98), 0 2px 6px rgba(0,0,0,0.98), 0 0 18px rgba(255,228,176,0.22)',
               whiteSpace: 'pre',
             }}
           >
             {activeSub.segments.map((seg, i) => {
               const color =
                 seg.tone === 'gold'
-                  ? '#f6be58'
+                  ? '#ffd068'
                   : seg.tone === 'red'
-                  ? '#ff5f67'
-                  : '#f5f2eb';
+                  ? '#ff5f6a'
+                  : '#fff8eb';
               const glow =
                 seg.tone === 'gold'
-                  ? '0 0 22px rgba(246, 190, 88, 0.42), 0 3px 14px rgba(0,0,0,0.95)'
+                  ? '0 0 32px rgba(255, 196, 72, 0.62), 0 4px 18px rgba(0,0,0,0.98)'
                   : seg.tone === 'red'
-                  ? '0 0 20px rgba(255, 95, 103, 0.4), 0 3px 14px rgba(0,0,0,0.95)'
-                  : '0 3px 16px rgba(0,0,0,0.96)';
+                  ? '0 0 30px rgba(255, 78, 92, 0.58), 0 4px 18px rgba(0,0,0,0.98)'
+                  : '0 4px 22px rgba(0,0,0,0.98), 0 0 16px rgba(255,244,218,0.22)';
               return (
                 <span key={i} style={{ color, textShadow: glow }}>
                   {seg.text}

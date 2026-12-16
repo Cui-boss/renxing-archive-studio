@@ -1,6 +1,8 @@
 import React from 'react';
 import { Composition, Still } from 'remotion';
 import { MainVideo } from './MainVideo';
+import { Ep02Video } from './ep02/Ep02Video';
+import { EP02_DURATION_IN_FRAMES, EP02_FPS, EP02_HEIGHT, EP02_WIDTH } from './ep02/timeline';
 import { DouyinCover, DouyinCoverProps } from './components/DouyinCover';
 import { DouyinProfilePreview } from './components/DouyinProfilePreview';
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from './timeline';
@@ -29,6 +31,16 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
+        defaultProps={{ includeAudio: true }}
+      />
+
+      <Composition
+        id="Ep02SpotlightEffect"
+        component={Ep02Video}
+        durationInFrames={EP02_DURATION_IN_FRAMES}
+        fps={EP02_FPS}
+        width={EP02_WIDTH}
+        height={EP02_HEIGHT}
         defaultProps={{ includeAudio: true }}
       />
 
