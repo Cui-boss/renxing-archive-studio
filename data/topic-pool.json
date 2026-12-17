@@ -51,6 +51,31 @@
       ],
       "coverMotif": "crowd_ignite",
       "episodeDir": "episodes/ep02_聚光灯效应"
+    },
+    {
+      "episode": 3,
+      "episodeLabel": "第 03 期",
+      "id": "sunk-cost-fallacy",
+      "title": "沉没成本效应",
+      "enTitle": "SUNK COST FALLACY",
+      "tag": "及时止损 · 反内耗",
+      "publishedAt": "2026-12-17",
+      "bgmId": "ep4_classic_drop",
+      "openingMode": "cards_direct",
+      "verifiedSource": "Hal R. Arkes & Catherine Blumer（1985）· Organizational Behavior and Human Decision Processes（经典滑雪票实验：33/61 人即 54% 宁选 $100 较差旅程）",
+      "usedVisualMotifs": [
+        "water_horizon_black_gold_cards",
+        "abyssal_diver_iron_anchor_drag",
+        "sunken_chain_depth_plaques",
+        "razor_gold_chain_sever_buoyant_ascent",
+        "bottomless_leaking_hourglass",
+        "ski_ticket_brass_balance_scale_54pct",
+        "dual_hemisphere_zero_reset_ledger_dial",
+        "three_sober_glass_check_cards",
+        "split_dawn_shore_and_seabed_anchor_finale"
+      ],
+      "coverMotif": "anchor_dawn",
+      "episodeDir": "episodes/ep03_沉没成本效应"
     }
   ],
   "backlog": [
@@ -206,6 +231,23 @@
       "suggestedCoverMotif": "cards_gold",
       "status": "backlog",
       "addedAt": "2026-12-16"
+    },
+    {
+      "id": "barnum-effect",
+      "title": "巴纳姆效应",
+      "enTitle": "BARNUM EFFECT",
+      "tag": "反洗脑 · 识破话术",
+      "summary": "为什么算命先生、星座解析甚至渣男随口一句“你表面坚强其实内心很怕受伤”，就能让你瞬间沦陷觉得“他好懂我”？因为大脑天生会把放之四海而皆准的模糊废话，脑补成量身定制的专属密码。",
+      "viralHook": "极具冷峻拆穿爽感：既戳破“玄学/算命/星座”为什么总觉得准，也直接教人识别职场画饼和情感 PUA 的伪共情话术，强收藏与转发讨论欲。",
+      "customVisualMetaphors": [
+        "暗黑剧场里一张写着通用话术的烫金签文在聚光灯下复制成百份飘落 → 台下百个剪影各自捂住胸口，以为自己拿到的是唯一孤本",
+        "一面深海蓝暗金框万花筒铜镜：无论谁走近，镜中都自动折射出对方最渴望看见的暖金虚影",
+        "把“你很独立 / 又渴望被理解”两句反义废话拉成双轨天平，一秒戳破“正反都占、永远说对”的话术陷阱"
+      ],
+      "verifiedSource": "Bertram R. Forer（1949）· Journal of Abnormal and Social Psychology（经典人格测验 4.26/5 评分实验）",
+      "suggestedCoverMotif": "glowing_eyes",
+      "status": "backlog",
+      "addedAt": "2026-12-17"
     }
   ]
 }

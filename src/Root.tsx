@@ -3,6 +3,8 @@ import { Composition, Still } from 'remotion';
 import { MainVideo } from './MainVideo';
 import { Ep02Video } from './ep02/Ep02Video';
 import { EP02_DURATION_IN_FRAMES, EP02_FPS, EP02_HEIGHT, EP02_WIDTH } from './ep02/timeline';
+import { Ep03Video } from './ep03/Ep03Video';
+import { EP03_DURATION_IN_FRAMES, EP03_FPS, EP03_HEIGHT, EP03_WIDTH } from './ep03/timeline';
 import { DouyinCover, DouyinCoverProps } from './components/DouyinCover';
 import { DouyinProfilePreview } from './components/DouyinProfilePreview';
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from './timeline';
@@ -41,6 +43,16 @@ export const RemotionRoot: React.FC = () => {
         fps={EP02_FPS}
         width={EP02_WIDTH}
         height={EP02_HEIGHT}
+        defaultProps={{ includeAudio: true }}
+      />
+
+      <Composition
+        id="Ep03SunkCostFallacy"
+        component={Ep03Video}
+        durationInFrames={EP03_DURATION_IN_FRAMES}
+        fps={EP03_FPS}
+        width={EP03_WIDTH}
+        height={EP03_HEIGHT}
         defaultProps={{ includeAudio: true }}
       />
 

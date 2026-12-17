@@ -8,7 +8,8 @@ export type CoverMotif =
   | 'lamp_table'
   | 'cards_gold'
   | 'crowd_ignite'
-  | 'book_glow';
+  | 'book_glow'
+  | 'anchor_dawn';
 
 export interface DouyinCoverProps {
   series?: string;
@@ -322,6 +323,53 @@ const CoverMotifArtwork: React.FC<{
             <line x1="-108" y1="54" x2="96" y2="54" stroke={accentHex} strokeOpacity="0.28" strokeWidth="7" strokeLinecap="round" />
             <line x1="-108" y1="78" x2="48" y2="78" stroke={accentHex} strokeOpacity="0.2" strokeWidth="7" strokeLinecap="round" />
           </g>
+        </g>
+      )}
+
+      {motif === 'anchor_dawn' && (
+        <g>
+          {/* Radiant golden dawn sun half-risen above calm dark-gold sea horizon */}
+          <circle cx="320" cy="148" r="72" fill={accentHex} opacity="0.24" filter={`url(#${uid}-blur)`} />
+          <path d="M 262 148 A 58 58 0 0 1 378 148 Z" fill="#fff3cc" opacity="0.92" />
+          {/* Luminous horizon waterline & shimmering reflections */}
+          <line x1="78" y1="148" x2="562" y2="148" stroke={accentHex} strokeWidth="2.4" strokeOpacity="0.82" />
+          <line x1="210" y1="164" x2="430" y2="164" stroke={accentHex} strokeWidth="2" strokeOpacity="0.48" />
+          <line x1="248" y1="180" x2="392" y2="180" stroke={accentHex} strokeWidth="1.6" strokeOpacity="0.32" />
+          {/* Rising severed golden chain sparks floating upward toward light */}
+          <path
+            d="M 320 148 L 320 198"
+            stroke={accentHex}
+            strokeWidth="4.5"
+            strokeDasharray="10 9"
+            strokeLinecap="round"
+            strokeOpacity="0.85"
+          />
+          {/* Clean golden sever ring glimmer */}
+          <line x1="274" y1="208" x2="366" y2="208" stroke="#fff7df" strokeWidth="2.4" opacity="0.92" filter={`url(#${uid}-blur)`} />
+          {/* Heavy sculpted dark-gold iron anchor sinking cleanly beneath the horizon */}
+          <g transform="translate(320, 308) scale(0.76)">
+            <circle cx="0" cy="-102" r="20" fill="none" stroke={accentHex} strokeWidth="5" />
+            <rect x="-66" y="-68" width="132" height="16" rx="6" fill="#18120a" stroke={accentHex} strokeWidth="2.6" />
+            <path d="M -10 -82 L 10 -82 L 16 82 L -16 82 Z" fill="#16110a" stroke={accentHex} strokeWidth="2.4" />
+            <path
+              d="M -104 20 L -128 44 L -102 52 C -86 94 -48 118 0 122 C 48 118 86 94 102 52 L 128 44 L 104 20 L 82 38 C 68 74 38 92 0 94 C -38 92 -68 74 -82 38 Z"
+              fill="#140f08"
+              stroke={accentHex}
+              strokeWidth="3"
+              filter={`url(#${uid}-blur)`}
+            />
+          </g>
+          {/* Subtle rising buoyant bubbles flanking the anchor */}
+          {[
+            [218, 286, 6],
+            [246, 232, 4],
+            [412, 268, 5.5],
+            [388, 224, 3.8],
+            [274, 176, 3.2],
+            [368, 172, 3.6],
+          ].map(([bx, by, br], i) => (
+            <circle key={i} cx={bx} cy={by} r={br} fill="none" stroke={accentHex} strokeWidth="1.5" opacity="0.62" />
+          ))}
         </g>
       )}
 
