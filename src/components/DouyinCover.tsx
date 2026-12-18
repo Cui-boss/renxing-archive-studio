@@ -9,7 +9,8 @@ export type CoverMotif =
   | 'cards_gold'
   | 'crowd_ignite'
   | 'book_glow'
-  | 'anchor_dawn';
+  | 'anchor_dawn'
+  | 'elevator_doors';
 
 export interface DouyinCoverProps {
   series?: string;
@@ -370,6 +371,58 @@ const CoverMotifArtwork: React.FC<{
           ].map(([bx, by, br], i) => (
             <circle key={i} cx={bx} cy={by} r={br} fill="none" stroke={accentHex} strokeWidth="1.5" opacity="0.62" />
           ))}
+        </g>
+      )}
+
+      {motif === 'elevator_doors' && (
+        <g>
+          {/* Radiant golden corridor streaming outward from parting brushed-steel doors */}
+          <rect x="206" y="64" width="228" height="286" fill={`url(#${uid}-sky)`} opacity="0.88" />
+          {/* Architectural interior perspective lines */}
+          <line x1="236" y1="350" x2="296" y2="232" stroke="#fff6db" strokeOpacity="0.45" strokeWidth="1.8" />
+          <line x1="404" y1="350" x2="344" y2="232" stroke="#fff6db" strokeOpacity="0.45" strokeWidth="1.8" />
+          {/* Floor trapezoidal golden light spill */}
+          <polygon points="206,350 434,350 538,415 102,415" fill={accentHex} opacity="0.24" />
+          {/* Iconic subway yellow platform line across floor */}
+          <line x1="112" y1="380" x2="528" y2="380" stroke={accentHex} strokeWidth="3.5" strokeOpacity="0.68" strokeDasharray="16 10" />
+
+          {/* Left & Right Heavy Dark-Gold Brushed-Steel Sliding Doors Parted Wide */}
+          <rect x="116" y="64" width="114" height="286" fill="#0d0e13" stroke={accentHex} strokeOpacity="0.52" strokeWidth="2" />
+          <rect x="410" y="64" width="114" height="286" fill="#0d0e13" stroke={accentHex} strokeOpacity="0.52" strokeWidth="2" />
+          {/* Bright molten-gold leading door edges */}
+          <line x1="230" y1="64" x2="230" y2="350" stroke="#fff2ca" strokeWidth="3" filter={`url(#${uid}-blur)`} />
+          <line x1="410" y1="64" x2="410" y2="350" stroke="#fff2ca" strokeWidth="3" filter={`url(#${uid}-blur)`} />
+
+          {/* Heavy Outer Portal Frame + Minimalist Top Floor Display */}
+          <rect x="104" y="52" width="432" height="298" fill="none" stroke={accentHex} strokeOpacity="0.48" strokeWidth="3" />
+          <rect x="282" y="18" width="76" height="26" rx="5" fill="#0c0b09" stroke={accentHex} strokeOpacity="0.72" strokeWidth="1.5" />
+          <path d="M 310 31 L 330 31 M 323 25 L 330 31 L 323 37" fill="none" stroke={accentHex} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+
+          {/* Subtle yielded side silhouettes standing politely clear along door edges */}
+          <path
+            d="M 248 350 L 249 308 C 250 296 257 290 263 288 L 263 280 C 259 276 259 268 263 264 C 266 260 272 260 275 264 C 279 268 279 276 275 280 L 275 288 C 281 290 288 296 289 308 L 290 350 Z"
+            fill="#120d07"
+            opacity="0.76"
+          />
+          <path
+            d="M 350 350 L 351 308 C 352 296 359 290 365 288 L 365 280 C 361 276 361 268 365 264 C 368 260 374 260 377 264 C 381 268 381 276 377 280 L 377 288 C 383 290 390 296 391 308 L 392 350 Z"
+            fill="#120d07"
+            opacity="0.76"
+          />
+
+          {/* Centered Poised Trench-Coat Protagonist Striding Confidently Into the Golden Portal */}
+          <path
+            d="M 294 412 L 302 356 L 292 352 L 293 292 C 294 276 304 268 313 266 L 314 256 C 308 251 307 240 311 232 C 315 225 325 225 329 232 C 333 240 332 251 326 256 L 327 266 C 336 268 346 276 347 292 L 348 352 L 338 356 L 346 412 L 332 412 L 323 360 L 317 360 L 308 412 Z"
+            fill="#070605"
+          />
+          <path
+            d="M 293 318 L 293 292 C 294 276 304 268 313 266 L 314 256 C 308 251 307 240 311 232 C 315 225 325 225 329 232 C 333 240 332 251 326 256 L 327 266 C 336 268 346 276 347 292 L 347 318"
+            fill="none"
+            stroke="#ffe6a2"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </g>
       )}
 

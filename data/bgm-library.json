@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "note": "轮换规则：尽量避免连续 2 期使用同一首 BGM，降低老粉审美疲劳与抖音同质化限流风险。新增曲目运行 node scripts/register-bgm.cjs <音频路径> --id <id> --name \"<曲名>\" --clean true",
   "tracks": [
     {
@@ -29,7 +29,8 @@
       "usedInEpisodes": [
         1,
         2,
-        3
+        3,
+        4
       ],
       "notes": "提取自参考视频，含原片微弱底音；建议补充 4-6 首干净纯音乐轮换防抖音限流。"
     }

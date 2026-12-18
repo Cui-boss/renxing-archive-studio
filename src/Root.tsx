@@ -5,6 +5,8 @@ import { Ep02Video } from './ep02/Ep02Video';
 import { EP02_DURATION_IN_FRAMES, EP02_FPS, EP02_HEIGHT, EP02_WIDTH } from './ep02/timeline';
 import { Ep03Video } from './ep03/Ep03Video';
 import { EP03_DURATION_IN_FRAMES, EP03_FPS, EP03_HEIGHT, EP03_WIDTH } from './ep03/timeline';
+import { Ep04Video } from './ep04/Ep04Video';
+import { EP04_DURATION_IN_FRAMES, EP04_FPS, EP04_HEIGHT, EP04_WIDTH } from './ep04/timeline';
 import { DouyinCover, DouyinCoverProps } from './components/DouyinCover';
 import { DouyinProfilePreview } from './components/DouyinProfilePreview';
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from './timeline';
@@ -53,6 +55,16 @@ export const RemotionRoot: React.FC = () => {
         fps={EP03_FPS}
         width={EP03_WIDTH}
         height={EP03_HEIGHT}
+        defaultProps={{ includeAudio: true }}
+      />
+
+      <Composition
+        id="Ep04ElevatorSubwayTheory"
+        component={Ep04Video}
+        durationInFrames={EP04_DURATION_IN_FRAMES}
+        fps={EP04_FPS}
+        width={EP04_WIDTH}
+        height={EP04_HEIGHT}
         defaultProps={{ includeAudio: true }}
       />
 

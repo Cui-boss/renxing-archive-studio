@@ -76,6 +76,32 @@
       ],
       "coverMotif": "anchor_dawn",
       "episodeDir": "episodes/ep03_沉没成本效应"
+    },
+    {
+      "episode": 4,
+      "episodeLabel": "第 04 期",
+      "id": "elevator-subway-theory",
+      "title": "电梯地铁理论",
+      "enTitle": "ELEVATOR & SUBWAY THEORY",
+      "tag": "气场博弈 · 空间弹性",
+      "publishedAt": "2026-12-18",
+      "bgmId": "ep4_classic_drop",
+      "openingMode": "cards_direct",
+      "verifiedSource": "经典社会心理学现象 · 现状维持偏见（Status Quo Bias）与非言语空间博弈",
+      "usedVisualMotifs": [
+        "brushed_steel_elevator_hall_cards",
+        "front_elevator_doors_hesitant_recoil",
+        "overhead_subway_yellow_line_frozen_crowd",
+        "golden_door_seam_posture_straighten",
+        "overhead_moses_parting_golden_corridor",
+        "expanding_door_frame_elasticity_gauge",
+        "hesitant_ripple_vs_resolute_beam_wall",
+        "overhead_boardroom_head_seat_claim",
+        "crimson_compression_vs_golden_boundary_wall",
+        "wide_open_dawn_corridor_stride_finale"
+      ],
+      "coverMotif": "elevator_doors",
+      "episodeDir": "episodes/ep04_电梯地铁理论"
     }
   ],
   "backlog": [
