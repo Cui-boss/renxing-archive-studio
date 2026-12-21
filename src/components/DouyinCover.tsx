@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, staticFile } from 'remotion';
 import '../styles/fonts.css';
+import { buildGearPath } from '../ep05/components/ClockworkPrimitives';
 
 export type CoverMotif =
   | 'moon_window'
@@ -10,7 +11,8 @@ export type CoverMotif =
   | 'crowd_ignite'
   | 'book_glow'
   | 'anchor_dawn'
-  | 'elevator_doors';
+  | 'elevator_doors'
+  | 'clockwork_gear';
 
 export interface DouyinCoverProps {
   series?: string;
@@ -423,6 +425,52 @@ const CoverMotifArtwork: React.FC<{
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+        </g>
+      )}
+
+      {motif === 'clockwork_gear' && (
+        <g>
+          {/* Architectural drafting compass circles & crosshair hairlines */}
+          <circle cx="320" cy="222" r="172" fill="none" stroke={accentHex} strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="6 8" />
+          <circle cx="320" cy="222" r="134" fill="none" stroke={accentHex} strokeOpacity="0.34" strokeWidth="1.2" />
+          <line x1="88" y1="222" x2="552" y2="222" stroke={accentHex} strokeOpacity="0.16" strokeWidth="1" />
+          <line x1="320" y1="28" x2="320" y2="394" stroke={accentHex} strokeOpacity="0.16" strokeWidth="1" />
+
+          {/* Left & Right Flanking Machined Obsidian-Brass Gears (90% Ready!) */}
+          <g transform="translate(184, 242) rotate(14)">
+            <path d={buildGearPath(16, 94, 80)} fill="#15130f" stroke={accentHex} strokeOpacity="0.58" strokeWidth="2.2" />
+            <circle cx="0" cy="0" r="54" fill="none" stroke={accentHex} strokeOpacity="0.35" strokeWidth="1.5" />
+            <circle cx="0" cy="0" r="22" fill="#0d0b08" stroke={accentHex} strokeOpacity="0.72" strokeWidth="2" />
+          </g>
+          <g transform="translate(456, 242) rotate(-18)">
+            <path d={buildGearPath(16, 94, 80)} fill="#15130f" stroke={accentHex} strokeOpacity="0.58" strokeWidth="2.2" />
+            <circle cx="0" cy="0" r="54" fill="none" stroke={accentHex} strokeOpacity="0.35" strokeWidth="1.5" />
+            <circle cx="0" cy="0" r="22" fill="#0d0b08" stroke={accentHex} strokeOpacity="0.72" strokeWidth="2" />
+          </g>
+
+          {/* Bottom Recessed Center Bearing Socket (Empty 10% Void Waiting Below!) */}
+          <g transform="translate(320, 260)">
+            <circle cx="0" cy="0" r="76" fill="#080705" stroke={accentHex} strokeOpacity="0.76" strokeWidth="2.4" strokeDasharray="10 8" />
+            <circle cx="0" cy="0" r="52" fill="none" stroke={accentHex} strokeOpacity="0.32" strokeWidth="1.4" />
+            <circle cx="0" cy="0" r="11" fill="#1e1508" stroke="#fff0be" strokeWidth="2" />
+          </g>
+
+          {/* Vertical Golden Alignment Thread Descending Into Socket */}
+          <line x1="320" y1="158" x2="320" y2="250" stroke="#ffe59c" strokeWidth="2" strokeDasharray="5 5" strokeOpacity="0.82" />
+
+          {/* Hero Radiant Missing 10% Golden Master Gear Hovering & Descending Into Place! */}
+          <g transform="translate(320, 148) rotate(8)">
+            <path
+              d={buildGearPath(14, 78, 66)}
+              fill="#3d270a"
+              stroke="#fff0be"
+              strokeWidth="2.8"
+              filter={`url(#${uid}-blur)`}
+            />
+            <circle cx="0" cy="0" r="46" fill="none" stroke={accentHex} strokeOpacity="0.78" strokeWidth="1.8" />
+            <circle cx="0" cy="0" r="20" fill="#1b1206" stroke="#fff4cf" strokeWidth="2.4" />
+            <line x1="-10" y1="0" x2="10" y2="0" stroke="#fff4cf" strokeWidth="2.2" strokeLinecap="round" />
+          </g>
         </g>
       )}
 

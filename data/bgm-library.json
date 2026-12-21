@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-21",
   "note": "轮换规则：尽量避免连续 2 期使用同一首 BGM，降低老粉审美疲劳与抖音同质化限流风险。新增曲目运行 node scripts/register-bgm.cjs <音频路径> --id <id> --name \"<曲名>\" --clean true",
   "tracks": [
     {
@@ -33,6 +33,36 @@
         4
       ],
       "notes": "提取自参考视频，含原片微弱底音；建议补充 4-6 首干净纯音乐轮换防抖音限流。"
+    },
+    {
+      "id": "midnight_plucked_trap",
+      "name": "暗夜拨弦反转Trap",
+      "file": "assets/bgm/midnight_plucked_trap.mp3",
+      "mood": "冷峻拨弦悬疑铺垫 → 16.5s深邃Trap高能Drop → 48s钟表钢琴张力蓄力 → 81s宏大弦乐终极爆发",
+      "isCleanInstrumental": true,
+      "durationSec": 130.59,
+      "durationFrames30fps": 3918,
+      "bpm": 150,
+      "dropSec": 16.65,
+      "dropFrame30fps": 499,
+      "strongAccentsSec": [
+        2.8,
+        6.1,
+        24.85,
+        32.95,
+        41.05,
+        67.6,
+        70.9,
+        75.7,
+        79,
+        116.45,
+        121.25,
+        124.55
+      ],
+      "usedInEpisodes": [
+        5
+      ],
+      "notes": "干净纯音乐，可直接叠加合成拟音。第 05 期取 0.00s-71.00s 精准踩点 16.65s Drop 与 65.25s 温暖低音终幕。"
     }
   ]
 }

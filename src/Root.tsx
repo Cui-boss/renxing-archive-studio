@@ -7,6 +7,8 @@ import { Ep03Video } from './ep03/Ep03Video';
 import { EP03_DURATION_IN_FRAMES, EP03_FPS, EP03_HEIGHT, EP03_WIDTH } from './ep03/timeline';
 import { Ep04Video } from './ep04/Ep04Video';
 import { EP04_DURATION_IN_FRAMES, EP04_FPS, EP04_HEIGHT, EP04_WIDTH } from './ep04/timeline';
+import { Ep05Video } from './ep05/Ep05Video';
+import { EP05_DURATION_IN_FRAMES, EP05_FPS, EP05_HEIGHT, EP05_WIDTH } from './ep05/timeline';
 import { DouyinCover, DouyinCoverProps } from './components/DouyinCover';
 import { DouyinProfilePreview } from './components/DouyinProfilePreview';
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from './timeline';
@@ -65,6 +67,16 @@ export const RemotionRoot: React.FC = () => {
         fps={EP04_FPS}
         width={EP04_WIDTH}
         height={EP04_HEIGHT}
+        defaultProps={{ includeAudio: true }}
+      />
+
+      <Composition
+        id="Ep05IkeaEffect"
+        component={Ep05Video}
+        durationInFrames={EP05_DURATION_IN_FRAMES}
+        fps={EP05_FPS}
+        width={EP05_WIDTH}
+        height={EP05_HEIGHT}
         defaultProps={{ includeAudio: true }}
       />
 

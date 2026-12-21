@@ -102,6 +102,32 @@
       ],
       "coverMotif": "elevator_doors",
       "episodeDir": "episodes/ep04_电梯地铁理论"
+    },
+    {
+      "episode": 5,
+      "episodeLabel": "第 05 期",
+      "id": "ikea-effect",
+      "title": "宜家效应",
+      "enTitle": "IKEA EFFECT",
+      "tag": "职场过稿 · 拿捏人心",
+      "publishedAt": "2026-12-21",
+      "bgmId": "midnight_plucked_trap",
+      "openingMode": "2s_hook_then_cards",
+      "verifiedSource": "Michael I. Norton, Daniel Mochon & Dan Ariely（2012）· Journal of Consumer Psychology（哈佛商学院收纳盒实验：亲手组装者出价 $0.78 vs 现成成品 $0.48，溢价高出 63%）",
+      "usedVisualMotifs": [
+        "sealed_100pct_steel_monolith_rejection",
+        "obsidian_horology_atelier_cards",
+        "dormant_6gear_matrix_empty_socket",
+        "golden_master_gear_lock_clockwork_ignition",
+        "brass_fountain_pen_golden_blueprint_wash",
+        "harvard_box_valuation_63pct_bars",
+        "critic_reticle_vs_cocreator_golden_tether",
+        "workplace_90pct_rotary_brass_dial",
+        "twin_interlocking_relationship_gears",
+        "macro_golden_escapement_crown_finale"
+      ],
+      "coverMotif": "clockwork_gear",
+      "episodeDir": "episodes/ep05_宜家效应"
     }
   ],
   "backlog": [
@@ -208,23 +234,6 @@
       "addedAt": "2026-12-15"
     },
     {
-      "id": "ikea-effect",
-      "title": "宜家效应",
-      "enTitle": "IKEA EFFECT",
-      "tag": "职场过稿 · 拿捏老板",
-      "summary": "你辛辛苦苦交出一份 100% 完美的方案，老板反手就挑刺否决；故意留出 10% 的空白请对方亲手提意见、改一笔，一旦融入他的劳动，他会拼命帮你保过。",
-      "viralHook": "打工人直呼救命的真实规律：人天生偏爱自己亲手参与组装过的东西，哪怕只拧了一颗螺丝。",
-      "customVisualMetaphors": [
-        "冰冷精致的完全密封黑盒被一只手漠然推开拒收",
-        "换上一套留出最后一枚缺口的精密机械齿轮阵 → 对方亲手嵌入发光金齿轮，整台装置轰鸣点亮运转",
-        "冷灰设计图纸在对方落笔勾画一笔后，整张蓝图染成璀璨暖金"
-      ],
-      "verifiedSource": "Norton, Mochon & Ariely（2012）· Journal of Consumer Psychology",
-      "suggestedCoverMotif": "lamp_table",
-      "status": "backlog",
-      "addedAt": "2026-12-15"
-    },
-    {
       "id": "pratfall-effect",
       "title": "出丑效应",
       "enTitle": "PRATFALL EFFECT",
@@ -274,6 +283,40 @@
       "suggestedCoverMotif": "glowing_eyes",
       "status": "backlog",
       "addedAt": "2026-12-17"
+    },
+    {
+      "id": "dunning-kruger-effect",
+      "title": "达克效应",
+      "enTitle": "DUNNING-KRUGER EFFECT",
+      "tag": "认知清醒 · 反内耗",
+      "summary": "为什么职场里越是半瓶水的人越盲目自信、到处指手画脚，而真正有本事的人反而常常怀疑自己？因为“能力不足”会同时剥夺一个人识别自己不足的能力。",
+      "viralHook": "一边狠狠刺穿“越无知越嚣张”的现实痛点，一边温柔治愈真正努力却爱自我怀疑的高手（“你开始觉得自己不够好，恰恰说明你跨过了愚昧之巅”），点赞、收藏、评论区共鸣极强。",
+      "customVisualMetaphors": [
+        "暗黑等高线山谷地貌：左侧刺眼霓虹假高峰（愚昧之巅）上空洞身影高举火把狂舞 → 坠入冷蓝迷雾峡谷（绝望之谷）→ 穿过暗云缓缓攀上温润鎏金高原（开悟之坡）",
+        "微距暗室器皿对照：极浅的透明玻璃碟滴入几滴水就剧烈晃动溢出 vs 深邃厚重的黑金巨鼎静水流深、波澜不惊",
+        "单束探照灯光圈：刚照亮一寸方圆时自以为看见了全世界 → 光圈缓缓扩大十倍，才惊觉周围是无边未知的深空星海"
+      ],
+      "verifiedSource": "Justin Kruger & David Dunning（1999）· Journal of Personality and Social Psychology（康奈尔大学实验：实测 12% 分位者自评高达 62% 分位）",
+      "suggestedCoverMotif": "book_glow",
+      "status": "backlog",
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "mere-exposure-effect",
+      "title": "曝光效应",
+      "enTitle": "MERE EXPOSURE EFFECT",
+      "tag": "情感吸引 · 潜意识好感",
+      "summary": "想让一个人喜欢你，拼命送贵重礼物、长篇大论表白反而会把对方吓跑；大脑天生把“熟悉”等同于“安全与好感”，高频、低压力、不经意地出现在对方视野里，好感会在潜意识里自己生长。",
+      "viralHook": "直击暗恋、社交破冰与个人品牌痛点：反直觉揭示“一次用力过猛的轰动，远不如十次轻松自然的擦肩”；同时埋下关键边界“若第一印象极差，高频出现只会加倍反感”，讨论度拉满。",
+      "customVisualMetaphors": [
+        "暗红洗片暗房：一张空白黑底相纸在显影液中随一次次轻柔脉冲曝光（1次、5次、10次），冷灰轮廓逐渐浮现出温润暖金的人影与光晕",
+        "暗黑星轨铜盘：一道单次划过却瞬间熄灭的刺目红流星（用力过猛讨好）vs 绕行十圈、每圈都在黑金盘面刻下发光微痕的温柔金环（高频轻触）",
+        "昏暗走廊里一盏每次路过都会亮起 10% 的感应壁灯，第 N 次经过时整面墙已泛起无需言语的暖琥珀光"
+      ],
+      "verifiedSource": "Robert B. Zajonc（1968）· Journal of Personality and Social Psychology（经典高频曝光偏好实验：无奖赏的单纯重复接触即可显著提升好感度）",
+      "suggestedCoverMotif": "moon_window",
+      "status": "backlog",
+      "addedAt": "2026-12-21"
     }
   ]
 }
