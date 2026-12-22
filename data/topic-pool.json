@@ -128,6 +128,32 @@
       ],
       "coverMotif": "clockwork_gear",
       "episodeDir": "episodes/ep05_宜家效应"
+    },
+    {
+      "episode": 6,
+      "episodeLabel": "第 06 期",
+      "id": "kick-the-cat-effect",
+      "title": "踢猫效应",
+      "enTitle": "KICK THE CAT EFFECT",
+      "tag": "情绪传递 · 亲密关系",
+      "publishedAt": "2026-12-22",
+      "bgmId": "ep4_classic_drop",
+      "openingMode": "bright_cards_direct",
+      "verifiedSource": "Dollard et al.（1939）挫折-攻击假说；Marcus-Newhall, Pedersen, Carlson & Miller（2000）· Journal of Personality and Social Psychology, 78(4), 670–689（替代性攻击元分析，平均效应量 r = +0.54）",
+      "usedVisualMotifs": [
+        "bright_ivory_gold_morning_cards",
+        "bright_glass_office_boss_scold_dad",
+        "sunlit_dining_room_dad_snap_mom",
+        "bright_study_desk_mom_scold_child",
+        "sunlit_hallway_child_kick_orange_cat",
+        "five_character_panoramic_domino_chain",
+        "split_frame_outsider_vs_family_mirror",
+        "front_doorway_3sec_deep_breath_rewind",
+        "golden_hour_reverse_warmth_chain_purring_cat",
+        "end_2sec_pause_to_read_archive_card"
+      ],
+      "coverMotif": "cat_doorway",
+      "episodeDir": "episodes/ep06_踢猫效应"
     }
   ],
   "backlog": [
@@ -143,7 +169,7 @@
         "暗室失衡天平：左端沉重红石（愧疚与指责）瞬间切换为右端发光金羽（尊重与认可）",
         "低头弯腰的卑微剪影切换为平视微笑、光束汇聚的并肩剪影"
       ],
-      "verifiedSource": "社会心理学框架效应（Tversky & Kahneman, 1981）与正向情绪归因应用",
+      "verifiedSource": "Yanfen You, Xiaojing Yang, Lili Wang & Xiaoyan Deng（2020）· Journal of Marketing（实验证实：以“谢谢你的耐心”替代“抱歉让你久等”，通过提升对方自尊感显著提高好感与满意度）",
       "suggestedCoverMotif": "lamp_table",
       "status": "backlog",
       "addedAt": "2026-12-15"
@@ -317,6 +343,22 @@
       "suggestedCoverMotif": "moon_window",
       "status": "backlog",
       "addedAt": "2026-12-21"
+    },
+    {
+      "id": "pygmalion-effect",
+      "title": "皮格马利翁效应",
+      "enTitle": "PYGMALION EFFECT",
+      "tag": "期待魔力 · 治愈成长",
+      "summary": "你总嫌弃一个人“毛手毛脚做不好”，他在否定眼神下真的会越来越紧张出错；反过来当你真心相信并笃定地说“交给你我很放心”，对方会在被信任的暖光里长成你期待的样子。",
+      "viralHook": "亲子、伴侣、朋友、职场新人全龄通杀，唤醒每个人生命中“曾被一句否定打击”与“曾被一句信任点亮”的真实回忆，评论区天然高互动。",
+      "customVisualMetaphors": [
+        "明亮客厅/工位双人故事：反复叹气指责下，主角周围浮现不断缩紧的灰蓝束缚线、手抖打翻水杯",
+        "倒带后伴侣/前辈平视微笑递上鼓励，窗帘拉开暖阳倾泻，束缚线化作舒展光影，主角挺直脊背自信完成作品并与对方碰杯"
+      ],
+      "verifiedSource": "Robert Rosenthal & Lenore Jacobson（1968）· Pygmalion in the Classroom（美国橡树小学经典期望效应实验）",
+      "suggestedCoverMotif": "book_glow",
+      "status": "backlog",
+      "addedAt": "2026-12-22"
     }
   ]
 }

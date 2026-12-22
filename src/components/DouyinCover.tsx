@@ -12,7 +12,8 @@ export type CoverMotif =
   | 'book_glow'
   | 'anchor_dawn'
   | 'elevator_doors'
-  | 'clockwork_gear';
+  | 'clockwork_gear'
+  | 'cat_doorway';
 
 export interface DouyinCoverProps {
   series?: string;
@@ -470,6 +471,66 @@ const CoverMotifArtwork: React.FC<{
             <circle cx="0" cy="0" r="46" fill="none" stroke={accentHex} strokeOpacity="0.78" strokeWidth="1.8" />
             <circle cx="0" cy="0" r="20" fill="#1b1206" stroke="#fff4cf" strokeWidth="2.4" />
             <line x1="-10" y1="0" x2="10" y2="0" stroke="#fff4cf" strokeWidth="2.2" strokeLinecap="round" />
+          </g>
+        </g>
+      )}
+
+      {motif === 'cat_doorway' && (
+        <g>
+          {/* Radiant golden home doorway ajar, spilling warm sanctuary light onto the floor */}
+          <rect x="208" y="42" width="224" height="304" rx="8" fill={`url(#${uid}-sky)`} opacity="0.90" />
+          {/* Slightly ajar dark-gold door panel on left */}
+          <polygon
+            points="208,42 308,64 308,332 208,346"
+            fill="#120e08"
+            stroke={accentHex}
+            strokeOpacity="0.72"
+            strokeWidth="2.4"
+          />
+          <circle cx="290" cy="204" r="6" fill={accentHex} />
+          {/* Outer architectural doorway frame */}
+          <rect x="202" y="36" width="236" height="310" rx="10" fill="none" stroke={accentHex} strokeOpacity="0.58" strokeWidth="3" />
+          {/* Warm golden threshold light wedge streaming outward */}
+          <polygon points="308,332 432,346 555,412 135,412" fill={accentHex} opacity="0.24" />
+          {/* Subtle ripples symbolizing emotional chain stopping cleanly at the doorway */}
+          <ellipse cx="360" cy="368" rx="124" ry="20" fill="none" stroke={accentHex} strokeOpacity="0.45" strokeWidth="1.8" />
+          <ellipse cx="360" cy="368" rx="168" ry="28" fill="none" stroke={accentHex} strokeOpacity="0.22" strokeWidth="1.4" />
+
+          {/* Sculpted Dark-Gold Sitting Cat Silhouette Looking Gently Toward the Warm Doorway Light */}
+          <g transform="translate(362, 304)">
+            {/* Graceful curled cat tail */}
+            <path
+              d="M 38 46 C 72 44 82 14 66 -6 C 56 -16 44 -10 50 2"
+              fill="none"
+              stroke="#0a0806"
+              strokeWidth="12"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 38 46 C 72 44 82 14 66 -6"
+              fill="none"
+              stroke={accentHex}
+              strokeOpacity="0.82"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            {/* Seated body & head silhouette */}
+            <path
+              d="M -38 56 C -42 18 -30 -16 -16 -32 L -26 -62 L -8 -48 C -2 -51 6 -51 12 -48 L 28 -62 L 22 -30 C 34 -12 42 20 38 56 Z"
+              fill="#0a0806"
+            />
+            {/* Delicate golden rim-light ONLY along head, ears, and back (zero bottom seam!) */}
+            <path
+              d="M -36 32 C -38 8 -28 -18 -16 -32 L -26 -62 L -8 -48 C -2 -51 6 -51 12 -48 L 28 -62 L 22 -30 C 34 -12 40 12 38 34"
+              fill="none"
+              stroke="#ffe6a2"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Warm glowing gentle eyes */}
+            <ellipse cx="-8" cy="-24" rx="4.2" ry="5.2" fill={accentHex} filter={`url(#${uid}-blur)`} />
+            <ellipse cx="10" cy="-24" rx="4.2" ry="5.2" fill={accentHex} filter={`url(#${uid}-blur)`} />
           </g>
         </g>
       )}

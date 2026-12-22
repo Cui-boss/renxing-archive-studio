@@ -9,6 +9,8 @@ import { Ep04Video } from './ep04/Ep04Video';
 import { EP04_DURATION_IN_FRAMES, EP04_FPS, EP04_HEIGHT, EP04_WIDTH } from './ep04/timeline';
 import { Ep05Video } from './ep05/Ep05Video';
 import { EP05_DURATION_IN_FRAMES, EP05_FPS, EP05_HEIGHT, EP05_WIDTH } from './ep05/timeline';
+import { Ep06Video } from './ep06/Ep06Video';
+import { EP06_DURATION_IN_FRAMES, EP06_FPS, EP06_HEIGHT, EP06_WIDTH } from './ep06/timeline';
 import { DouyinCover, DouyinCoverProps } from './components/DouyinCover';
 import { DouyinProfilePreview } from './components/DouyinProfilePreview';
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from './timeline';
@@ -77,6 +79,16 @@ export const RemotionRoot: React.FC = () => {
         fps={EP05_FPS}
         width={EP05_WIDTH}
         height={EP05_HEIGHT}
+        defaultProps={{ includeAudio: true }}
+      />
+
+      <Composition
+        id="Ep06KickTheCatEffect"
+        component={Ep06Video}
+        durationInFrames={EP06_DURATION_IN_FRAMES}
+        fps={EP06_FPS}
+        width={EP06_WIDTH}
+        height={EP06_HEIGHT}
         defaultProps={{ includeAudio: true }}
       />
 
