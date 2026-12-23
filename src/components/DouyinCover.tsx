@@ -13,7 +13,8 @@ export type CoverMotif =
   | 'anchor_dawn'
   | 'elevator_doors'
   | 'clockwork_gear'
-  | 'cat_doorway';
+  | 'cat_doorway'
+  | 'cobra_coin';
 
 export interface DouyinCoverProps {
   series?: string;
@@ -531,6 +532,103 @@ const CoverMotifArtwork: React.FC<{
             {/* Warm glowing gentle eyes */}
             <ellipse cx="-8" cy="-24" rx="4.2" ry="5.2" fill={accentHex} filter={`url(#${uid}-blur)`} />
             <ellipse cx="10" cy="-24" rx="4.2" ry="5.2" fill={accentHex} filter={`url(#${uid}-blur)`} />
+          </g>
+        </g>
+      )}
+
+      {motif === 'cobra_coin' && (
+        <g>
+          {/* Fine architectural drafting rings & radial alignment lines */}
+          <circle cx="320" cy="212" r="168" fill="none" stroke={accentHex} strokeOpacity="0.20" strokeWidth="1.5" strokeDasharray="6 8" />
+          <circle cx="320" cy="212" r="128" fill="none" stroke={accentHex} strokeOpacity="0.34" strokeWidth="1.2" />
+          <line x1="94" y1="212" x2="546" y2="212" stroke={accentHex} strokeOpacity="0.14" strokeWidth="1" />
+          <line x1="320" y1="30" x2="320" y2="394" stroke={accentHex} strokeOpacity="0.14" strokeWidth="1" />
+
+          {/* Luminous Monumental Dark-Gold Bounty Coin Behind Cobra */}
+          <g transform="translate(332, 206)">
+            <circle cx="0" cy="0" r="98" fill="#1b1307" stroke={accentHex} strokeWidth="3.2" filter={`url(#${uid}-blur)`} />
+            <circle cx="0" cy="0" r="92" fill="url(#m-cobra_coin-sky)" fillOpacity="0.16" stroke={accentHex} strokeWidth="2.4" />
+            <circle cx="0" cy="0" r="76" fill="none" stroke={accentHex} strokeOpacity="0.62" strokeWidth="1.6" strokeDasharray="8 6" />
+            {/* Embossed Roman/Bounty emblem centered cleanly inside coin */}
+            <text
+              x="24"
+              y="22"
+              textAnchor="middle"
+              fontFamily="Georgia, serif"
+              fontWeight="900"
+              fontSize="74"
+              fill={accentHex}
+              opacity="0.46"
+            >
+              ¥
+            </text>
+          </g>
+
+          {/* Subtle flanking floating smaller bounty coins */}
+          <g transform="translate(158, 148) rotate(-14)">
+            <circle cx="0" cy="0" r="26" fill="#150f06" stroke={accentHex} strokeOpacity="0.65" strokeWidth="2" />
+            <circle cx="0" cy="0" r="19" fill="none" stroke={accentHex} strokeOpacity="0.35" strokeWidth="1.2" />
+          </g>
+          <g transform="translate(492, 268) rotate(12)">
+            <circle cx="0" cy="0" r="22" fill="#150f06" stroke={accentHex} strokeOpacity="0.58" strokeWidth="1.8" />
+            <circle cx="0" cy="0" r="15" fill="none" stroke={accentHex} strokeOpacity="0.32" strokeWidth="1.1" />
+          </g>
+
+          {/* Sculpted Obsidian & Molten-Gold Cobra Coiling Majestically Around the Bounty Coin */}
+          <g transform="translate(296, 224)">
+            {/* Sinuous coiled lower tail wrapping beneath coin */}
+            <path
+              d="M -78 118 C -106 86 -68 48 -14 54 C 44 60 112 72 114 106 C 116 134 52 146 -18 140 C -62 136 -90 128 -96 106"
+              fill="none"
+              stroke="#0a0805"
+              strokeWidth="26"
+              strokeLinecap="round"
+            />
+            <path
+              d="M -78 118 C -106 86 -68 48 -14 54 C 44 60 112 72 114 106 C 116 134 52 146 -18 140"
+              fill="none"
+              stroke={accentHex}
+              strokeOpacity="0.82"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+            />
+            {/* Rising neck & dramatic flared cobra hood silhouette (seamless fill + open rim stroke, ZERO bottom seam!) */}
+            <path
+              d="M -26 62 C -34 10 -68 -24 -56 -78 C -46 -122 -18 -144 4 -144 C 28 -144 56 -118 58 -72 C 60 -24 28 12 22 62 Z"
+              fill="#0c0905"
+            />
+            <path
+              d="M -25 56 C -34 8 -68 -24 -56 -78 C -46 -122 -18 -144 4 -144 C 28 -144 56 -118 58 -72 C 60 -24 28 10 22 56"
+              fill="none"
+              stroke="#ffe6a2"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Delicate golden inner hood spectacle chevrons & ventral ribs */}
+            <path
+              d="M -10 46 C -14 -4 -18 -56 2 -106 C 20 -56 16 -4 12 46"
+              fill="none"
+              stroke={accentHex}
+              strokeOpacity="0.58"
+              strokeWidth="2"
+            />
+            <line x1="-10" y1="-16" x2="12" y2="-16" stroke={accentHex} strokeOpacity="0.45" strokeWidth="1.8" />
+            <line x1="-11" y1="8" x2="12" y2="8" stroke={accentHex} strokeOpacity="0.45" strokeWidth="1.8" />
+            <line x1="-10" y1="30" x2="11" y2="30" stroke={accentHex} strokeOpacity="0.45" strokeWidth="1.8" />
+            <circle cx="-30" cy="-76" r="6" fill="none" stroke={accentHex} strokeOpacity="0.72" strokeWidth="1.8" />
+            <circle cx="34" cy="-76" r="6" fill="none" stroke={accentHex} strokeOpacity="0.72" strokeWidth="1.8" />
+
+            {/* Sculpted Crowned Head */}
+            <path
+              d="M -24 -122 C -26 -148 -10 -160 4 -160 C 18 -160 32 -148 30 -122 C 28 -106 16 -98 4 -98 C -10 -98 -22 -106 -24 -122 Z"
+              fill="#0b0805"
+              stroke="#fff0be"
+              strokeWidth="2.8"
+            />
+            {/* Sharp luminous amber-gold cobra eyes */}
+            <polygon points="-14,-132 -2,-127 -12,-121" fill={accentHex} filter={`url(#${uid}-blur)`} />
+            <polygon points="20,-132 8,-127 18,-121" fill={accentHex} filter={`url(#${uid}-blur)`} />
           </g>
         </g>
       )}

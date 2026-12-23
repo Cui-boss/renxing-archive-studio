@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "note": "轮换规则：尽量避免连续 2 期使用同一首 BGM，降低老粉审美疲劳与抖音同质化限流风险。新增曲目运行 node scripts/register-bgm.cjs <音频路径> --id <id> --name \"<曲名>\" --clean true",
   "tracks": [
     {
@@ -61,7 +61,8 @@
         124.55
       ],
       "usedInEpisodes": [
-        5
+        5,
+        7
       ],
       "notes": "干净纯音乐，可直接叠加合成拟音。第 05 期取 0.00s-71.00s 精准踩点 16.65s Drop 与 65.25s 温暖低音终幕。"
     }

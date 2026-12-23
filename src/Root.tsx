@@ -11,6 +11,8 @@ import { Ep05Video } from './ep05/Ep05Video';
 import { EP05_DURATION_IN_FRAMES, EP05_FPS, EP05_HEIGHT, EP05_WIDTH } from './ep05/timeline';
 import { Ep06Video } from './ep06/Ep06Video';
 import { EP06_DURATION_IN_FRAMES, EP06_FPS, EP06_HEIGHT, EP06_WIDTH } from './ep06/timeline';
+import { Ep07Video } from './ep07/Ep07Video';
+import { EP07_DURATION_IN_FRAMES, EP07_FPS, EP07_HEIGHT, EP07_WIDTH } from './ep07/timeline';
 import { DouyinCover, DouyinCoverProps } from './components/DouyinCover';
 import { DouyinProfilePreview } from './components/DouyinProfilePreview';
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from './timeline';
@@ -89,6 +91,16 @@ export const RemotionRoot: React.FC = () => {
         fps={EP06_FPS}
         width={EP06_WIDTH}
         height={EP06_HEIGHT}
+        defaultProps={{ includeAudio: true }}
+      />
+
+      <Composition
+        id="Ep07CobraEffect"
+        component={Ep07Video}
+        durationInFrames={EP07_DURATION_IN_FRAMES}
+        fps={EP07_FPS}
+        width={EP07_WIDTH}
+        height={EP07_HEIGHT}
         defaultProps={{ includeAudio: true }}
       />
 

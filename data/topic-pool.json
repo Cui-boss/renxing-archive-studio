@@ -154,6 +154,34 @@
       ],
       "coverMotif": "cat_doorway",
       "episodeDir": "episodes/ep06_踢猫效应"
+    },
+    {
+      "episode": 7,
+      "episodeLabel": "第 07 期",
+      "id": "cobra-effect",
+      "title": "眼镜蛇效应",
+      "enTitle": "COBRA EFFECT",
+      "tag": "人性钻空子 · 逆向反噬",
+      "publishedAt": "2026-12-23",
+      "bgmId": "midnight_plucked_trap",
+      "openingMode": "bright_2s_hook_then_cards",
+      "verifiedSource": "Horst Siebert（2001）· Der Kobra-Effekt: Wie man Irrwege der Wirtschaftspolitik vermeidet；相关制度设计定律：Charles Goodhart（1975）/ Marilyn Strathern（1997）古德哈特定律",
+      "usedVisualMotifs": [
+        "bright_delhi_bazaar_bounty_hook",
+        "bright_sandstone_gold_5cards_cobra_crest",
+        "sunlit_governor_startled_bounty_sign",
+        "sunlit_courtyard_secret_cobra_breeding_crates",
+        "cool_sky_drop_poster_rip_cobra_flood_128plus",
+        "office_programmer_bug_fix_bonus_coins",
+        "living_room_clock_scheduled_crying_lollipop",
+        "dining_table_cold_war_stacking_gift_boxes",
+        "brass_coral_perverse_incentive_balance_scale",
+        "golden_rewind_parent_kid_and_office_highfive",
+        "sunlit_archway_closed_crate_olive_sprout_finale",
+        "end_2sec_pause_to_read_archive_card"
+      ],
+      "coverMotif": "cobra_coin",
+      "episodeDir": "episodes/ep07_眼镜蛇效应"
     }
   ],
   "backlog": [
@@ -359,6 +387,104 @@
       "suggestedCoverMotif": "book_glow",
       "status": "backlog",
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "aronson-effect",
+      "title": "阿伦森效应",
+      "enTitle": "ARONSON EFFECT",
+      "tag": "人心落差 · 关系升温",
+      "summary": "为什么一直对你百依百顺的人，偶尔一次没顺你意就让人瞬间心寒；而平时克制慢热的人，偶尔真诚夸你一句却让你感动很久？因为大脑衡量好感看的不是绝对值，而是“先抑后扬”的增量落差。",
+      "viralHook": "一针见血解释“为什么老好人最容易吃亏 / 斗米恩升米仇”和“慢热给颗糖为什么最上头”，职场、恋爱、友情全员破防共鸣，评论区天然引发故事接龙。",
+      "customVisualMetaphors": [
+        "明亮暖昼办公室与茶水间：天天顺手帮所有人带早餐的老好人同事，唯独一天累倒没带，周围人瞬间冷晴灰蓝变脸抱怨",
+        "同一阳光走廊：平时不苟言笑的前辈/朋友认真停下脚步轻声肯定并递上一颗糖，暖阳蜜糖金光晕瞬间铺满整个画面",
+        "人物故事收尾对比：守住温和底线、把惊喜与赞美留给慢慢升温的时刻，告别一次性透支好感的讨好内耗"
+      ],
+      "verifiedSource": "Elliot Aronson & Darwyn E. Linder（1965）· Journal of Experimental Social Psychology, 1(2), 156–171（经典得失吸引力实验：评价由负转正获得的好感最高，由正转负跌至最低）",
+      "suggestedCoverMotif": "lamp_table",
+      "status": "backlog",
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "chameleon-effect",
+      "title": "变色龙效应",
+      "enTitle": "CHAMELEON EFFECT",
+      "tag": "社交破冰 · 无意识同频",
+      "summary": "初次见面、约会或面试时，拼命找话题尬聊反而越聊越僵；轻轻放慢半拍，自然同步对方的坐姿、端杯动作与呼吸节奏，对方潜意识会把你当成“自己人”，不知不觉对你卸下防备。",
+      "viralHook": "零口播纯肢体表演神选题！普通人不用背话术，看完就能在约会、见客户、职场破冰中立刻上手；同时提醒“别刻意机械学步像照镜子”，反差感与实用性拉满。",
+      "customVisualMetaphors": [
+        "明亮午后咖啡馆靠窗双人桌：初见两人一个抱臂后仰、一个紧绷低头，空气在冷晴灰蓝里僵硬割裂",
+        "倒带进入轻柔延迟同步：对方端起拿铁抿一口，主角隔两秒自然举杯；对方微微前倾倾听，主角也舒展前倾，两人间空气荡开暖杏金同频涟漪",
+        "反面喜感边界提醒：生硬 0 秒照镜子式模仿引来对方疑惑皱眉，自然延迟 2-3 秒的柔和呼应才真正拉近距离"
+      ],
+      "verifiedSource": "Tanya L. Chartrand & John A. Bargh（1999）· Journal of Personality and Social Psychology, 76(6), 893–910（经典变色龙效应实验：自然无意识的肢体同步显著提升互动融洽度与好感）",
+      "suggestedCoverMotif": "lamp_table",
+      "status": "backlog",
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "white-bear-effect",
+      "title": "白熊效应",
+      "enTitle": "WHITE BEAR EFFECT",
+      "tag": "反向失控 · 反内耗",
+      "summary": "现在立刻命令自己“3 秒内千万别想一只白熊”——大脑反而瞬间被白熊霸屏。失眠时越逼自己快睡越清醒、越想忘掉一个人越满脑子都是TA，都是因为你越用力压抑，大脑的“检查员”越在疯狂提醒你别忘了它。",
+      "viralHook": "开场 2 秒直接拿观众大脑做现场互动实验，瞬间破防留存拉满！精准戳中失眠、忘不掉前任、面试越怕出错越嘴瓢三大全民痛点。",
+      "customVisualMetaphors": [
+        "明亮卧室内主角死命闭眼默念“别想白熊”，一只毛茸茸的实体大白熊却噗通坐上床尾，越推它越胖越大、跟着挤进早餐桌和工位",
+        "倒带换解法：主角不再死扛硬推，而是自然拉开窗帘把注意力交给窗外飞过的红色纸飞机/专注小事，身边那只巨型白熊瞬间缩成小团子自己走开"
+      ],
+      "verifiedSource": "Daniel M. Wegner, David J. Schneider, Samuel R. Carter & Teri White（1987）· Journal of Personality and Social Psychology, 53(1), 5–13（经典白熊思维抑制实验，提出“讽刺过程理论”）",
+      "suggestedCoverMotif": "moon_window",
+      "status": "backlog",
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "crab-mentality",
+      "title": "螃蟹效应",
+      "enTitle": "CRAB MENTALITY",
+      "tag": "扎心真相 · 向上破局",
+      "summary": "桶里只放一只螃蟹它能轻松爬出来；放一桶螃蟹连盖子都不用盖——只要有一只想往上爬，底下的同伴就会死死钳住它的腿往下拖。现实里你刚开始早起自律、学习搞副业，最先阴阳怪气拉你后腿的，往往不是陌生人，而是身边熟悉的人。",
+      "viralHook": "极具锋芒与爽感的人性实话！精准击中普通人悄悄努力却被舍友/同事/亲戚嘲讽打压的窒息瞬间，结尾“闷声爬出桶沿再开口”自带爆棚点赞转发力。",
+      "customVisualMetaphors": [
+        "明亮海岸阳光木桶与宿舍/工位平行剪辑：每当主角踏上明媚台阶向上一步，桶底笑眯眯递奶茶打游戏的熟人手掌便顺势扯住主角衣角和书包往下拉",
+        "觉醒转折：主角温和抽回衣角、不再向桶里炫耀计划，安静踩着晨光一阶一阶跨过木桶高沿，迎面是一望无际的晴朗海风与广阔天地"
+      ],
+      "verifiedSource": "经典社会心理学群体嫉妒现象；Norman T. Feather（1989）· Australian Journal of Psychology（高罂粟花综合征实证研究：群体对脱颖而出者的拉踩心理）",
+      "suggestedCoverMotif": "anchor_dawn",
+      "status": "backlog",
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "suspension-bridge-effect",
+      "title": "吊桥效应",
+      "enTitle": "SUSPENSION BRIDGE EFFECT",
+      "tag": "恋爱真相 · 识破伪心动",
+      "summary": "为什么一起坐过山车、看恐怖片、熬夜救火的两个人最容易擦出火花，一回到平静日常却瞬间“下头”？因为大脑分不清“害怕紧张的心跳加速”和“心动喜欢的心跳加速”，随手把肾上腺素贴成了爱情标签。",
+      "viralHook": "同时兼具“恋爱升温秘籍”与“识破情绪过山车/虐恋陷阱”双重爽点！一句“你以为的心动，可能只是大脑认错了心跳”天然自带爆款转发基因。",
+      "customVisualMetaphors": [
+        "晴朗山谷吊桥/阳光游乐园：两个普通熟人并肩走过晃动的悬索桥，心跳飙到 128 BPM，大脑弹出粉金滤镜爱心气泡",
+        "切回平静午后咖啡馆，心跳回落 68 BPM、粉金滤镜瞬间褪色成尴尬沉默；最后清醒点破：真正的好感能熬过平静，也能靠共同体验新鲜刺激去点亮"
+      ],
+      "verifiedSource": "Donald G. Dutton & Arthur P. Aron（1974）· Journal of Personality and Social Psychology（卡皮拉诺吊桥经典实验：证实生理唤醒误归因现象）",
+      "suggestedCoverMotif": "moon_window",
+      "status": "backlog",
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "mental-accounting",
+      "title": "心理账户",
+      "enTitle": "MENTAL ACCOUNTING",
+      "tag": "诺奖拆穿 · 消费荒诞",
+      "summary": "同样是 200 块钱，加班赚的舍不得花一分，旧外套兜里翻出来的转身就吃顿火锅；下单 30 块奶茶嫌 5 块运费贵到退单，买 300 块盲盒却眼睛都不眨——大脑偷偷把同一笔钱分进了不同“心理钱包”，才让你不知不觉越省越穷。",
+      "viralHook": "诺贝尔经济学奖理论 + 每一帧都在精准吐槽当代人的离谱花钱双标！喜剧感极强，评论区天然疯狂对号入座“把监控从我家拆了”。",
+      "customVisualMetaphors": [
+        "明亮日常消费小剧场：主角在手机前为了省 5 元运费纠结满头大汗凑单 199，下一秒在冬衣兜里摸出 200 元现金欢呼着冲进火锅店",
+        "剧院门口经典实验情景剧：弄丢 200 元演唱会门票心痛转身回家 vs 进场前弄丢 200 元现金依然掏钱买票，镜头拉开呈现头顶漂浮的透明分类账本"
+      ],
+      "verifiedSource": "Richard H. Thaler（1985, 1999）· 2017 年诺贝尔经济学奖核心理论；Daniel Kahneman & Amos Tversky（1981）剧院门票经典实验（丢票 46% 重买 vs 丢等额现金 88% 照买）",
+      "suggestedCoverMotif": "cards_gold",
+      "status": "backlog",
+      "addedAt": "2026-12-23"
     }
   ]
 }
