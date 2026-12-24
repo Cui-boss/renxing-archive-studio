@@ -14,7 +14,8 @@ export type CoverMotif =
   | 'elevator_doors'
   | 'clockwork_gear'
   | 'cat_doorway'
-  | 'cobra_coin';
+  | 'cobra_coin'
+  | 'bystander_beam';
 
 export interface DouyinCoverProps {
   series?: string;
@@ -630,6 +631,72 @@ const CoverMotifArtwork: React.FC<{
             <polygon points="-14,-132 -2,-127 -12,-121" fill={accentHex} filter={`url(#${uid}-blur)`} />
             <polygon points="20,-132 8,-127 18,-121" fill={accentHex} filter={`url(#${uid}-blur)`} />
           </g>
+        </g>
+      )}
+
+      {motif === 'bystander_beam' && (
+        <g>
+          {/* Architectural concentric responsibility rings around the solitary illuminated helper */}
+          <circle cx="320" cy="240" r="176" fill="none" stroke={accentHex} strokeOpacity="0.18" strokeWidth="1.4" strokeDasharray="7 9" />
+          <circle cx="320" cy="240" r="126" fill="none" stroke={accentHex} strokeOpacity="0.32" strokeWidth="1.2" />
+
+          {/* Crisp vertical molten-gold spotlight beam locking ONLY onto the central stepping figure! */}
+          <polygon points="262,18 378,18 440,398 200,398" fill={accentHex} opacity="0.22" />
+          <polygon points="286,18 354,18 394,398 246,398" fill="#fff2ca" opacity="0.14" />
+          {/* Luminous ground spotlight ellipse */}
+          <ellipse cx="320" cy="376" rx="92" ry="18" fill={accentHex} opacity="0.34" filter={`url(#${uid}-blur)`} />
+          <ellipse cx="320" cy="376" rx="68" ry="11" fill="none" stroke="#ffe7a6" strokeWidth="1.8" strokeOpacity="0.72" />
+
+          {/* 4 Dim Passive Flanking Bystanders Standing Frozen in the Cool Shadow */}
+          {[
+            { x: 118, y: 274, s: 0.64 },
+            { x: 204, y: 266, s: 0.72 },
+            { x: 436, y: 266, s: 0.72 },
+            { x: 522, y: 274, s: 0.64 },
+          ].map((b, idx) => (
+            <g key={idx} transform={`translate(${b.x}, ${b.y}) scale(${b.s})`}>
+              {/* Soft open-bottom silhouette (no hard bottom edge) */}
+              <path
+                d="M -52 170 L -48 34 C -44 -2 -28 -22 -14 -26 L -12 -38 C -22 -46 -26 -62 -24 -78 C -22 -100 -10 -110 0 -110 C 10 -110 22 -100 24 -78 C 26 -62 22 -46 12 -38 L 14 -26 C 28 -22 44 -2 48 34 L 52 170 Z"
+                fill="#0c1018"
+              />
+              <path
+                d="M -46 112 L -48 34 C -44 -2 -28 -22 -14 -26 L -12 -38 C -22 -46 -26 -62 -24 -78 C -22 -100 -10 -110 0 -110 C 10 -110 22 -100 24 -78 C 26 -62 22 -46 12 -38 L 14 -26 C 28 -22 44 -2 48 34 L 46 112"
+                fill="none"
+                stroke="#6b8eb6"
+                strokeOpacity="0.40"
+                strokeWidth="2.2"
+              />
+            </g>
+          ))}
+
+          {/* HERO CENTER FIGURE: Illuminated by 100% Golden Beam, Stepping Boldly Forward & Reaching Out! */}
+          <g transform="translate(320, 268)">
+            <path
+              d="M -56 146 L -50 18 C -46 -18 -30 -38 -15 -42 L -13 -54 C -24 -64 -28 -82 -26 -100 C -24 -124 -11 -136 0 -136 C 11 -136 24 -124 26 -100 C 28 -82 24 -64 13 -54 L 15 -42 C 32 -38 50 -16 56 18 L 62 146 Z"
+              fill="#0c0804"
+            />
+            {/* Radiant golden rim-light along head, shoulders & stepping posture (zero bottom seam!) */}
+            <path
+              d="M -52 94 L -50 18 C -46 -18 -30 -38 -15 -42 L -13 -54 C -24 -64 -28 -82 -26 -100 C -24 -124 -11 -136 0 -136 C 11 -136 24 -124 26 -100 C 28 -82 24 -64 13 -54 L 15 -42 C 32 -38 50 -16 56 18 L 58 94"
+              fill="none"
+              stroke="#ffeaad"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter={`url(#${uid}-blur)`}
+            />
+            {/* Glowing center heart / responsibility 100% beacon */}
+            <circle cx="0" cy="4" r="14" fill={accentHex} opacity="0.92" filter={`url(#${uid}-blur)`} />
+            <circle cx="0" cy="4" r="6" fill="#fff8e0" />
+            {/* Warm glowing attentive eyes looking straight forward */}
+            <rect x="-14" y="-96" width="10" height="5.5" rx="2" fill={accentHex} filter={`url(#${uid}-blur)`} />
+            <rect x="4" y="-96" width="10" height="5.5" rx="2" fill={accentHex} filter={`url(#${uid}-blur)`} />
+          </g>
+
+          {/* Subtle floating top focus-lock ring above the illuminated hero */}
+          <circle cx="320" cy="76" r="24" fill="none" stroke={accentHex} strokeWidth="2.2" strokeDasharray="6 5" opacity="0.82" />
+          <line x1="320" y1="36" x2="320" y2="52" stroke="#fff2ca" strokeWidth="2.2" strokeLinecap="round" opacity="0.88" />
         </g>
       )}
 

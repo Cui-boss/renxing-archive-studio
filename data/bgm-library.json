@@ -1,6 +1,7 @@
 {
-  "updatedAt": "2026-12-23",
-  "note": "轮换规则：尽量避免连续 2 期使用同一首 BGM，降低老粉审美疲劳与抖音同质化限流风险。新增曲目运行 node scripts/register-bgm.cjs <音频路径> --id <id> --name \"<曲名>\" --clean true",
+  "updatedAt": "2026-12-24",
+  "defaultTrackId": "midnight_plucked_trap",
+  "note": "按用户明确偏好：自第 08 期起及后续所有视频均默认固定采用 midnight_plucked_trap（暗夜拨弦反转Trap，干净纯音乐，支持 2.8s 强钩子 + 16.65s 高能 Drop）。",
   "tracks": [
     {
       "id": "ep4_classic_drop",
@@ -33,7 +34,7 @@
         4,
         6
       ],
-      "notes": "提取自参考视频，含原片微弱底音；建议补充 4-6 首干净纯音乐轮换防抖音限流。"
+      "notes": "提取自参考视频，含原片微弱底音；已停用作为默认轮换，保留作历史归档。"
     },
     {
       "id": "midnight_plucked_trap",
@@ -62,9 +63,10 @@
       ],
       "usedInEpisodes": [
         5,
-        7
+        7,
+        8
       ],
-      "notes": "干净纯音乐，可直接叠加合成拟音。第 05 期取 0.00s-71.00s 精准踩点 16.65s Drop 与 65.25s 温暖低音终幕。"
+      "notes": "用户指定常驻默认 BGM！干净纯音乐，支持直接叠加高饱满 1:1 拟音；标准片长 69.80s（2094帧 @ 30fps），精准踩点 2.8s 钩子切卡、16.65s Drop、41.05s 破局与 65.25s 温暖低音终幕。"
     }
   ]
 }

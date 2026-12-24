@@ -3,6 +3,7 @@
     "name": "人性档案 Archive",
     "series": "人性定律",
     "defaultOpeningMode": "2s_hook_then_cards",
+    "defaultBgmId": "midnight_plucked_trap",
     "coverOutputs": ["3:4", "16:9"]
   },
   "published": [
@@ -182,6 +183,34 @@
       ],
       "coverMotif": "cobra_coin",
       "episodeDir": "episodes/ep07_眼镜蛇效应"
+    },
+    {
+      "episode": 8,
+      "episodeLabel": "第 08 期",
+      "id": "bystander-effect",
+      "title": "旁观者效应",
+      "enTitle": "BYSTANDER EFFECT",
+      "tag": "第一视角 · 打破冷漠",
+      "publishedAt": "2026-12-24",
+      "bgmId": "midnight_plucked_trap",
+      "openingMode": "pure_typography_2.8s_hook_then_cards",
+      "verifiedSource": "John M. Darley & Bibb Latané（1968）· Journal of Personality and Social Psychology, 8(4), 377–383（独自在场 85% 施救 vs 4 位旁观者仅 31%）；Bibb Latané & John M. Darley（1968）· JPSP, 10(3), 215–221",
+      "usedVisualMotifs": [
+        "pure_editorial_kinetic_typography_hook",
+        "bright_ivory_gold_5cards_bystander_crest",
+        "pov_boulevard_fall_1_passerby_hand_reach",
+        "pov_boulevard_6_bystanders_sideways_glances",
+        "overhead_100pct_orb_shatter_6x_one_sixth",
+        "classic_1968_85pct_vs_31pct_split_proof",
+        "pov_hand_smartphone_86_group_chat_0_replies",
+        "pov_pointing_hand_yellow_jacket_100pct_beam",
+        "pov_crowd_thaw_returning_papers_tangerines",
+        "sunlit_dual_playbooks_street_and_at_mention",
+        "pov_golden_hour_sharing_tangerines_finale",
+        "end_2sec_pause_to_read_archive_card"
+      ],
+      "coverMotif": "bystander_beam",
+      "episodeDir": "episodes/ep08_旁观者效应"
     }
   ],
   "backlog": [
@@ -216,23 +245,6 @@
       ],
       "verifiedSource": "Williams, Bourgeois & Croyle（1993）· Journal of Applied Social Psychology",
       "suggestedCoverMotif": "cards_gold",
-      "status": "backlog",
-      "addedAt": "2026-12-15"
-    },
-    {
-      "id": "bystander-effect",
-      "title": "旁观者效应",
-      "enTitle": "BYSTANDER EFFECT",
-      "tag": "职场推进 · 求助术",
-      "summary": "在工作群里问“谁能帮忙看下”永远无人回应；一旦精准点名具体某一个人并给出小动作指令，推诿瞬间瓦解、效率翻倍。",
-      "viralHook": "扎心打工人痛点：群里发消息全员装死不是大家冷漠，是人越多“责任弥散”越严重。",
-      "customVisualMetaphors": [
-        "整栋深蓝摩天大楼上百扇亮窗，一声群发求救后灯光像多米诺骨牌接连熄灭",
-        "单束暖金探照灯精准锁定其中一扇窗，窗内瞬间灯火通明、门扉敞开",
-        "散落漂浮的“责任”光球被无数人互相推远 → 落进唯一指明者的掌心瞬间点亮"
-      ],
-      "verifiedSource": "Darley & Latané（1968）· Journal of Personality and Social Psychology",
-      "suggestedCoverMotif": "crowd_ignite",
       "status": "backlog",
       "addedAt": "2026-12-15"
     },
@@ -485,6 +497,73 @@
       "suggestedCoverMotif": "cards_gold",
       "status": "backlog",
       "addedAt": "2026-12-23"
+    },
+    {
+      "id": "broken-windows-effect",
+      "title": "破窗效应",
+      "enTitle": "BROKEN WINDOWS EFFECT",
+      "tag": "守住底线 · 边界破局",
+      "summary": "一栋房子破了一扇窗不及时修补，很快整栋楼的玻璃都会被砸烂；人际关系里你心软默许了第一次越界、敷衍或甩锅，对方潜意识就会判定这里没有底线，从此变本加厉。",
+      "viralHook": "把经典社会学规律拉回普通人最扎心的日常（第一次免费帮忙变理所当然、合租第一个脏碗、亲密关系第一次冷暴力），一句“你默许了第一扇破窗，就别怪别人拆了你的房子”极具犀利爽感与收藏转发力。",
+      "customVisualMetaphors": [
+        "明媚阳光街巷与信箱实验还原：干净白墙无人涂鸦时秩序井然，一旦出现第一道涂鸦且无人修补，无序与越界像涟漪般迅速蔓延（荷兰 Science 街头实验）",
+        "明亮日常人物三幕剧：主角面对同事第一次随手甩活、室友第一个越界试探默默忍让，晴朗房间渐渐被杂乱与冷晴灰蓝挤满",
+        "倒带修补第一扇窗：主角在第一次微小越界时微笑而坚定地亮明原则、顺手擦净裂痕，暖阳与清朗秩序重新铺满房间"
+      ],
+      "verifiedSource": "James Q. Wilson & George L. Kelling（1982）· The Atlantic；Kees Keizer, Siegwart Lindenberg & Linda Steg（2008）· Science（《The Spreading of Disorder》六项田野实证研究）",
+      "suggestedCoverMotif": "moon_window",
+      "status": "backlog",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "hedgehogs-dilemma",
+      "title": "刺猬法则",
+      "enTitle": "HEDGEHOG'S DILEMMA",
+      "tag": "亲密距离 · 关系保鲜",
+      "summary": "寒冬里的两只刺猬贴得太紧会被彼此的刺扎痛，离得太远又会被冻僵；人和人之间同样如此——靠得太近、事事捆绑反而窒息伤人，恰到好处的半步留白才让感情越久越暖。",
+      "viralHook": "直击“爱得太满反而把人推远”的全民关系痛点（连环查岗的情侣、事事包办的父母、过度黏人的挚友），温柔通透不居高临下，极易促发伴侣、朋友、家人互相转发求和解。",
+      "customVisualMetaphors": [
+        "暖冬晴雪公园长椅与明亮窗边书房：两人因怕孤单紧紧挨靠，却在过度翻看屏幕、连环消息与死拽衣袖中彼此刺痛推开，空气化为冷晴灰蓝",
+        "人物试探与顿悟：两人在微风中退开又靠拢，最终找到刚好能隔空递出一杯热拿铁的“半步舒适距离”，各自专注做热爱的事又抬眼相视微笑，冬日暖阳洒满全身"
+      ],
+      "verifiedSource": "Arthur Schopenhauer（1851）· Parerga and Paralipomena（《附录与补遗》经典刺猬寓言）；Sigmund Freud（1921）· Group Psychology and the Analysis of the Ego（《群体心理学与自我的分析》引用并阐释亲密关系矛盾心理）",
+      "suggestedCoverMotif": "lamp_table",
+      "status": "backlog",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "asch-conformity-effect",
+      "title": "从众效应",
+      "enTitle": "ASCH CONFORMITY EFFECT",
+      "tag": "一眼秒懂 · 群体盲从",
+      "summary": "白板上明明 B 线段和标准线一样长，可前 5 个人异口同声指着明显更长的 C；轮到你时，你会怀疑自己的眼睛跟着选错吗？但只要人群里多出 1 个人敢说真话，盲从就会瞬间瓦解。",
+      "viralHook": "零理解门槛、纯画面即看懂的心理学天花板！一边让观众自己看着白板笑“怎么可能选 C”，一边扎心映射到“跟风排长队、会议室全员点头不敢反对”的真实日常；结尾“只要 1 个同行者就能打破盲从”极具爽感与力量。",
+      "customVisualMetaphors": [
+        "明亮教室白板对比三根长度悬殊的线段（A短、B等长、C过长），前 5 位同伴齐刷刷指着明显错误的 C，主角眼神在 B 与众人注视间疯狂动摇最终低头跟选 C",
+        "倒带反转：人群中只要出现 1 位举手坚持选 B 的同伴，冷晴灰蓝的群体压迫墙瞬间裂开，主角立刻挺直腰杆微笑指向 B",
+        "阳光街头现实映射：大家盲目排起长队的普通奶茶店 vs 会议室全员迎合离谱方案时，第一只勇敢举起的手点亮整间屋子"
+      ],
+      "verifiedSource": "Solomon E. Asch（1951, 1955）· Scientific American（经典阿希线段从众实验：75% 参与者至少盲从一次；出现 1 位同伴打破一致后，从众率从约 32% 骤降至约 5%）",
+      "suggestedCoverMotif": "crowd_ignite",
+      "status": "backlog",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "diderot-effect",
+      "title": "狄德罗效应",
+      "enTitle": "DIDEROT EFFECT",
+      "tag": "一眼秒懂 · 消费多米诺",
+      "summary": "你本来只打算买一双漂亮的新白鞋，穿上后突然觉得旧裤子太土、买了新裤子又嫌旧外套不配、换了新外套又觉得旧包掉价——一件新东西像推倒多米诺骨牌，不知不觉掏空了你的钱包。",
+      "viralHook": "纯视觉连续换装/换家具多米诺喜剧，静音看 3 秒就能笑出声并立刻懂在讲什么！精准吐槽当代人买一送十式配套消费，评论区天然疯狂对号入座。",
+      "customVisualMetaphors": [
+        "明亮阳光卧室穿衣镜前：主角开心穿上闪闪发光的新球鞋，镜子里的旧牛仔裤瞬间变成灰扑扑的素描线 → 啪一下换新裤 → 旧卫衣变灰 → 换新外套 → 换新包 → 换整套房间摆设",
+        "视角拉开反差笑点：满屋子金光闪闪的新物件旁，主角摊开空空如也、飞出一只小飞蛾的干瘪钱包",
+        "清醒解药倒带：主角拆开新鞋后，直接在旁边画下一道清爽的金色止步线，舒心穿着新鞋搭配心爱旧衣大步走出晴朗家门"
+      ],
+      "verifiedSource": "Denis Diderot（1769/1772）· Regrets on Parting with My Old Dressing Gown（《与旧睡袍别离的懊悔》）；Grant McCracken（1988）· Culture and Consumption（正式命名“狄德罗效应”）",
+      "suggestedCoverMotif": "cards_gold",
+      "status": "backlog",
+      "addedAt": "2026-12-24"
     }
   ]
 }
