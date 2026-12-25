@@ -391,29 +391,21 @@ export const ChenMoCharacter: React.FC<{
 
       {/* Upper Body Group with natural breathing */}
       <g transform={`translate(0, ${breathe})`}>
-        {/* Crisp Ivory Dress Shirt base & belt */}
+        {/* Casual Home Knit Sweater Crewneck (ZERO office tie!) */}
         <path
           d="M -46 -32 C -46 -46 -26 -54 0 -54 C 26 -54 46 -46 46 -32 L 42 96 L -42 96 Z"
           fill="#fffdf8"
           stroke="#cbbca6"
           strokeWidth="2.4"
         />
-        {/* Tailored Knit Vest over shirt (V-neck exposing neat collar & tie/open neck) */}
         <path
-          d="M -44 -30 C -44 -43 -25 -50 -14 -50 L 0 -18 L 14 -50 C 25 -50 44 -43 44 -30 L 40 94 L -40 94 Z"
-          fill={`url(#${uid}-vest)`}
-          stroke="#283440"
+          d="M -45 -30 C -45 -44 -26 -52 -15 -52 C -8 -40 8 -40 15 -52 C 26 -52 45 -44 45 -30 L 42 94 L -42 94 Z"
+          fill={isTense ? '#5b7188' : '#739181'}
+          stroke="#2c3a46"
           strokeWidth="2.4"
         />
-        {/* Ribbed knit vest hem & subtle texture lines */}
-        <rect x="-40" y="84" width="80" height="10" rx="2" fill="#2c3947" />
-        <line x1="-22" y1="-22" x2="-24" y2="80" stroke="#627c94" strokeWidth="1.6" opacity="0.32" />
-        <line x1="22" y1="-22" x2="24" y2="80" stroke="#627c94" strokeWidth="1.6" opacity="0.32" />
-
-        {/* Shirt Collar & Subtle Warm Tie (neat working professional look) */}
-        <polygon points="-14,-52 0,-34 -18,-36" fill="#ffffff" stroke="#c8baa4" strokeWidth="1.8" />
-        <polygon points="14,-52 0,-34 18,-36" fill="#ffffff" stroke="#c8baa4" strokeWidth="1.8" />
-        <polygon points="-4,-38 4,-38 7,-16 0,-8 -7,-16" fill={isTense ? '#9a4a44' : '#c87e32'} />
+        <rect x="-42" y="84" width="84" height="10" rx="3" fill={isTense ? '#435568' : '#577264'} />
+        <path d="M -15 -52 Q 0 -38 15 -52" fill="none" stroke="#f7f2e8" strokeWidth="4" strokeLinecap="round" />
 
         {/* Back Arm & Front Arm tailored by mood */}
         {isTense && (
@@ -616,6 +608,215 @@ export const ChenMoCharacter: React.FC<{
             </g>
           )}
         </g>
+      </g>
+    </g>
+  );
+};
+
+/**
+ * High-Detail Everyday Protagonist Carrying a Brimming Bowl of Hot Soup (9/10 Universal Story!)
+ * Side-three-quarter walking posture in cozy casual oatmeal sweater & denim jeans.
+ * Three crystal-clear storytelling states:
+ *  - 'tense_staring': hunched slightly forward, staring anxiously down at the rim, trembling wrists!
+ *  - 'spilling': shocked expression, hot golden soup sloshing dynamically over the bowl rim!
+ *  - 'calm_looking_ahead': upright relaxed stride looking smoothly forward toward the dining table!
+ */
+export const EverydaySoupCarrier: React.FC<{
+  x: number;
+  y: number;
+  scale?: number;
+  state: 'tense_staring' | 'spilling' | 'calm_looking_ahead';
+  frame?: number;
+  holdingBowl?: boolean;
+}> = ({ x, y, scale = 1, state, frame = 0, holdingBowl = true }) => {
+  const isTense = state === 'tense_staring';
+  const isSpilling = state === 'spilling';
+  const isCalm = state === 'calm_looking_ahead';
+
+  const walkSwing = isCalm
+    ? Math.sin(frame * 0.24) * 14
+    : isTense
+    ? Math.sin(frame * 0.16) * 5
+    : 0;
+  const tremorY = isTense ? Math.sin(frame * 1.6) * 2.8 : isSpilling ? Math.sin(frame * 2.0) * 4.2 : 0;
+  const tremorRot = isTense ? Math.sin(frame * 1.2) * 3.5 : isSpilling ? 13 : 0;
+  const headPitch = isTense ? 24 : isSpilling ? 18 : -2;
+  const steamSway = Math.sin(frame * 0.15) * 5;
+
+  return (
+    <g transform={`translate(${x}, ${y}) scale(${scale})`}>
+      {/* Soft grounded floor shadow */}
+      <ellipse cx="4" cy="242" rx="74" ry="14" fill="rgba(56, 44, 32, 0.16)" />
+
+      {/* Casual Relaxed Denim Trousers & Sneakers */}
+      <g>
+        {/* Back leg */}
+        <path
+          d={`M -16 86 L 12 86 L ${6 - walkSwing} 224 L ${-22 - walkSwing} 224 Z`}
+          fill="#4a6178"
+          stroke="#314456"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <rect x={-26 - walkSwing} y="220" width="42" height="18" rx="8" fill="#f7f4ee" stroke="#7c8a98" strokeWidth="2.2" />
+        {/* Front leg */}
+        <path
+          d={`M -8 86 L 22 86 L ${28 + walkSwing} 224 L ${0 + walkSwing} 224 Z`}
+          fill="#58728c"
+          stroke="#314456"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <rect x={-2 + walkSwing} y="220" width="44" height="18" rx="8" fill="#ffffff" stroke="#7c8a98" strokeWidth="2.2" />
+      </g>
+
+      {/* Cozy Casual Home Oatmeal Knit Sweater Torso (tilts forward slightly when tense!) */}
+      <g transform={`rotate(${isTense ? 6 : isSpilling ? 4 : 0} 0 80)`}>
+        <path
+          d="M -40 -42 C -40 -58 -20 -68 4 -68 C 28 -68 44 -56 44 -38 L 40 92 L -38 92 Z"
+          fill={isCalm ? '#e6cca4' : '#d4c3aa'}
+          stroke="#a88f6c"
+          strokeWidth="2.6"
+        />
+        {/* Ribbed knit sweater hem & crewneck */}
+        <rect x="-38" y="80" width="78" height="12" rx="4" fill={isCalm ? '#d6b482' : '#c0ad92'} />
+        <path d="M -14 -64 Q 4 -52 22 -64" fill="none" stroke="#fff9ee" strokeWidth="4.5" strokeLinecap="round" />
+
+        {/* Back Arm */}
+        <path
+          d={
+            holdingBowl
+              ? `M 24 -38 C 46 -6 66 8 92 ${8 + tremorY}`
+              : 'M 24 -38 C 44 -4 52 28 42 54'
+          }
+          fill="none"
+          stroke={isCalm ? '#d6b482' : '#c0ad92'}
+          strokeWidth="22"
+          strokeLinecap="round"
+        />
+
+        {/* Expressive Side-Three-Quarter Head */}
+        <g transform={`translate(8, -108) rotate(${headPitch})`}>
+          <rect x="-11" y="24" width="22" height="24" rx="8" fill="#eab996" />
+          <circle cx="0" cy="0" r="42" fill="#f9d5b8" stroke="#cca07e" strokeWidth="2.4" />
+          {/* Natural layered dark hair */}
+          <path
+            d="M -42 -4 C -44 -36 -18 -50 14 -46 C 36 -42 46 -22 42 -6 C 28 -22 6 -26 -14 -18 C -22 -4 -24 14 -34 20 C -38 14 -41 6 -42 -4 Z"
+            fill="#2b231e"
+          />
+          <circle cx="-24" cy="6" r="8.5" fill="#ecc09e" stroke="#c89a78" strokeWidth="1.6" />
+
+          {/* Facial Expressions by State */}
+          {isTense && (
+            <g>
+              {/* Furrowed brow & eyes locked rigidly downward toward the soup rim! */}
+              <line x1="8" y1="-16" x2="26" y2="-11" stroke="#2c221c" strokeWidth="3.2" strokeLinecap="round" />
+              <circle cx="20" cy="-2" r="4" fill="#231c18" />
+              <circle cx="21" cy="-3.5" r="1.4" fill="#ffffff" />
+              {/* Tight anxious lips */}
+              <line x1="12" y1="20" x2="26" y2="20" stroke="#8a5244" strokeWidth="2.8" strokeLinecap="round" />
+              {/* Sweat bead on forehead */}
+              <path d="M -2 -18 C 2 -10 2 -4 -2 -4 C -6 -4 -6 -10 -2 -18 Z" fill="#82bee8" stroke="#4a88ba" strokeWidth="1.2" />
+            </g>
+          )}
+
+          {isSpilling && (
+            <g>
+              {/* Shocked raised brow, wide startled eye, open O mouth! */}
+              <path d="M 6 -20 Q 18 -26 28 -18" fill="none" stroke="#2c221c" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="20" cy="-4" r="6.2" fill="#ffffff" stroke="#231c18" strokeWidth="2" />
+              <circle cx="21" cy="-3" r="2.6" fill="#231c18" />
+              <ellipse cx="22" cy="20" rx="6" ry="5" fill="#7c463c" />
+              <path d="M -2 -16 C 3 -6 3 1 -2 1 C -7 1 -7 -6 -2 -16 Z" fill="#82bee8" stroke="#4a88ba" strokeWidth="1.4" />
+            </g>
+          )}
+
+          {isCalm && (
+            <g>
+              {/* Relaxed warm brow, calm gaze straight forward at the dining table, easy smile! */}
+              <path d="M 8 -16 Q 18 -20 28 -16" fill="none" stroke="#2c221c" strokeWidth="2.8" strokeLinecap="round" />
+              <circle cx="22" cy="-5" r="4" fill="#231c18" />
+              <circle cx="23.5" cy="-6.5" r="1.5" fill="#ffffff" />
+              <path d="M 10 17 Q 20 25 29 16" fill="none" stroke="#8a4e3e" strokeWidth="2.8" strokeLinecap="round" />
+            </g>
+          )}
+        </g>
+
+        {/* Front Arm & Brimming Hot Ceramic Soup Bowl! */}
+        {holdingBowl ? (
+          <g>
+            <path
+              d={`M -16 -36 C -10 10 24 22 72 ${14 + tremorY}`}
+              fill="none"
+              stroke={isCalm ? '#e6cca4' : '#d4c3aa'}
+              strokeWidth="23"
+              strokeLinecap="round"
+            />
+
+            {/* HERO PROP: Brimming Porcelain Bowl of Hot Golden Soup! */}
+            <g transform={`translate(114, ${10 + tremorY}) rotate(${tremorRot})`}>
+              {/* Soft rising hot soup steam */}
+              <g stroke="#e7a646" strokeWidth="3.2" strokeLinecap="round" fill="none" opacity="0.65">
+                <path d={`M -18 -22 Q ${-24 + steamSway} -42 -16 -62`} />
+                <path d={`M 2 -26 Q ${10 - steamSway} -48 2 -70`} />
+                <path d={`M 20 -20 Q ${26 + steamSway * 0.8} -40 18 -58`} />
+              </g>
+
+              {/* Tremor shock arcs beside wrists when tense! */}
+              {isTense && (
+                <g stroke="#d44040" strokeWidth="2.8" fill="none" strokeLinecap="round" opacity="0.76">
+                  <path d="M -64 -10 Q -74 4 -64 18" />
+                  <path d="M 64 -10 Q 74 4 64 18" />
+                </g>
+              )}
+
+              {/* Porcelain bowl exterior */}
+              <path
+                d="M -52 -6 C -52 30 -32 42 0 42 C 32 42 52 30 52 -6 Z"
+                fill="#fffdf8"
+                stroke="#8aa0b4"
+                strokeWidth="3.2"
+              />
+              {/* Traditional subtle ceramic rim accent band */}
+              <path d="M -48 4 Q 0 12 48 4" fill="none" stroke="#6c8fae" strokeWidth="3" opacity="0.68" />
+              <rect x="-24" y="40" width="48" height="8" rx="4" fill="#eef3f8" stroke="#8aa0b4" strokeWidth="2.2" />
+
+              {/* Golden hot soup surface right at the brim */}
+              <ellipse cx="0" cy="-6" rx="50" ry="12" fill="#f2ad3a" stroke="#d48418" strokeWidth="2.4" />
+              {/* Green scallion rings floating in soup */}
+              <ellipse cx="-14" cy="-7" rx="6" ry="2.6" fill="#6aa058" />
+              <ellipse cx="14" cy="-4" rx="5.5" ry="2.4" fill="#6aa058" />
+              <ellipse cx="2" cy="-9" rx="7" ry="3" fill="#fff4c4" opacity="0.82" />
+
+              {/* Dynamic Hot Amber Soup Splashing Over Rim on Spill! */}
+              {isSpilling && (
+                <g fill="#eba026" stroke="#c87410" strokeWidth="1.6">
+                  <path d="M 38 -8 C 62 -24 88 -12 96 14 C 82 4 64 2 44 4 Z" />
+                  <circle cx="88" cy="34" r="9" />
+                  <circle cx="106" cy="58" r="7" />
+                  <circle cx="72" cy="72" r="8" />
+                  <circle cx="96" cy="96" r="6" />
+                </g>
+              )}
+
+              {/* Both hands gripping sides of the bowl */}
+              <circle cx="-48" cy="10" r="12" fill="#f9d5b8" stroke="#c89674" strokeWidth="2.2" />
+              <circle cx="48" cy="10" r="12" fill="#f9d5b8" stroke="#c89674" strokeWidth="2.2" />
+            </g>
+          </g>
+        ) : (
+          <g>
+            {/* Relaxed arm gently resting after setting bowl smoothly on dining table! */}
+            <path
+              d="M -16 -36 C -14 6 12 36 42 42"
+              fill="none"
+              stroke="#e6cca4"
+              strokeWidth="22"
+              strokeLinecap="round"
+            />
+            <circle cx="46" cy="42" r="12" fill="#f9d5b8" stroke="#c89674" strokeWidth="2.2" />
+          </g>
+        )}
       </g>
     </g>
   );

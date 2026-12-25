@@ -26,10 +26,11 @@ export const Ep10Scene4ExperimentAndPhone: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const isPhoneStory = frame >= 164;
+  const isPhoneStory = frame >= 145;
 
-  // --- Scene 4A Brass Desk Bell Ring Pulses (exact sync to audio hits at 25.95..29.02s!) ---
-  const ringFrames = [33, 53, 72, 96, 106, 116, 125];
+  // --- Scene 4A Brass Desk Bell Ring Pulses (exact sync to audio hits at 24.85s..27.25s!) ---
+  // Scene 4 starts at global f710 (23.67s); 24.85s = f746 = local f36!
+  const ringFrames = [36, 57, 87, 97, 108];
   let bellPulse = 0;
   let totalRings = 0;
   for (const rf of ringFrames) {
@@ -39,35 +40,36 @@ export const Ep10Scene4ExperimentAndPhone: React.FC = () => {
       bellPulse = Math.max(bellPulse, Math.exp(-dt * 0.24));
     }
   }
-  const isReboundPhase = frame >= 92;
+  const isReboundPhase = frame >= 82;
   const stageEnter = spring({ frame, fps, config: { damping: 15, stiffness: 150 } });
-  const cardLeftIn = spring({ frame: Math.max(0, frame - 16), fps, config: { damping: 14, stiffness: 150 } });
-  const cardRightIn = spring({ frame: Math.max(0, frame - 88), fps, config: { damping: 14, stiffness: 165 } });
+  const cardLeftIn = spring({ frame: Math.max(0, frame - 14), fps, config: { damping: 14, stiffness: 150 } });
+  const cardRightIn = spring({ frame: Math.max(0, frame - 78), fps, config: { damping: 14, stiffness: 165 } });
 
-  // --- Scene 4B Afternoon Desk Phone-Flip Story (local f164..f340 -> fB 0..176) ---
-  const fB = Math.max(0, frame - 164);
+  // --- Scene 4B Afternoon Desk Phone-Flip Story (local f145..f337 -> fB 0..192) ---
+  // Exact 32.95s accent = global f989 = local f279 => fB = 134!
+  const fB = Math.max(0, frame - 145);
   const deskEnter = spring({ frame: fB, fps, config: { damping: 16, stiffness: 135 } });
   // Timeline of hand & phone:
-  //   fB 0..36: slams phone face-down firmly on desk
-  //   fB 36..82: hand pulls back away from phone, tries to focus on notebook
-  //   fB 82..116: hand uncontrollably inches back toward phone
-  //   fB 116..176: flips phone face-up, screen glows showing silent chat conversation!
-  const isPhoneFlippedUp = fB >= 112;
+  //   fB 0..38: slams phone face-down firmly on desk
+  //   fB 38..92: hand pulls back away from phone, tries to focus on notebook
+  //   fB 92..132: hand uncontrollably inches back toward phone
+  //   fB 132..192: flips phone face-up right on 32.95s accent, screen glows showing silent chat!
+  const isPhoneFlippedUp = fB >= 132;
   const handOffsetX =
-    fB < 30
-      ? interpolate(fB, [0, 26], [140, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
-      : fB < 78
-      ? interpolate(fB, [36, 72], [0, 170], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) })
-      : fB < 112
-      ? interpolate(fB, [78, 108], [170, 6], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) })
-      : interpolate(fB, [112, 136], [6, 95], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+    fB < 36
+      ? interpolate(fB, [0, 30], [140, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
+      : fB < 92
+      ? interpolate(fB, [42, 86], [0, 170], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) })
+      : fB < 132
+      ? interpolate(fB, [92, 128], [170, 6], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) })
+      : interpolate(fB, [132, 156], [6, 95], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
 
   const phoneFlipScale =
-    fB >= 106 && fB <= 120
-      ? Math.abs(Math.cos(((fB - 106) / 14) * Math.PI))
+    fB >= 125 && fB <= 139
+      ? Math.abs(Math.cos(((fB - 125) / 14) * Math.PI))
       : 1;
   const screenGlow = isPhoneFlippedUp
-    ? interpolate(fB, [114, 132], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    ? interpolate(fB, [134, 152], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
     : 0;
 
   return (

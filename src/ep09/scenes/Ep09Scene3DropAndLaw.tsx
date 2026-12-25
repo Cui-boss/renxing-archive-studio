@@ -235,7 +235,8 @@ export const Ep09Scene3DropAndLaw: React.FC = () => {
   // =========================================================================
   const fLaw = frame - 128;
   const titleIn = spring({ frame: fLaw, fps, config: { damping: 14, stiffness: 150 } });
-  const subIn = spring({ frame: Math.max(0, fLaw - 16), fps, config: { damping: 15, stiffness: 145 } });
+  const subIn = spring({ frame: Math.max(0, fLaw - 14), fps, config: { damping: 15, stiffness: 145 } });
+  const proofIn = spring({ frame: Math.max(0, fLaw - 46), fps, config: { damping: 14, stiffness: 165 } });
   const ruleW = interpolate(fLaw, [10, 32], [0, 740], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -259,12 +260,12 @@ export const Ep09Scene3DropAndLaw: React.FC = () => {
 
       <div
         style={{
-          marginBottom: 26,
+          marginBottom: 22,
           transform: `scale(${interpolate(titleIn, [0, 1], [0.82, 1])})`,
           opacity: titleIn,
         }}
       >
-        <AronsonWarmthCrest size={136} />
+        <AronsonWarmthCrest size={128} />
       </div>
 
       <div
@@ -278,7 +279,7 @@ export const Ep09Scene3DropAndLaw: React.FC = () => {
           fontSize: 30,
           letterSpacing: '0.24em',
           color: '#b6620c',
-          marginBottom: 24,
+          marginBottom: 20,
           opacity: titleIn,
         }}
       >
@@ -289,7 +290,7 @@ export const Ep09Scene3DropAndLaw: React.FC = () => {
         style={{
           fontFamily: 'var(--font-serif)',
           fontWeight: 900,
-          fontSize: 138,
+          fontSize: 136,
           letterSpacing: '0.16em',
           color: '#231911',
           lineHeight: 1.08,
@@ -302,10 +303,10 @@ export const Ep09Scene3DropAndLaw: React.FC = () => {
 
       <div
         style={{
-          marginTop: 14,
+          marginTop: 12,
           fontFamily: 'Georgia, serif',
           fontWeight: 700,
-          fontSize: 30,
+          fontSize: 28,
           letterSpacing: '0.28em',
           color: '#b46a16',
           opacity: titleIn,
@@ -320,8 +321,8 @@ export const Ep09Scene3DropAndLaw: React.FC = () => {
           height: 4,
           borderRadius: 99,
           background: 'linear-gradient(90deg, transparent 0%, #d8861e 20%, #d8861e 80%, transparent 100%)',
-          marginTop: 34,
-          marginBottom: 32,
+          marginTop: 28,
+          marginBottom: 26,
         }}
       />
 
@@ -329,15 +330,46 @@ export const Ep09Scene3DropAndLaw: React.FC = () => {
         style={{
           fontFamily: 'var(--font-serif)',
           fontWeight: 900,
-          fontSize: 54,
+          fontSize: 52,
           letterSpacing: '0.08em',
           color: '#2f2319',
           opacity: subIn,
-          transform: `translateY(${(1 - subIn) * 20}px)`,
+          transform: `translateY(${(1 - subIn) * 18}px)`,
         }}
       >
         好感随<span style={{ color: '#c8680e' }}>递增</span>而升温，因
         <span style={{ color: '#c83434' }}>递减</span>而瞬间结冰
+      </div>
+
+      {/* Concise 1-line verified 1965 classic experiment proof pill (cleanly replaces bloated 6s bar-chart slide!) */}
+      <div
+        style={{
+          marginTop: 34,
+          padding: '16px 46px',
+          borderRadius: 999,
+          background: 'rgba(255, 253, 248, 0.94)',
+          border: '2.5px solid #d9973c',
+          boxShadow: '0 14px 36px rgba(154, 102, 30, 0.14)',
+          fontFamily: 'var(--font-sans)',
+          fontWeight: 800,
+          fontSize: 34,
+          letterSpacing: '0.06em',
+          color: '#34261a',
+          opacity: proofIn,
+          transform: `translateY(${(1 - proofIn) * 18}px)`,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 20,
+        }}
+      >
+        <span style={{ color: '#9c6218', fontFamily: 'Georgia, serif', fontWeight: 900 }}>1965 经典实验</span>
+        <span>
+          先冷后暖 <strong style={{ color: '#c4620a', fontFamily: 'Georgia, serif' }}>+7.67</strong> 最高
+        </span>
+        <span style={{ color: '#c9a672' }}>｜</span>
+        <span>
+          先暖后冷 <strong style={{ color: '#c83232', fontFamily: 'Georgia, serif' }}>+0.87</strong> 垫底
+        </span>
       </div>
     </AbsoluteFill>
   );

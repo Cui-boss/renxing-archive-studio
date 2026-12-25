@@ -1,27 +1,25 @@
 /**
- * Episode 10 Master Audio Synthesizer & Mixer — 《白熊效应 (WHITE BEAR EFFECT)》
- * Exact 69.80s (2094 frames @ 30fps) 1:1 lock to assets/bgm/midnight_plucked_trap.mp3!
+ * Episode 10 Master Audio Synthesizer & Mixer — 《白熊效应 (WHITE BEAR EFFECT)》 (50s Compact Remake)
+ * Exact 51.37s (1541 frames @ 30fps) 1:1 lock to assets/bgm/midnight_plucked_trap.mp3!
  *
- * EP09+ GOLDEN BALANCE SPECIFICATION (饱满 BGM + 拟音微收 0.85×):
- *  - Modern Trap BGM bed kept full & punchy: BGM_GAIN = 0.74 (target BGM bed RMS 0.17 - 0.20)
- *  - Foley active RMS tuned gently below BGM bed at 0.80x - 0.90x (target ~0.85x, RMS 0.145 - 0.170)
- *  - Gentle micro sidechain ducking (150ms - 380ms, 14% - 26% dip) on hero story Foley moments
+ * COMPACT 50s + GENTLE ACCENT SFX SPECIFICATION (饱满 BGM + 轻柔点缀拟音 0.62×):
+ *  - Modern Trap BGM bed kept full & punchy: BGM_GAIN = 0.75 (target BGM bed RMS 0.17 - 0.20)
+ *  - Foley active RMS softened to 0.55x - 0.68x of BGM bed (target ~0.62x, RMS 0.105 - 0.128)
+ *  - Gentle micro sidechain ducking (120ms - 280ms, 8% - 16% dip) — silky smooth, zero pumping
  *  - Smooth tanh soft-limiter holding master peak crisp at 0.92 - 0.97 with ZERO digital clipping!
- *  - Bespoke Episode 10 Realistic Life-Story Foley Palette:
- *      • Scene 0 (0.00s - 2.80s): Crisp editorial typography pulse ticks, shutter snap, crimson stamp hit
- *      • Scene 1 (2.80s - 6.13s): Bright morning 5-card fan swooshes, card lock chime & hero plaque reveal
- *      • Scene 2A (6.13s - 11.50s): Late-night bedroom digital clock ticks (00:15->04:10) + restless heartbeat thumps
- *      • Scene 2B (11.53s - 16.63s): Conference room trembling index-card rustle + tense heartbeat + freeze hush
- *      • Scene 3A (16.65s DROP!): Warm cinema Drop boom + crisp 2.8kHz monitor-scanner radar pulses
- *      • Scene 3B (20.93s - 24.83s): Monumental law plaque harmonic chord swell
- *      • Scene 4A (24.85s - 30.30s): Authentic 1987 Wegner brass desk-bell rings ("Ding! Ding-ding!") for suppression & rebound!
- *      • Scene 4B (30.33s - 36.20s): Phone placed face-down on oak table + hesitant finger tap + screen wake chime
- *      • Scene 5A (36.23s - 41.03s): Tense double heartbeat vs calm sunlit harmonic harp glide
- *      • Scene 5B (41.05s BREAKTHROUGH!): Golden tape rewind + warm bedside lamp switch click + crisp book page turn
- *      • Scene 5C (45.53s - 49.97s): Confident breath + warm sunlit conference room applause swell
- *      • Scene 6 (50.00s - 59.47s): Two practical playbook cards paper slide + warm chime
- *      • Scene 7 (59.50s - 67.57s): Gentle afternoon breeze + ceramic mug setdown + 65.25s warm bass resolution
- *      • Scene 8 (67.60s - 69.80s): Crisp archival card snap & bell shimmer
+ *  - Bespoke 9/10 Universal Everyday Story Foley Palette (ZERO office/work sounds!):
+ *      • Scene 0 (0.00s - 2.80s): Editorial typography ticks & shutter snap ("为什么越不想怎样，就偏偏越怎样？")
+ *      • Scene 1 (2.80s - 6.13s): Bright morning 5-card draw swooshes & lock chime
+ *      • Scene 2A (6.13s - 11.50s): Moonlit bedroom insomnia ("明天要早起", 00:15->04:10 clock ticks + heartbeat)
+ *      • Scene 2B (11.53s - 16.63s): Home dining room carrying brimming soup bowl -> wrist tremor -> soft splash spill!
+ *      • Scene 3A (16.67s - 20.67s): 16.65s DROP warm boom + crisp brain monitor-scanner pings
+ *      • Scene 3B (20.70s - 23.70s): Monumental Bright Law Naming 《白熊效应》 chord
+ *      • Scene 4A (23.73s - 28.50s): Authentic 1987 Wegner brass desk-bell rings ("Ding!") anchored at 24.85s accent!
+ *      • Scene 4B (28.53s - 34.93s): Afternoon oak table phone face-down tap -> 32.95s fingers flip screen open!
+ *      • Scene 5A (34.97s - 41.03s): Home dining room soup reversal — steady footsteps + calm ceramic bowl set-down!
+ *      • Scene 5B (41.07s - 45.60s): EXACT 41.05s Golden Rewind -> warm bedside lamp click + crisp book page turn!
+ *      • Scene 6 (45.63s - 49.15s): Sunlit billowing window breeze + calm mug rest + warm harmonic resolution
+ *      • Scene 7 (49.17s - 51.37s): Exact 2.20s Pause-to-Read Archive Card crisp snap + smooth 1.2s audio fade
  */
 const fs = require('fs');
 const path = require('path');
@@ -30,7 +28,7 @@ const { execFileSync } = require('child_process');
 const ffmpegPath = require('ffmpeg-static');
 
 const SR = 48000;
-const DURATION_SEC = 69.8;
+const DURATION_SEC = 51.37; // Covers exact 1541 frames @ 30fps (51.3667s)
 const totalSamples = Math.floor(DURATION_SEC * SR);
 
 const audioDir = path.join(__dirname, '..', 'public', 'audio');
@@ -90,9 +88,9 @@ const sfxR = new Float32Array(totalSamples);
 const duckEnv = new Float32Array(totalSamples);
 duckEnv.fill(1.0);
 
-// EP09+ GOLDEN BALANCE: BGM bed RMS ~0.185, SFX active RMS ~0.85x of BGM (0.145-0.170)
-const BGM_GAIN = 0.74;
-const SFX_MASTER_BOOST = 2.42;
+// COMPACT 50s GENTLE ACCENT BALANCE: BGM bed RMS ~0.19, SFX active RMS ~0.62x (0.105 - 0.128)
+const BGM_GAIN = 0.68;
+const SFX_MASTER_BOOST = 2.48;
 
 for (let i = 0; i < availSamples; i++) {
   const p = dataOffset + i * 4;
@@ -100,7 +98,7 @@ for (let i = 0; i < availSamples; i++) {
   bgmR[i] = (rawBuf.readInt16LE(p + 2) / 32768) * BGM_GAIN;
 }
 
-let seed = 2026122510;
+let seed = 2026122519;
 function rand() {
   seed = (seed * 1664525 + 1013904223) >>> 0;
   return (seed / 0xffffffff) * 2 - 1;
@@ -113,75 +111,74 @@ function addSample(idx, monoVal, pan = 0) {
   sfxR[idx] += monoVal * Math.sin(angle);
 }
 
-function duckBgm(startSec, durSec = 0.28, depth = 0.20) {
+// Gentle micro sidechain ducking (8% - 16% dip, 120ms - 280ms)
+function duckBgm(startSec, durSec = 0.20, depth = 0.12) {
+  const clampedDepth = Math.min(0.16, Math.max(0.06, depth));
   const start = Math.floor(Math.max(0, startSec - 0.015) * SR);
-  const len = Math.floor(durSec * SR);
+  const len = Math.floor(Math.min(0.28, durSec) * SR);
   const attack = Math.max(1, Math.floor(0.018 * SR));
   for (let i = 0; i < len; i++) {
     const idx = start + i;
     if (idx < 0 || idx >= totalSamples) continue;
     const dip =
       i < attack
-        ? (i / attack) * depth
-        : depth * Math.pow(1 - (i - attack) / Math.max(1, len - attack), 1.45);
+        ? (i / attack) * clampedDepth
+        : clampedDepth * Math.pow(1 - (i - attack) / Math.max(1, len - attack), 1.5);
     duckEnv[idx] = Math.min(duckEnv[idx], 1 - dip);
   }
 }
 
-/** Crisp editorial pulse tick (phone-speaker audible 2.4kHz-3.8kHz wooden click) */
-function addCrispTick(timeSec, amp = 0.44, pan = 0, pitchMul = 1.0) {
+function addCrispTick(timeSec, amp = 0.42, pan = 0, pitchMul = 1.0) {
   const start = Math.floor(timeSec * SR);
-  const len = Math.floor(0.08 * SR);
+  const len = Math.floor(0.075 * SR);
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    const env = Math.exp(-t * 58);
+    const env = Math.exp(-t * 60);
     const body =
       Math.sin(2 * Math.PI * 1680 * pitchMul * t) * 0.55 +
-      Math.sin(2 * Math.PI * 3340 * pitchMul * t) * 0.35 +
-      rand() * Math.exp(-t * 180) * 0.28;
+      Math.sin(2 * Math.PI * 3240 * pitchMul * t) * 0.32 +
+      rand() * Math.exp(-t * 180) * 0.24;
     addSample(start + i, body * env * amp, pan);
   }
 }
 
-/** Mechanical editorial shutter snap (Scene 0B reveal & card snap) */
-function addShutterSnap(timeSec, amp = 0.54, pan = 0) {
-  duckBgm(timeSec, 0.22, 0.18);
+function addShutterSnap(timeSec, amp = 0.50, pan = 0) {
+  duckBgm(timeSec, 0.18, 0.12);
   const start = Math.floor(timeSec * SR);
-  const len = Math.floor(0.14 * SR);
+  const len = Math.floor(0.13 * SR);
   let lp = 0;
   for (let i = 0; i < len; i++) {
     const t = i / SR;
     const n = rand();
     lp = lp * 0.62 + n * 0.38;
-    const click1 = Math.exp(-t * 95) * (Math.sin(2 * Math.PI * 1950 * t) * 0.48 + (n - lp) * 0.72);
+    const click1 = Math.exp(-t * 95) * (Math.sin(2 * Math.PI * 1920 * t) * 0.46 + (n - lp) * 0.64);
     const click2 =
       t > 0.032
-        ? Math.exp(-(t - 0.032) * 85) * Math.sin(2 * Math.PI * 2650 * (t - 0.032)) * 0.42
+        ? Math.exp(-(t - 0.032) * 85) * Math.sin(2 * Math.PI * 2580 * (t - 0.032)) * 0.38
         : 0;
-    const lowThump = Math.exp(-t * 36) * Math.sin(2 * Math.PI * 135 * t) * 0.44;
+    const lowThump = Math.exp(-t * 36) * Math.sin(2 * Math.PI * 135 * t) * 0.40;
     addSample(start + i, (click1 + click2 + lowThump) * amp, pan);
   }
 }
 
-/** Warm cinema boom with 2x harmonic body (audible on smartphone speakers!) */
-function addCinemaBoom(timeSec, amp = 0.68, durSec = 0.84) {
-  duckBgm(timeSec, 0.38, 0.25);
+function addCinemaBoom(timeSec, amp = 0.58, durSec = 0.74) {
+  duckBgm(timeSec, 0.26, 0.15);
   const start = Math.floor(timeSec * SR);
   const len = Math.floor(durSec * SR);
   let phase = 0;
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    const freq = 52 + 88 * Math.exp(-t * 14);
+    const freq = 52 + 82 * Math.exp(-t * 14);
     phase += (2 * Math.PI * freq) / SR;
-    const env = Math.min(1, t / 0.008) * Math.exp(-t * 4.2);
-    const sub = Math.sin(phase) * 0.62 + Math.sin(phase * 2.0) * 0.42 + Math.sin(phase * 3.0) * 0.16;
-    const punch = Math.exp(-t * 52) * (Math.sin(2 * Math.PI * 240 * t) * 0.45 + rand() * 0.25);
+    const env = Math.min(1, t / 0.008) * Math.exp(-t * 4.4);
+    const sub = Math.sin(phase) * 0.60 + Math.sin(phase * 2.0) * 0.38 + Math.sin(phase * 3.0) * 0.14;
+    const punch = Math.exp(-t * 52) * (Math.sin(2 * Math.PI * 230 * t) * 0.40 + rand() * 0.20);
     addSample(start + i, (sub * env + punch) * amp, 0);
   }
 }
 
-/** Soft air/paper whoosh transition */
-function addWhoosh(timeSec, durSec = 0.36, amp = 0.48, pan = 0, pitchMul = 1.0) {
+function addWhoosh(timeSec, durSec = 0.32, amp = 0.42, pan = 0, pitchMul = 1.0) {
+  duckBgm(timeSec, 0.16, 0.08);
   const start = Math.floor(timeSec * SR);
   const len = Math.floor(durSec * SR);
   let bp1 = 0;
@@ -189,18 +186,18 @@ function addWhoosh(timeSec, durSec = 0.36, amp = 0.48, pan = 0, pitchMul = 1.0) 
   for (let i = 0; i < len; i++) {
     const u = i / len;
     const env = Math.sin(Math.PI * u) * Math.pow(u, 0.35);
-    const cutoff = 0.05 + 0.28 * Math.sin(Math.PI * u) * pitchMul;
+    const cutoff = 0.05 + 0.26 * Math.sin(Math.PI * u) * pitchMul;
     const n = rand();
     bp1 += cutoff * (n - bp1);
     bp2 += cutoff * 0.55 * (bp1 - bp2);
-    const air = (bp1 - bp2) * 2.1;
-    const tone = Math.sin(2 * Math.PI * (340 + 420 * u) * pitchMul * (i / SR)) * 0.14;
+    const air = (bp1 - bp2) * 1.9;
+    const tone = Math.sin(2 * Math.PI * (340 + 400 * u) * pitchMul * (i / SR)) * 0.12;
     addSample(start + i, (air + tone) * env * amp, pan * (1 - 2 * u));
   }
 }
 
-/** Crisp 5-card paper deck flick */
-function addCardSnap(timeSec, durSec = 0.18, amp = 0.48, pan = 0) {
+function addCardSnap(timeSec, durSec = 0.18, amp = 0.44, pan = 0) {
+  duckBgm(timeSec, 0.14, 0.09);
   const start = Math.floor(timeSec * SR);
   const len = Math.floor(durSec * SR);
   let hp = 0;
@@ -211,87 +208,123 @@ function addCardSnap(timeSec, durSec = 0.18, amp = 0.48, pan = 0) {
     hp = 0.72 * (hp + n - prev);
     prev = n;
     const env = Math.exp(-t * 28);
-    const body = hp * 0.55 + Math.sin(2 * Math.PI * 1450 * t) * Math.exp(-t * 48) * 0.46;
+    const body = hp * 0.50 + Math.sin(2 * Math.PI * 1450 * t) * Math.exp(-t * 48) * 0.44;
     addSample(start + i, body * env * amp, pan);
   }
 }
 
-/** Warm sunlit bell chime (glassy acoustic harmonic ping) */
-function addSunlitChime(timeSec, freq = 880, durSec = 1.4, amp = 0.46, pan = 0) {
+function addSunlitChime(timeSec, freq = 880, durSec = 1.3, amp = 0.42, pan = 0) {
   const start = Math.floor(timeSec * SR);
   const len = Math.floor(durSec * SR);
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    const env = Math.min(1, t / 0.006) * Math.exp(-t * 3.1);
+    const env = Math.min(1, t / 0.006) * Math.exp(-t * 3.2);
     const s =
-      Math.sin(2 * Math.PI * freq * t) * 0.58 +
-      Math.sin(2 * Math.PI * freq * 2.0 * t) * 0.28 * Math.exp(-t * 4.5) +
-      Math.sin(2 * Math.PI * freq * 3.01 * t) * 0.12 * Math.exp(-t * 7.5);
+      Math.sin(2 * Math.PI * freq * t) * 0.56 +
+      Math.sin(2 * Math.PI * freq * 2.0 * t) * 0.26 * Math.exp(-t * 4.5) +
+      Math.sin(2 * Math.PI * freq * 3.01 * t) * 0.10 * Math.exp(-t * 7.5);
     addSample(start + i, s * env * amp, pan);
   }
 }
 
-/** Authentic 1987 Wegner Experiment Brass Service Desk Bell ("DING!") — Hero signature Foley! */
-function addBrassDeskBell(timeSec, amp = 0.58, pan = 0, pitchShift = 1.0) {
-  duckBgm(timeSec, 0.24, 0.20);
+/** Authentic 1987 Wegner Brass Service Desk Bell ("DING!") — soft & crystal-clear */
+function addBrassDeskBell(timeSec, amp = 0.50, pan = 0, pitchShift = 1.0) {
+  duckBgm(timeSec, 0.18, 0.12);
   const start = Math.floor(timeSec * SR);
-  const len = Math.floor(1.35 * SR);
-  const f0 = 2093 * pitchShift; // Bright brass desk bell fundamental (~2.1kHz)
+  const len = Math.floor(1.15 * SR);
+  const f0 = 2093 * pitchShift;
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    // Crisp metallic striker tap in first 12ms
     const striker =
       Math.exp(-t * 240) *
-      (Math.sin(2 * Math.PI * 4800 * t) * 0.48 + rand() * 0.42);
-    // Inharmonic brass bell partials (classic service bell shimmer)
+      (Math.sin(2 * Math.PI * 4400 * t) * 0.40 + rand() * 0.34);
     const ring =
-      Math.sin(2 * Math.PI * f0 * t) * Math.exp(-t * 2.6) * 0.52 +
-      Math.sin(2 * Math.PI * f0 * 1.98 * t) * Math.exp(-t * 4.2) * 0.30 +
-      Math.sin(2 * Math.PI * f0 * 2.76 * t) * Math.exp(-t * 5.8) * 0.18 +
-      Math.sin(2 * Math.PI * f0 * 0.5 * t) * Math.exp(-t * 4.8) * 0.16;
-    const env = Math.min(1, t / 0.0025);
+      Math.sin(2 * Math.PI * f0 * t) * Math.exp(-t * 2.8) * 0.50 +
+      Math.sin(2 * Math.PI * f0 * 1.98 * t) * Math.exp(-t * 4.5) * 0.26 +
+      Math.sin(2 * Math.PI * f0 * 2.76 * t) * Math.exp(-t * 6.0) * 0.15 +
+      Math.sin(2 * Math.PI * f0 * 0.5 * t) * Math.exp(-t * 5.0) * 0.16;
+    const env = Math.min(1, t / 0.003);
     addSample(start + i, (striker + ring) * env * amp, pan);
   }
 }
 
-/** Subtle restless double heartbeat thump (bedroom insomnia & conference tension) */
-function addHeartbeat(timeSec, amp = 0.50, pan = 0) {
+function addHeartbeat(timeSec, amp = 0.44, pan = 0) {
   const beats = [
     { dt: 0, gain: 1.0, freq: 78 },
-    { dt: 0.19, gain: 0.72, freq: 92 },
+    { dt: 0.19, gain: 0.70, freq: 92 },
   ];
   for (const b of beats) {
     const start = Math.floor((timeSec + b.dt) * SR);
-    const len = Math.floor(0.18 * SR);
+    const len = Math.floor(0.16 * SR);
     for (let i = 0; i < len; i++) {
       const t = i / SR;
       const env = Math.min(1, t / 0.008) * Math.exp(-t * 20);
       const val =
         Math.sin(2 * Math.PI * b.freq * t) * 0.58 +
-        Math.sin(2 * Math.PI * b.freq * 2.0 * t) * 0.38;
+        Math.sin(2 * Math.PI * b.freq * 2.0 * t) * 0.36;
       addSample(start + i, val * env * amp * b.gain, pan);
     }
   }
 }
 
-/** Crisp night digital clock tick (distinct hollow quartz click) */
-function addClockTick(timeSec, amp = 0.44, pan = 0.18, high = true) {
+function addClockTick(timeSec, amp = 0.40, pan = 0.16, high = true) {
   const start = Math.floor(timeSec * SR);
-  const len = Math.floor(0.055 * SR);
-  const f = high ? 2850 : 2250;
+  const len = Math.floor(0.05 * SR);
+  const f = high ? 2780 : 2200;
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    const env = Math.exp(-t * 92);
+    const env = Math.exp(-t * 95);
     const s =
-      Math.sin(2 * Math.PI * f * t) * 0.55 +
-      Math.sin(2 * Math.PI * f * 1.62 * t) * 0.32 +
-      rand() * Math.exp(-t * 220) * 0.25;
+      Math.sin(2 * Math.PI * f * t) * 0.54 +
+      Math.sin(2 * Math.PI * f * 1.62 * t) * 0.28 +
+      rand() * Math.exp(-t * 220) * 0.22;
     addSample(start + i, s * env * amp, pan);
   }
 }
 
-/** Nervous paper index-card tremor / page turn */
-function addPaperRustle(timeSec, durSec = 0.34, amp = 0.46, pan = 0) {
+/** Realistic soft soup bowl liquid slosh & spill splash on wood/floor (Scene 2B!) */
+function addSoupSplash(timeSec, amp = 0.50, pan = 0.05) {
+  duckBgm(timeSec, 0.22, 0.13);
+  const start = Math.floor(timeSec * SR);
+  const len = Math.floor(0.42 * SR);
+  let lp = 0;
+  let hp = 0;
+  let prev = 0;
+  for (let i = 0; i < len; i++) {
+    const t = i / SR;
+    const p = i / len;
+    const env = Math.min(1, t / 0.008) * Math.exp(-t * 7.5);
+    // Warm bubbling splash droplets + soft liquid slap
+    const drop1 = Math.sin(2 * Math.PI * (520 + 820 * p) * t) * Math.exp(-t * 18) * 0.42;
+    const drop2 =
+      t > 0.08
+        ? Math.sin(2 * Math.PI * (740 + 680 * (t - 0.08)) * (t - 0.08)) * Math.exp(-(t - 0.08) * 24) * 0.32
+        : 0;
+    const n = rand();
+    lp += (0.14 + 0.18 * (1 - p)) * (n - lp);
+    hp = 0.72 * (hp + lp - prev);
+    prev = lp;
+    addSample(start + i, (drop1 + drop2 + hp * 0.85) * env * amp, pan);
+  }
+}
+
+/** Gentle porcelain soup bowl placed steadily onto wooden dining table (Scene 5A breakthrough!) */
+function addCeramicBowlSet(timeSec, amp = 0.48, pan = 0.08) {
+  duckBgm(timeSec, 0.16, 0.10);
+  const start = Math.floor(timeSec * SR);
+  const len = Math.floor(0.22 * SR);
+  for (let i = 0; i < len; i++) {
+    const t = i / SR;
+    const env = Math.min(1, t / 0.002) * Math.exp(-t * 24);
+    const wood = Math.sin(2 * Math.PI * 220 * t) * Math.exp(-t * 36) * 0.52;
+    const porcelain =
+      Math.sin(2 * Math.PI * 1580 * t) * Math.exp(-t * 32) * 0.42 +
+      Math.sin(2 * Math.PI * 2840 * t) * Math.exp(-t * 48) * 0.24;
+    addSample(start + i, (wood + porcelain) * env * amp, pan);
+  }
+}
+
+function addPaperRustle(timeSec, durSec = 0.34, amp = 0.42, pan = 0) {
   const start = Math.floor(timeSec * SR);
   const len = Math.floor(durSec * SR);
   let hp = 0;
@@ -301,98 +334,73 @@ function addPaperRustle(timeSec, durSec = 0.34, amp = 0.46, pan = 0) {
     const u = i / len;
     const env = Math.sin(Math.PI * u) * (0.65 + 0.35 * Math.sin(u * Math.PI * 7));
     const n = rand();
-    hp = 0.8 * (hp + n - prev);
+    hp = 0.78 * (hp + n - prev);
     prev = n;
     lp = lp * 0.42 + hp * 0.58;
-    addSample(start + i, lp * env * amp * 1.5, pan);
+    addSample(start + i, lp * env * amp * 1.35, pan);
   }
 }
 
-/** Background Monitoring System Radar Ping (Scene 3A DROP — crisp 2.75kHz scan blip!) */
-function addMonitorPing(timeSec, amp = 0.46, pan = 0.22, freq = 2760) {
+function addMonitorPing(timeSec, amp = 0.42, pan = 0.22, freq = 2680) {
   const start = Math.floor(timeSec * SR);
-  const len = Math.floor(0.24 * SR);
+  const len = Math.floor(0.22 * SR);
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    const env = Math.min(1, t / 0.004) * Math.exp(-t * 14);
+    const env = Math.min(1, t / 0.004) * Math.exp(-t * 15);
     const val =
-      Math.sin(2 * Math.PI * freq * t) * 0.65 +
-      Math.sin(2 * Math.PI * freq * 1.5 * t) * 0.25 * Math.exp(-t * 22);
+      Math.sin(2 * Math.PI * freq * t) * 0.62 +
+      Math.sin(2 * Math.PI * freq * 1.5 * t) * 0.22 * Math.exp(-t * 22);
     addSample(start + i, val * env * amp, pan);
   }
 }
 
-/** Phone set down on solid oak wood table (Scene 4B) */
-function addPhoneWoodTap(timeSec, amp = 0.54, pan = 0.14) {
-  duckBgm(timeSec, 0.20, 0.16);
+function addPhoneWoodTap(timeSec, amp = 0.48, pan = 0.12) {
+  duckBgm(timeSec, 0.16, 0.10);
   const start = Math.floor(timeSec * SR);
-  const len = Math.floor(0.14 * SR);
+  const len = Math.floor(0.13 * SR);
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    const env = Math.exp(-t * 38);
+    const env = Math.exp(-t * 40);
     const wood =
-      Math.sin(2 * Math.PI * 310 * t) * 0.55 +
-      Math.sin(2 * Math.PI * 780 * t) * 0.32 * Math.exp(-t * 60) +
-      Math.sin(2 * Math.PI * 1920 * t) * 0.24 * Math.exp(-t * 120) +
-      rand() * Math.exp(-t * 160) * 0.35;
+      Math.sin(2 * Math.PI * 300 * t) * 0.54 +
+      Math.sin(2 * Math.PI * 760 * t) * 0.30 * Math.exp(-t * 62) +
+      Math.sin(2 * Math.PI * 1880 * t) * 0.22 * Math.exp(-t * 120) +
+      rand() * Math.exp(-t * 160) * 0.30;
     addSample(start + i, wood * env * amp, pan);
   }
 }
 
-/** Warm bedside lamp click switch (Scene 5B breakthrough) */
-function addLampSwitchClick(timeSec, amp = 0.50, pan = -0.18) {
+function addLampSwitchClick(timeSec, amp = 0.46, pan = -0.16) {
   const start = Math.floor(timeSec * SR);
   const len = Math.floor(0.08 * SR);
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    const c1 = Math.exp(-t * 140) * (Math.sin(2 * Math.PI * 2400 * t) * 0.55 + rand() * 0.4);
+    const c1 = Math.exp(-t * 140) * (Math.sin(2 * Math.PI * 2350 * t) * 0.52 + rand() * 0.34);
     const c2 =
       t > 0.024
-        ? Math.exp(-(t - 0.024) * 120) * Math.sin(2 * Math.PI * 3650 * (t - 0.024)) * 0.52
+        ? Math.exp(-(t - 0.024) * 120) * Math.sin(2 * Math.PI * 3480 * (t - 0.024)) * 0.48
         : 0;
     addSample(start + i, (c1 + c2) * amp, pan);
   }
 }
 
-/** Bright golden rewind glide into 41.05s breakthrough */
-function addBrightRewind(timeSec, durSec = 0.52, amp = 0.54) {
-  duckBgm(timeSec, durSec + 0.14, 0.20);
+function addBrightRewind(timeSec, durSec = 0.48, amp = 0.48) {
+  duckBgm(timeSec, 0.26, 0.14);
   const start = Math.floor(timeSec * SR);
   const len = Math.floor(durSec * SR);
   let ph = 0;
   for (let i = 0; i < len; i++) {
     const u = i / len;
-    const freq = 320 + 1380 * Math.pow(u, 1.75);
+    const freq = 320 + 1280 * Math.pow(u, 1.75);
     ph += (2 * Math.PI * freq) / SR;
     const env = Math.sin(Math.PI * u) * (0.45 + 0.55 * u);
-    const s = Math.sin(ph) * 0.52 + Math.sin(ph * 1.5) * 0.26 + rand() * 0.14 * u;
-    addSample(start + i, s * env * amp, -0.3 + 0.6 * u);
+    const s = Math.sin(ph) * 0.50 + Math.sin(ph * 1.5) * 0.24 + rand() * 0.12 * u;
+    addSample(start + i, s * env * amp, -0.28 + 0.56 * u);
   }
 }
 
-/** Warm subtle sunlit applause swell (Scene 5C conference room success!) */
-function addWarmApplause(timeSec, durSec = 1.65, amp = 0.44) {
-  const start = Math.floor(timeSec * SR);
-  const claps = 26;
-  for (let c = 0; c < claps; c++) {
-    const offsetSec = (c / claps) * (durSec * 0.78) + Math.abs(rand()) * 0.18;
-    const cStart = start + Math.floor(offsetSec * SR);
-    const cLen = Math.floor(0.065 * SR);
-    const pan = rand() * 0.68;
-    const envScale = Math.sin(Math.PI * Math.min(1, offsetSec / durSec));
-    let bp = 0;
-    for (let i = 0; i < cLen; i++) {
-      const t = i / SR;
-      const n = rand();
-      bp = bp * 0.55 + n * 0.45;
-      const clap = (n - bp * 0.6) * Math.exp(-t * 58);
-      addSample(cStart + i, clap * amp * 0.72 * (0.45 + 0.55 * envScale), pan);
-    }
-  }
-}
-
-/** Smooth pre-hit tension riser */
-function addRiser(timeSec, durSec = 0.90, amp = 0.52) {
+function addRiser(timeSec, durSec = 0.84, amp = 0.46) {
+  duckBgm(timeSec + durSec * 0.35, 0.24, 0.11);
   const start = Math.floor(timeSec * SR);
   const len = Math.floor(durSec * SR);
   let lp = 0;
@@ -401,160 +409,124 @@ function addRiser(timeSec, durSec = 0.90, amp = 0.52) {
     const u = i / len;
     const env = Math.pow(u, 2.1);
     const n = rand();
-    const alpha = 0.04 + 0.34 * u;
+    const alpha = 0.04 + 0.32 * u;
     lp += alpha * (n - lp);
-    const f = 220 + 820 * u * u;
+    const f = 220 + 780 * u * u;
     ph += (2 * Math.PI * f) / SR;
-    addSample(start + i, (lp * 1.15 + Math.sin(ph) * 0.28) * env * amp, 0);
+    addSample(start + i, (lp * 1.05 + Math.sin(ph) * 0.26) * env * amp, 0);
   }
 }
 
-/** Subtle chilly dissonant pulse when speech freezes (Scene 2B) */
-function addFreezeHush(timeSec, amp = 0.46) {
-  duckBgm(timeSec, 0.32, 0.22);
+function addFreezeHush(timeSec, amp = 0.42) {
+  duckBgm(timeSec, 0.22, 0.12);
   const start = Math.floor(timeSec * SR);
-  const len = Math.floor(0.45 * SR);
+  const len = Math.floor(0.40 * SR);
   for (let i = 0; i < len; i++) {
     const t = i / SR;
-    const env = Math.min(1, t / 0.015) * Math.exp(-t * 5.2);
+    const env = Math.min(1, t / 0.015) * Math.exp(-t * 5.6);
     const tone =
-      Math.sin(2 * Math.PI * 466.16 * t) * 0.42 +
-      Math.sin(2 * Math.PI * 493.88 * t) * 0.34 +
-      Math.sin(2 * Math.PI * 195 * t) * 0.30;
+      Math.sin(2 * Math.PI * 466.16 * t) * 0.40 +
+      Math.sin(2 * Math.PI * 493.88 * t) * 0.32 +
+      Math.sin(2 * Math.PI * 195 * t) * 0.28;
     addSample(start + i, tone * env * amp, 0);
   }
 }
 
 // ============================================================================
-// EPISODE 10 TIMELINE FOLEY SCORE (1:1 LOCK TO 2094 FRAMES / 69.80s)
+// EPISODE 10 TIMELINE FOLEY SCORE (1:1 LOCK TO 1541 FRAMES / 51.37s)
 // ============================================================================
 
-// Scene 0 (0.00s - 2.80s, f0..f83): Pure Editorial Typography Hook ("为什么越不想怎样，就偏偏越怎样？")
-addCrispTick(0.10, 0.48, -0.18, 1.05);
-addCrispTick(0.54, 0.50, 0.18, 1.18);
-addShutterSnap(1.27, 0.56, 0);                  // Exact f38 sharp shutter snap to Phase 0B!
-addCinemaBoom(1.53, 0.62, 0.58);                // Exact f46 crimson stamp hit ("就偏偏越怎样？")
-addRiser(2.15, 0.62, 0.48);                     // Smooth swell into 2.80s card draw!
+// Scene 0 (0.00s - 2.80s, f0..f83): Pure Editorial Hook ("为什么越不想怎样，就偏偏越怎样？")
+addCrispTick(0.10, 0.44, -0.16, 1.05);
+addCrispTick(0.54, 0.46, 0.16, 1.16);
+addShutterSnap(1.27, 0.50, 0);                  // Exact f38 sharp shutter snap
+addCinemaBoom(1.53, 0.54, 0.54);                // Exact f46 crimson stamp hit
+addRiser(2.15, 0.60, 0.42);
 
-// Scene 1 (2.80s - 6.13s, f84..f183): Bright Morning 5-Card Draw Ritual & Hero Plaque
-addWhoosh(2.80, 0.36, 0.50, 0, 1.08);
-addCardSnap(3.13, 0.16, 0.46, -0.35);
-addCardSnap(3.47, 0.16, 0.46, -0.18);
-addCardSnap(3.80, 0.16, 0.46, 0.0);
-addCardSnap(4.13, 0.16, 0.46, 0.18);
-addCardSnap(4.47, 0.18, 0.50, 0.35);
-addSunlitChime(4.60, 880.0, 1.25, 0.48, 0);     // Lock onto NO.10 《白熊效应》!
-addWhoosh(5.18, 0.34, 0.50, 0, 1.16);           // Hero plaque unfold
-addSunlitChime(5.26, 1046.5, 1.35, 0.46, 0.12);
+// Scene 1 (2.80s - 6.13s, f84..f183): Bright Morning 5-Card Draw Ritual
+addWhoosh(2.80, 0.32, 0.44, 0, 1.06);
+addCardSnap(3.13, 0.15, 0.42, -0.32);
+addCardSnap(3.47, 0.15, 0.42, -0.16);
+addCardSnap(3.80, 0.15, 0.42, 0.0);
+addCardSnap(4.13, 0.15, 0.42, 0.16);
+addCardSnap(4.47, 0.17, 0.44, 0.32);
+addSunlitChime(4.60, 880.0, 1.15, 0.42, 0);
+addWhoosh(5.18, 0.30, 0.44, 0, 1.14);
+addSunlitChime(5.26, 1046.5, 1.25, 0.40, 0.10);
 
-// Scene 2A (6.13s - 11.50s, f184..f345): Late-Night Bedroom Insomnia (00:15 -> 01:40 -> 02:55 -> 04:10)
-addWhoosh(6.13, 0.38, 0.46, -0.15, 0.96);
-addClockTick(6.90, 0.46, 0.25, true);           // 00:15
-addHeartbeat(7.35, 0.50, -0.10);
-addClockTick(8.10, 0.48, 0.25, false);          // 01:40
-addHeartbeat(8.55, 0.52, -0.10);
-addClockTick(9.30, 0.50, 0.25, true);           // 02:55
-addHeartbeat(9.80, 0.54, -0.10);
-addClockTick(10.45, 0.54, 0.25, true);          // 04:10 wide-awake shock!
-addFreezeHush(10.52, 0.46);
+// Scene 2A (6.13s - 11.50s, f184..f345): Moonlit Bedroom Insomnia ("明天要早起", 00:15->04:10)
+addWhoosh(6.13, 0.32, 0.42, -0.14, 0.96);
+addClockTick(6.90, 0.42, 0.22, true);           // 00:15
+addHeartbeat(7.35, 0.44, -0.10);
+addClockTick(8.10, 0.44, 0.22, false);          // 01:40
+addHeartbeat(8.55, 0.46, -0.10);
+addClockTick(9.30, 0.46, 0.22, true);           // 02:55
+addClockTick(10.45, 0.48, 0.22, true);          // 04:10 wide-awake!
+addFreezeHush(10.52, 0.42);
 
-// Scene 2B (11.53s - 16.63s, f346..f499): Sunlit Conference Room Presentation Freeze!
-addWhoosh(11.53, 0.34, 0.48, 0.15, 1.04);
-addPaperRustle(12.20, 0.38, 0.48, -0.22);       // Trembling index card in hand
-addHeartbeat(12.85, 0.52, 0.0);
-addPaperRustle(13.65, 0.36, 0.50, -0.18);
-addFreezeHush(14.55, 0.52);                     // Sudden mental blank on stage!
-addCrispTick(14.62, 0.48, 0.0, 0.82);
-addRiser(15.65, 0.98, 0.62);                    // Swell cleanly into exact 16.65s DROP!
+// Scene 2B (11.53s - 16.63s, f346..f499): Home Dining Room Carrying Brimming Hot Soup -> Slosh Spill!
+addWhoosh(11.53, 0.30, 0.42, 0.14, 1.04);
+addHeartbeat(12.45, 0.44, 0.0);                 // Tense tight shoulders walking slowly
+addCrispTick(13.25, 0.38, -0.14, 0.92);         // Subtle wrist tremor
+addSoupSplash(14.35, 0.52, 0.05);               // Soup sloshes over rim onto table/floor!
+addFreezeHush(14.48, 0.42);
+addRiser(15.72, 0.90, 0.50);                    // Swell cleanly into exact 16.65s DROP!
 
-// Scene 3A (16.67s - 20.90s, f500..f627): EXACT 16.65s DROP! Dual-System Brain Monitor Mechanism!
-addCinemaBoom(16.65, 0.72, 0.92);               // Exact Trap DROP boom!
-addMonitorPing(17.20, 0.48, 0.26, 2680);        // Monitor system scan #1 ("Have I thought about it?")
-addCrispTick(17.55, 0.44, -0.22, 1.0);
-addMonitorPing(18.15, 0.50, 0.26, 2860);        // Scan #2 -> Re-triggers thought!
-addMonitorPing(19.10, 0.52, 0.26, 3040);        // Scan #3 -> Loop intensifies!
-addMonitorPing(20.00, 0.54, 0.26, 3220);        // Scan #4!
+// Scene 3A (16.67s - 20.67s, f500..f619): EXACT 16.65s DROP! Dual-System Brain Monitor Loop!
+addCinemaBoom(16.65, 0.62, 0.80);               // Exact Trap DROP boom!
+addMonitorPing(17.20, 0.44, 0.24, 2660);        // Scan #1
+addMonitorPing(18.12, 0.46, 0.24, 2840);        // Scan #2
+addMonitorPing(19.05, 0.48, 0.24, 3020);        // Scan #3
+addMonitorPing(19.95, 0.48, 0.24, 3180);        // Scan #4
 
-// Scene 3B (20.93s - 24.83s, f628..f745): Monumental Law Naming 《白熊效应》
-addWhoosh(20.93, 0.40, 0.52, 0, 1.12);
-addCinemaBoom(21.02, 0.60, 0.74);
-addSunlitChime(21.08, 523.25, 1.8, 0.46, -0.24);
-addSunlitChime(21.26, 783.99, 1.8, 0.46, 0.24);
-addSunlitChime(21.48, 1046.5, 1.8, 0.44, 0.0);
+// Scene 3B (20.70s - 23.70s, f620..f709): Monumental Law Naming 《白熊效应》
+addWhoosh(20.70, 0.34, 0.44, 0, 1.12);
+addCinemaBoom(20.78, 0.54, 0.66);
+addSunlitChime(20.84, 523.25, 1.5, 0.42, -0.22);
+addSunlitChime(21.02, 783.99, 1.5, 0.42, 0.22);
 
-// Scene 4A (24.87s - 30.30s, f746..f909): EXACT 24.85s ACCENT! 1987 Wegner Brass Desk Bell Experiment!
-addWhoosh(24.85, 0.36, 0.50, 0, 1.08);
-// Phase 1: Suppression 5-min — bell keeps ringing uncontrollably!
-addBrassDeskBell(25.95, 0.56, -0.26, 1.0);      // Ring #1!
-addBrassDeskBell(26.62, 0.56, -0.22, 1.02);     // Ring #2!
-addBrassDeskBell(27.25, 0.58, -0.18, 1.0);      // Ring #3!
-// Phase 2: Post-suppression Rebound Surge — rapid celebratory/shocking burst of rings!
-addBrassDeskBell(28.05, 0.60, 0.16, 1.05);
-addBrassDeskBell(28.38, 0.58, 0.22, 1.08);
-addBrassDeskBell(28.70, 0.60, 0.26, 1.05);
-addBrassDeskBell(29.02, 0.62, 0.28, 1.10);
+// Scene 4A (23.73s - 28.50s, f710..f854): 1987 Wegner Brass Desk-Bell Experiment (Anchored on 24.85s accent!)
+addWhoosh(23.73, 0.32, 0.42, 0, 1.08);
+addBrassDeskBell(24.85, 0.50, -0.22, 1.0);      // EXACT 24.85s ACCENT: Suppression Ring #1!
+addBrassDeskBell(25.55, 0.50, -0.16, 1.02);     // Suppression Ring #2
+addBrassDeskBell(26.55, 0.52, 0.14, 1.05);      // Rebound Surge Ring #3
+addBrassDeskBell(26.90, 0.50, 0.20, 1.08);      // Rebound Surge Ring #4
+addBrassDeskBell(27.25, 0.52, 0.24, 1.10);      // Rebound Surge Ring #5
 
-// Scene 4B (30.33s - 36.20s, f910..f1086): Afternoon Cafe Desk — Trying to Forget Someone (Phone Flip!)
-addWhoosh(30.33, 0.36, 0.46, -0.14, 0.98);
-addPhoneWoodTap(31.35, 0.56, 0.12);             // Slaps phone face-down firmly on wooden desk
-addCrispTick(32.95, 0.46, 0.14, 0.96);          // 32.95s accent — hesitant fingers inch back
-addPhoneWoodTap(34.10, 0.52, 0.14);             // Picks up & flips phone back over
-addSunlitChime(34.32, 1318.5, 0.95, 0.38, 0.16);// Phone screen light-up ping
+// Scene 4B (28.53s - 34.93s, f855..f1047): Afternoon Oak Table — Trying to Forget Someone (Phone-Flip!)
+addWhoosh(28.53, 0.32, 0.42, -0.12, 0.98);
+addPhoneWoodTap(29.75, 0.50, 0.10);             // Slaps phone face-down firmly ("绝不看了！")
+addCrispTick(31.85, 0.40, 0.12, 0.94);          // Hesitant fingers creep back
+addPhoneWoodTap(32.95, 0.48, 0.12);             // EXACT 32.95s ACCENT: flips phone face-up!
+addSunlitChime(33.15, 1318.5, 0.90, 0.34, 0.14);// Screen glows with silent chat
 
-// Scene 5A (36.23s - 41.03s, f1087..f1231): Split Comparison — Brain Doesn't Understand "DON'T"
-addWhoosh(36.23, 0.34, 0.48, 0, 1.04);
-addHeartbeat(36.95, 0.52, -0.28);               // Left cold panel: fighting tension
-addMonitorPing(37.65, 0.46, -0.26, 2750);
-addSunlitChime(38.75, 659.25, 1.45, 0.48, 0.28);// Right warm panel: shifting to positive anchor!
-addSunlitChime(39.02, 880.0, 1.45, 0.48, 0.28);
-addRiser(40.15, 0.88, 0.56);                    // Swell cleanly into 41.05s breakthrough!
+// Scene 5A (34.97s - 41.03s, f1048..f1231): Story Breakthrough 1 — Home Dining Room Carrying Hot Soup Steadily!
+addWhoosh(34.97, 0.32, 0.42, 0, 1.10);
+addSunlitChime(35.85, 659.25, 1.30, 0.42, -0.18);
+addCeramicBowlSet(38.15, 0.50, 0.08);           // Sets full steaming bowl down smoothly — zero spill!
+addSunlitChime(38.30, 880.0, 1.35, 0.42, 0.14);
+addRiser(40.18, 0.84, 0.46);                    // Swell cleanly into 41.05s Golden Rewind!
 
-// Scene 5B (41.07s - 45.50s, f1232..f1365): EXACT 41.05s BREAKTHROUGH! Golden Rewind -> Warm Lamp & Book!
-addBrightRewind(40.82, 0.52, 0.56);
-addCinemaBoom(41.05, 0.66, 0.74);               // Exact 41.05s breakthrough accent!
-addLampSwitchClick(41.68, 0.54, -0.18);         // Clicks on warm honey bedside lamp!
-addSunlitChime(41.78, 587.33, 1.45, 0.46, -0.15);
-addPaperRustle(43.25, 0.44, 0.50, 0.12);        // Leisurely turning pages of a paperback book
-addSunlitChime(43.80, 880.0, 1.35, 0.44, 0.18);
+// Scene 5B (41.07s - 45.60s, f1232..f1367): EXACT 41.05s BREAKTHROUGH! Golden Rewind Bedroom Warm Lamp & Book!
+addBrightRewind(40.82, 0.48, 0.50);
+addCinemaBoom(41.05, 0.58, 0.68);               // Exact 41.05s breakthrough accent!
+addLampSwitchClick(41.65, 0.48, -0.16);         // Clicks on warm honey bedside lamp
+addSunlitChime(41.78, 587.33, 1.35, 0.42, -0.14);
+addPaperRustle(43.25, 0.40, 0.44, 0.10);        // Leisurely turning pages of a paperback book
+addSunlitChime(43.80, 880.0, 1.30, 0.40, 0.16);
 
-// Scene 5C (45.53s - 49.97s, f1366..f1499): Sunlit Conference Room Calm Success & Warm Applause!
-addWhoosh(45.53, 0.36, 0.48, 0, 1.14);
-addSunlitChime(46.55, 659.25, 1.35, 0.46, -0.18);
-addSunlitChime(46.78, 880.0, 1.35, 0.46, 0.18);
-addWarmApplause(47.45, 1.95, 0.48);             // Colleagues nod & warmly applaud!
-addSunlitChime(48.10, 1046.5, 1.50, 0.44, 0.0);
+// Scene 6 (45.63s - 49.15s, f1368..f1474): Sunlit Window Breeze Finale & Warm Resolution!
+addWhoosh(45.63, 0.36, 0.42, 0, 1.06);
+addPhoneWoodTap(46.70, 0.40, 0.06);             // Ceramic mug resting peacefully
+addSunlitChime(46.80, 523.25, 1.85, 0.40, -0.24);
+addSunlitChime(47.02, 659.25, 1.85, 0.40, 0.24);
+addSunlitChime(47.24, 783.99, 1.90, 0.38, 0.0);
 
-// Scene 6A (50.00s - 54.70s, f1500..f1641): Playbook 01 — Positive Replacement Anchor
-addWhoosh(50.00, 0.36, 0.50, -0.15, 1.16);
-addCrispTick(51.05, 0.46, -0.26, 0.90);
-addSunlitChime(52.15, 880.0, 1.30, 0.48, 0.22);
-addCrispTick(52.18, 0.48, 0.22, 1.24);
+// Scene 7 (49.17s - 51.37s, f1475..f1540): Exact 2.20s Pause-to-Read Archive Card (49.15s!)
+addCardSnap(49.15, 0.22, 0.46, 0);
+addSunlitChime(49.22, 1046.5, 1.25, 0.36, 0);
 
-// Scene 6B (54.73s - 59.47s, f1642..f1784): Playbook 02 — Allow Thoughts to Pass, Drop the Fight
-addWhoosh(54.73, 0.36, 0.50, 0.15, 1.20);
-addCrispTick(55.80, 0.46, -0.24, 0.92);
-addSunlitChime(56.95, 1046.5, 1.40, 0.48, 0.22);
-addCrispTick(57.00, 0.48, 0.22, 1.26);
-
-// Scene 7 (59.50s - 67.57s, f1785..f2027): Sunlit Window Breeze Finale & 65.25s Resolution!
-addWhoosh(59.50, 0.44, 0.48, 0, 1.08);
-addPhoneWoodTap(61.15, 0.44, 0.08);             // Warm ceramic mug resting peacefully on desk
-addSunlitChime(61.22, 783.99, 1.55, 0.44, 0.0);
-for (let k = 0; k < 6; k++) {
-  addCrispTick(63.25 + k * 0.28, 0.42 + k * 0.015, k % 2 === 0 ? -0.16 : 0.16, 1.06 + k * 0.05);
-}
-addRiser(64.25, 0.98, 0.56);                    // Swell into 65.25s warm bass drop!
-addCinemaBoom(65.25, 0.66, 0.90);               // Exact 65.25s warm resolution!
-addSunlitChime(65.30, 523.25, 2.3, 0.46, -0.30); // C5
-addSunlitChime(65.52, 659.25, 2.3, 0.45, 0.30);  // E5
-addSunlitChime(65.74, 783.99, 2.3, 0.44, -0.12); // G5
-addSunlitChime(65.96, 1174.66, 2.4, 0.40, 0.12); // D6
-
-// Scene 8 (67.60s - 69.80s, f2028..f2093): Exact 2.20s Pause-to-Read Archive Card (67.6s accent!)
-addCardSnap(67.60, 0.24, 0.54, 0);
-addSunlitChime(67.66, 1046.5, 1.30, 0.40, 0);
-
-// Combine ducked BGM + boosted SFX stems & measure loudness telemetry
+// Combine ducked BGM + gently softened SFX stems & measure loudness telemetry
 const L = new Float32Array(totalSamples);
 const R = new Float32Array(totalSamples);
 let bgmSq = 0;
@@ -566,14 +538,14 @@ let sfxPeak = 0;
 for (let i = 0; i < totalSamples; i++) {
   const bl = bgmL[i] * duckEnv[i];
   const br = bgmR[i] * duckEnv[i];
-  const sl = Math.tanh(sfxL[i] * SFX_MASTER_BOOST * 0.90) * 1.01;
-  const sr = Math.tanh(sfxR[i] * SFX_MASTER_BOOST * 0.90) * 1.01;
+  const sl = Math.tanh(sfxL[i] * SFX_MASTER_BOOST * 0.88) * 0.88;
+  const sr = Math.tanh(sfxR[i] * SFX_MASTER_BOOST * 0.88) * 0.88;
   const bm = 0.5 * (bl + br);
   const sm = 0.5 * (sl + sr);
   bgmSq += bm * bm;
   bgmPeak = Math.max(bgmPeak, Math.abs(bl), Math.abs(br));
   const sa = Math.max(Math.abs(sl), Math.abs(sr));
-  if (sa > 0.01) {
+  if (sa > 0.008) {
     sfxSq += sm * sm;
     sfxActiveCount++;
   }
@@ -583,8 +555,8 @@ for (let i = 0; i < totalSamples; i++) {
   R[i] = br + sr;
 }
 
-// Smooth final 1.10s quadratic audio fade-out (68.70s - 69.80s) while archive card stays 100% crisp!
-const fadeSamples = Math.floor(1.1 * SR);
+// Smooth final 1.20s quadratic audio fade-out (50.17s - 51.37s) while archive card stays 100% crisp!
+const fadeSamples = Math.floor(1.2 * SR);
 for (let i = 0; i < fadeSamples; i++) {
   const idx = totalSamples - fadeSamples + i;
   if (idx >= 0 && idx < totalSamples) {
@@ -612,8 +584,8 @@ outBuf.writeUInt32LE(totalSamples * 4, 40);
 
 let maxPeak = 0;
 for (let i = 0; i < totalSamples; i++) {
-  const l = Math.tanh(L[i] * 1.44) * 0.97;
-  const r = Math.tanh(R[i] * 1.44) * 0.97;
+  const l = Math.tanh(L[i] * 1.62) * 0.97;
+  const r = Math.tanh(R[i] * 1.62) * 0.97;
   maxPeak = Math.max(maxPeak, Math.abs(l), Math.abs(r));
   outBuf.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(l * 32767))), 44 + i * 4);
   outBuf.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(r * 32767))), 44 + i * 4 + 2);
@@ -625,7 +597,7 @@ const bgmRms = Math.sqrt(bgmSq / totalSamples);
 const sfxActiveRms = sfxActiveCount > 0 ? Math.sqrt(sfxSq / sfxActiveCount) : 0;
 const ratio = bgmRms > 0 ? sfxActiveRms / bgmRms : 0;
 console.log(
-  `Synthesized Ep10 White Bear Effect Master WAV: ${outWavPath} (${(totalSamples / SR).toFixed(2)}s)`
+  `Synthesized Ep10 White Bear Effect Compact 50s Master WAV: ${outWavPath} (${(totalSamples / SR).toFixed(2)}s)`
 );
 console.log(
   `  BGM bed: rms=${bgmRms.toFixed(3)}, peak=${bgmPeak.toFixed(3)} | SFX active: rms=${sfxActiveRms.toFixed(3)}, peak=${sfxPeak.toFixed(3)} | Ratio=${ratio.toFixed(2)}x | Master peak=${maxPeak.toFixed(3)}`

@@ -811,9 +811,10 @@ export const SeniorZhouCharacter: React.FC<{
           </g>
         ) : (
           <g>
-            {/* Holding neat project folder */}
+            {/* Carrying a classic folded dark rain umbrella calmly */}
             <path d="M 44 -78 C 58 -36 46 8 18 16" fill="none" stroke="#3f4650" strokeWidth="24" strokeLinecap="round" />
-            <rect x="6" y="-4" width="46" height="54" rx="5" fill="#d9c6a5" stroke="#9e8560" strokeWidth="2.2" />
+            <line x1="18" y1="16" x2="26" y2="112" stroke="#2c333d" strokeWidth="9" strokeLinecap="round" />
+            <path d="M 18 16 C 14 -2 28 -8 34 4" fill="none" stroke="#8a5a32" strokeWidth="5.5" strokeLinecap="round" />
             <circle cx="18" cy="18" r="12" fill="#ecc09e" />
           </g>
         )}

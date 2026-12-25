@@ -23,7 +23,7 @@ export const Ep10Scene3DropAndLaw: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const isLawNaming = frame >= 128;
+  const isLawNaming = frame >= 120;
   const globalFrame = EP10_DROP_FRAME + frame;
   const beat = ep10BeatPulse(globalFrame);
 
@@ -39,8 +39,8 @@ export const Ep10Scene3DropAndLaw: React.FC = () => {
     easing: Easing.out(Easing.cubic),
   });
 
-  // Phase 3B springs
-  const fB = Math.max(0, frame - 128);
+  // Phase 3B springs (local f120..f209 -> 3.00s monumental law reveal!)
+  const fB = Math.max(0, frame - 120);
   const plaqueIn = spring({ frame: fB, fps, config: { damping: 14, stiffness: 155 } });
   const subIn = spring({ frame: Math.max(0, fB - 14), fps, config: { damping: 15, stiffness: 140 } });
 

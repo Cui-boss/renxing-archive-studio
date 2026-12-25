@@ -28,25 +28,25 @@ export const Ep10Scene7Finale: React.FC = () => {
   const breeze = Math.sin(frame * 0.055) * 18;
   const cloudDrift = frame * 0.35;
 
-  // Closing aphorism typography springs (resolving smoothly across 61.5s - 65.25s!)
+  // Closing aphorism typography springs (tuned cleanly to 107-frame compact 3.57s finale!)
   const line1In = spring({
-    frame: Math.max(0, frame - 28),
+    frame: Math.max(0, frame - 8),
     fps,
-    config: { damping: 16, stiffness: 120 },
+    config: { damping: 16, stiffness: 135 },
   });
   const line2In = spring({
-    frame: Math.max(0, frame - 82),
+    frame: Math.max(0, frame - 32),
     fps,
-    config: { damping: 15, stiffness: 125 },
+    config: { damping: 15, stiffness: 135 },
   });
-  const ruleGrow = interpolate(frame, [66, 98], [0, 1], {
+  const ruleGrow = interpolate(frame, [24, 52], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.out(Easing.cubic),
   });
 
-  // Warm 65.25s bass resolution golden glow swell (local f172)
-  const warmGlow = interpolate(frame, [162, 188], [0.42, 0.72], {
+  // Warm golden glow swell toward 49.15s resolution
+  const warmGlow = interpolate(frame, [58, 92], [0.42, 0.72], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });

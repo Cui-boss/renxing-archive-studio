@@ -1,66 +1,53 @@
 import React from 'react';
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import {
-  ChenMoCharacter,
   DaylightBeams,
+  EverydaySoupCarrier,
   FloatingDustMotes,
-  SeatedAudienceMember,
 } from '../components/WhiteBearStoryPrimitives';
 
 /**
- * Scene 5 (36.23s - 49.97s, global f1087..f1499, local f0..f412):
- * Mode A — Crisp 66px bright-mode bottom subtitles across all 3 beats!
+ * Scene 5 (34.93s - 45.57s, global f1048..f1367, local f0..f319):
+ * TWO PURE STORY-FIRST BREAKTHROUGHS SHOWING THE TRUTH DIRECTLY INSIDE EVERYDAY LIFE!
+ * Mode A — Crisp 66px bright-mode bottom subtitles across both beats!
  *
- *  - Scene 5A (local f0..f144, 36.23s - 41.03s):
- *      CRYSTAL-CLEAR SPLIT COMPARISON: Brain Cannot Execute "DON'T" — Give It a Positive New Focus!
- *      Left (Cool Slate ❌): "错误指令：别失眠 / 别紧张 / 别想 TA" -> jagged racing red wave + active radar
- *      Right (Honey Gold ✓): "正确指令：读两页书 / 讲第一句 / 专注手头事" -> serene golden sine wave + OFF monitor!
+ *  - Scene 5A (local f0..f183, 34.93s - 41.03s):
+ *      STORY BREAKTHROUGH 1 — SUNLIT HOME DINING ROOM CARRYING HOT SOUP STEADILY!
+ *      • Warm honey sunlight floods the SAME home dining room!
+ *      • Instead of staring rigidly at the bowl rim chanting "don't spill", Chen Mo lifts his eyes
+ *        calmly FORWARD toward the dining table (clean golden sightline arrow -> "看向前方 ✓"),
+ *        walks smoothly, and sets the brimming soup bowl onto the wooden trivet at 38.15s (local f96)
+ *        with ZERO drops spilled!
  *
- *  - Scene 5B (local f145..f278, 41.07s - 45.50s): EXACT 41.05s BREAKTHROUGH!
- *      GOLDEN REWIND BACK TO THE SAME BEDROOM!
- *      Instead of staring at 04:10 forcing sleep, Chen Mo clicks on the WARM HONEY BEDSIDE LAMP,
- *      leans comfortably against plush pillows reading a paperback essay book — eyelids naturally droop
- *      into peaceful sleep!
- *
- *  - Scene 5C (local f279..f412, 45.53s - 49.97s):
- *      SUNLIT GLASS CONFERENCE ROOM BREAKTHROUGH!
- *      Golden daylight floods the room; Chen Mo relaxes his shoulders, smiles calmly, focuses on
- *      delivering the very first sentence -> smooth presentation & warm applause from all 3 colleagues!
+ *  - Scene 5B (local f184..f319, 41.07s - 45.57s): EXACT 41.05s BREAKTHROUGH ACCENT!
+ *      STORY BREAKTHROUGH 2 — GOLDEN REWIND BACK TO THE SAME BEDROOM!
+ *      • Instead of staring at 04:10 forcing sleep, Chen Mo clicks on the WARM HONEY BEDSIDE LAMP,
+ *        leans comfortably against plush pillows reading a paperback book -> eyelids naturally droop
+ *        into peaceful sleep!
  */
 export const Ep10Scene5Breakthrough: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const phase = frame < 145 ? '5A' : frame < 279 ? '5B' : '5C';
+  const isBedroomRewind = frame >= 184;
 
-  // --- Phase 5A wave paths ---
-  const enter5A = spring({ frame, fps, config: { damping: 15, stiffness: 150 } });
-  const rightReveal = spring({ frame: Math.max(0, frame - 42), fps, config: { damping: 14, stiffness: 155 } });
+  // --- Phase 5A Home Dining Room Calm Soup Delivery (local f0..f183) ---
+  const enter5A = spring({ frame, fps, config: { damping: 15, stiffness: 145 } });
+  const isBowlPlaced = frame >= 96; // Exact 38.15s calm ceramic bowl set-down Foley!
+  const carrierX = interpolate(frame, [0, 96], [520, 1140], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.cubic),
+  });
+  const setPop = spring({
+    frame: Math.max(0, frame - 96),
+    fps,
+    config: { damping: 14, stiffness: 170 },
+  });
+  const steamSway = Math.sin(frame * 0.14) * 5;
 
-  const buildJaggedWave = () => {
-    const pts: string[] = [];
-    for (let i = 0; i <= 40; i++) {
-      const x = -280 + i * 14;
-      const y =
-        Math.sin(i * 0.9 + frame * 0.35) * 44 +
-        Math.sin(i * 2.1 - frame * 0.5) * 18;
-      pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
-    }
-    return pts.join(' ');
-  };
-
-  const buildCalmWave = () => {
-    const pts: string[] = [];
-    for (let i = 0; i <= 40; i++) {
-      const x = -280 + i * 14;
-      const y = Math.sin(i * 0.24 - frame * 0.12) * 20;
-      pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
-    }
-    return pts.join(' ');
-  };
-
-  // --- Phase 5B Golden Rewind Bedroom ---
-  const fB = Math.max(0, frame - 145);
+  // --- Phase 5B Golden Rewind Bedroom (local f184..f319 -> fB 0..135) ---
+  const fB = Math.max(0, frame - 184);
   const rewindSweep = interpolate(fB, [0, 22], [-300, 2220], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -70,184 +57,183 @@ export const Ep10Scene5Breakthrough: React.FC = () => {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const sleepyCalm = fB >= 72; // Eyelids gently relax and close with a peaceful smile!
-
-  // --- Phase 5C Sunlit Conference Room Success ---
-  const fC = Math.max(0, frame - 279);
-  const enter5C = spring({ frame: fC, fps, config: { damping: 15, stiffness: 145 } });
-  const isApplauding = fC >= 52;
+  const sleepyCalm = fB >= 72;
 
   return (
     <AbsoluteFill
       style={{
-        background:
-          phase === '5A'
-            ? 'linear-gradient(90deg, #e2ebf4 0%, #ebf1f8 49.5%, #fcf5e6 50.5%, #f7e9cc 100%)'
-            : phase === '5B'
-            ? 'linear-gradient(180deg, #f8edd9 0%, #f4e2c2 58%, #e8cfa4 100%)'
-            : 'linear-gradient(180deg, #fff9ec 0%, #f9eed8 56%, #efe0be 100%)',
+        background: !isBedroomRewind
+          ? 'linear-gradient(180deg, #fff9ec 0%, #f9eed8 56%, #efe0be 100%)'
+          : 'linear-gradient(180deg, #f8edd9 0%, #f4e2c2 58%, #e8cfa4 100%)',
         overflow: 'hidden',
       }}
     >
-      <DaylightBeams mode={phase === '5A' ? 'warm' : 'warm'} opacity={phase === '5B' ? 0.34 : 0.46} />
+      <DaylightBeams mode="warm" opacity={!isBedroomRewind ? 0.48 : 0.34} />
       <FloatingDustMotes frame={frame} warm count={16} />
 
       {/* ===================================================================
-          SCENE 5A: CLEAN SPLIT COMPARISON ("DON'T" vs "POSITIVE NEW FOCUS")
+          SCENE 5A: SUNLIT HOME DINING ROOM — LOOKING AHEAD -> STEADY DELIVERY!
          =================================================================== */}
-      {phase === '5A' && (
+      {!isBedroomRewind && (
         <svg
           width="1920"
           height="1080"
           viewBox="0 0 1920 1080"
           style={{ position: 'absolute', inset: 0, opacity: enter5A }}
         >
-          {/* Crisp Center Split Divider */}
-          <line x1="960" y1="110" x2="960" y2="870" stroke="#c8baa4" strokeWidth="3" strokeDasharray="10 10" />
+          <defs>
+            <linearGradient id="ep10-sun-home-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#fff7e2" />
+              <stop offset="100%" stopColor="#fcead0" />
+            </linearGradient>
+            <linearGradient id="ep10-sun-dining-oak" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#efd8b2" />
+              <stop offset="100%" stopColor="#d8b27e" />
+            </linearGradient>
+          </defs>
 
-          {/* LEFT PANEL: WRONG NEGATIVE COMMAND (Cool Slate + Jagged Crimson Tension) */}
-          <g transform="translate(480, 480)">
-            <rect
-              x="-370"
-              y="-320"
-              width="740"
-              height="640"
-              rx="34"
-              fill="#f7fafd"
-              stroke="#7a98b8"
-              strokeWidth="4"
-            />
-            <rect x="-370" y="-320" width="740" height="86" rx="32" fill="#4f6b8a" />
-            <rect x="-370" y="-260" width="740" height="26" fill="#4f6b8a" />
-            <text
-              x="0"
-              y="-263"
-              textAnchor="middle"
-              fontFamily="var(--font-sans)"
-              fontWeight="800"
-              fontSize="40"
-              fill="#ffffff"
-              letterSpacing="5"
-            >
-              ✕ 错误指令
-            </text>
+          {/* Warm Sunlit Home Wall Wainscoting & Hardwood Floor (Continuity with Scene 2B!) */}
+          <rect x="0" y="596" width="1920" height="170" fill="#f2e4ca" />
+          <line x1="0" y1="596" x2="1920" y2="596" stroke="#d8be92" strokeWidth="4" />
+          <rect x="0" y="766" width="1920" height="314" fill="#e8d4b2" />
+          <line x1="0" y1="766" x2="1920" y2="766" stroke="#c8a878" strokeWidth="4" />
 
-            {/* 3 Clear Everyday Negative Commands */}
-            <g transform="translate(0, -148)">
-              {['别失眠', '别紧张', '别想 TA'].map((txt, idx) => (
-                <g key={txt} transform={`translate(${(idx - 1) * 212}, 0)`}>
-                  <rect x="-92" y="-32" width="184" height="64" rx="18" fill="#fff0f0" stroke="#d44242" strokeWidth="3" />
-                  <text
-                    x="0"
-                    y="12"
-                    textAnchor="middle"
-                    fontFamily="var(--font-serif)"
-                    fontWeight="900"
-                    fontSize="36"
-                    fill="#c42b2b"
-                  >
-                    {txt}
-                  </text>
-                </g>
-              ))}
-            </g>
-
-            {/* Jagged High-Stress Brain Wave Display */}
-            <g transform="translate(0, 46)">
-              <rect x="-310" y="-90" width="620" height="180" rx="22" fill="#eef3f8" stroke="#c0cfde" strokeWidth="2.5" />
-              <path d={buildJaggedWave()} fill="none" stroke="#d43a3a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-            </g>
-
-            <text
-              x="0"
-              y="222"
-              textAnchor="middle"
-              fontFamily="var(--font-serif)"
-              fontWeight="900"
-              fontSize="46"
-              fill="#b82828"
-              letterSpacing="4"
-            >
-              念头持续反扑
-            </text>
+          {/* Kitchen Archway on Far Left */}
+          <g transform="translate(86, 152)">
+            <path d="M 0 614 L 0 96 A 140 96 0 0 1 280 96 L 280 614 Z" fill="#f7eedc" stroke="#d4b484" strokeWidth="8" />
+            <line x1="140" y1="22" x2="140" y2="132" stroke="#b29268" strokeWidth="4" />
+            <path d="M 100 132 Q 140 104 180 132 Z" fill="#d99a44" />
+            <rect x="16" y="458" width="248" height="156" fill="#ebd8b8" />
+            <rect x="16" y="446" width="248" height="18" rx="4" fill="#d2b486" />
           </g>
 
-          {/* RIGHT PANEL: RIGHT POSITIVE REPLACEMENT ANCHOR (Honey Gold + Serene Calm Wave!) */}
-          <g
-            transform={`translate(1440, 480) scale(${0.92 + rightReveal * 0.08})`}
-            opacity={rightReveal}
-          >
-            <rect
-              x="-370"
-              y="-320"
-              width="740"
-              height="640"
-              rx="34"
-              fill="#fffdf8"
-              stroke="#da8c28"
-              strokeWidth="4.5"
-            />
-            <rect x="-370" y="-320" width="740" height="86" rx="32" fill="#d4801e" />
-            <rect x="-370" y="-260" width="740" height="26" fill="#d4801e" />
-            <text
-              x="0"
-              y="-263"
-              textAnchor="middle"
-              fontFamily="var(--font-sans)"
-              fontWeight="800"
-              fontSize="40"
-              fill="#ffffff"
-              letterSpacing="5"
-            >
-              ✓ 正确指令
-            </text>
+          {/* Warm Golden Sunlit Window (Cleanly Clipped Treetops!) */}
+          <defs>
+            <clipPath id="ep10-s5a-win-clip">
+              <rect x="0" y="0" width="540" height="390" rx="14" />
+            </clipPath>
+          </defs>
+          <g transform="translate(888, 120)">
+            <g clipPath="url(#ep10-s5a-win-clip)">
+              <rect x="0" y="0" width="540" height="390" fill="url(#ep10-sun-home-sky)" />
+              <circle cx="114" cy="348" r="78" fill="#a2c48c" />
+              <circle cx="246" cy="328" r="96" fill="#8fb678" />
+              <circle cx="406" cy="344" r="82" fill="#a2c48c" />
+              <circle cx="426" cy="96" r="40" fill="#ffe188" opacity="0.88" />
+            </g>
+            <rect x="0" y="0" width="540" height="390" rx="16" fill="none" stroke="#d6b27e" strokeWidth="8" />
+            <line x1="270" y1="0" x2="270" y2="390" stroke="#d6b27e" strokeWidth="6" />
+            <line x1="0" y1="204" x2="540" y2="204" stroke="#d6b27e" strokeWidth="6" />
+            <path d="M -22 -10 L 50 -10 C 38 130 38 270 54 412 L -22 412 Z" fill="#fffdf8" opacity="0.90" />
+            <path d="M 562 -10 L 490 -10 C 502 130 502 270 486 412 L 562 412 Z" fill="#fffdf8" opacity="0.90" />
+          </g>
 
-            {/* 3 Clear Everyday Positive Focus Anchors */}
-            <g transform="translate(0, -148)">
-              {['读两页书', '讲第一句', '专注手头事'].map((txt, idx) => (
-                <g key={txt} transform={`translate(${(idx - 1) * 218}, 0)`}>
-                  <rect x="-98" y="-32" width="196" height="64" rx="18" fill="#fef4dc" stroke="#d88a24" strokeWidth="3" />
-                  <text
-                    x="0"
-                    y="12"
-                    textAnchor="middle"
-                    fontFamily="var(--font-serif)"
-                    fontWeight="900"
-                    fontSize="33"
-                    fill="#9e5208"
-                  >
-                    {txt}
-                  </text>
+          {/* Warm Framed Botanical Print */}
+          <g transform="translate(520, 186)" opacity="0.90">
+            <rect x="0" y="0" width="224" height="172" rx="10" fill="#fffdf8" stroke="#d2ae7a" strokeWidth="6" />
+            <path d="M 64 148 Q 112 46 160 148" fill="none" stroke="#7aa26c" strokeWidth="5" />
+            <ellipse cx="92" cy="96" rx="26" ry="14" fill="#92ba82" transform="rotate(-32 92 96)" />
+            <ellipse cx="134" cy="84" rx="26" ry="14" fill="#7ca86e" transform="rotate(28 134 84)" />
+          </g>
+
+          {/* HOME OAK DINING TABLE ON RIGHT */}
+          <g transform="translate(1224, 622)">
+            <rect x="86" y="-82" width="118" height="118" rx="16" fill="#eedbc0" stroke="#c8a472" strokeWidth="3.5" />
+            <rect x="330" y="-82" width="118" height="118" rx="16" fill="#eedbc0" stroke="#c8a472" strokeWidth="3.5" />
+            <rect x="38" y="34" width="24" height="196" rx="6" fill="#9a7246" />
+            <rect x="492" y="34" width="24" height="196" rx="6" fill="#9a7246" />
+            <rect x="0" y="0" width="554" height="36" rx="10" fill="url(#ep10-sun-dining-oak)" stroke="#b68a54" strokeWidth="3.5" />
+            {/* Wooden trivet */}
+            <ellipse cx="182" cy="-3" rx="64" ry="10" fill="#c89452" stroke="#926632" strokeWidth="2.4" />
+            {/* Two rice bowls & chopsticks */}
+            <path d="M 326 -24 C 326 2 396 2 396 -24 Z" fill="#fffdf8" stroke="#c4a478" strokeWidth="2.6" />
+            <line x1="414" y1="-8" x2="494" y2="-8" stroke="#9e6d3b" strokeWidth="4.5" strokeLinecap="round" />
+            <line x1="414" y1="-2" x2="494" y2="-2" stroke="#9e6d3b" strokeWidth="4.5" strokeLinecap="round" />
+            <rect x="444" y="-58" width="32" height="58" rx="10" fill="#fffaf0" stroke="#c8a676" strokeWidth="2.5" />
+            <ellipse cx="452" cy="-76" rx="18" ry="10" fill="#7aa86c" transform="rotate(-32 452 -76)" />
+            <ellipse cx="472" cy="-72" rx="18" ry="10" fill="#68985c" transform="rotate(26 472 -72)" />
+
+            {/* HERO BOWL PLACED SMOOTHLY ONTO TRIVET WITH ZERO SPILL! */}
+            {isBowlPlaced && (
+              <g transform={`translate(182, -48) scale(${0.92 + setPop * 0.16})`}>
+                {/* Radiant golden checkmark glow ring */}
+                <circle cx="0" cy="4" r={66 + setPop * 18} fill="none" stroke="#e49a24" strokeWidth="3.5" opacity={(1 - setPop * 0.65) * 0.7} />
+                <g stroke="#e7a646" strokeWidth="3.2" strokeLinecap="round" fill="none" opacity="0.72">
+                  <path d={`M -18 -22 Q ${-24 + steamSway} -42 -16 -62`} />
+                  <path d={`M 2 -26 Q ${10 - steamSway} -48 2 -70`} />
+                  <path d={`M 20 -20 Q ${26 + steamSway * 0.8} -40 18 -58`} />
                 </g>
-              ))}
-            </g>
+                <path d="M -52 -6 C -52 30 -32 42 0 42 C 32 42 52 30 52 -6 Z" fill="#fffdf8" stroke="#b6986c" strokeWidth="3.2" />
+                <path d="M -48 4 Q 0 12 48 4" fill="none" stroke="#d49642" strokeWidth="3" opacity="0.72" />
+                <rect x="-24" y="40" width="48" height="8" rx="4" fill="#f7eedc" stroke="#b6986c" strokeWidth="2.2" />
+                <ellipse cx="0" cy="-6" rx="50" ry="12" fill="#f2ad3a" stroke="#d48418" strokeWidth="2.4" />
+                <ellipse cx="-14" cy="-7" rx="6" ry="2.6" fill="#6aa058" />
+                <ellipse cx="14" cy="-4" rx="5.5" ry="2.4" fill="#6aa058" />
+                <ellipse cx="2" cy="-9" rx="7" ry="3" fill="#fff4c4" opacity="0.85" />
+              </g>
+            )}
+          </g>
 
-            {/* Serene Honey-Gold Gentle Wave Display */}
-            <g transform="translate(0, 46)">
-              <rect x="-310" y="-90" width="620" height="180" rx="22" fill="#fdf6e7" stroke="#e4c694" strokeWidth="2.5" />
-              <path d={buildCalmWave()} fill="none" stroke="#d4801e" strokeWidth="5.5" strokeLinecap="round" />
-            </g>
+          {/* CHEN MO WALKING CALMLY LOOKING FORWARD -> SETS BOWL DOWN STEADILY! */}
+          <EverydaySoupCarrier
+            x={carrierX}
+            y={592}
+            scale={1.22}
+            state="calm_looking_ahead"
+            frame={frame}
+            holdingBowl={!isBowlPlaced}
+          />
 
+          {/* Soft Golden Forward Sightline Arrow Showing Focus Shifted Ahead to the Dining Table! */}
+          {!isBowlPlaced && (
+            <g>
+              <line
+                x1={carrierX + 58}
+                y1={454}
+                x2={1360}
+                y2={582}
+                stroke="#de8a18"
+                strokeWidth="4.5"
+                strokeDasharray="14 10"
+                opacity="0.78"
+              />
+              <circle cx="1396" cy="596" r="14" fill="#f4b23c" opacity="0.45" />
+              <circle cx="1396" cy="596" r="7" fill="#de8a18" />
+            </g>
+          )}
+
+          {/* Crisp Golden Positive Focus Callout Above Head */}
+          <g transform={`translate(${Math.min(1060, carrierX + 36)}, 306)`}>
+            <rect
+              x="-168"
+              y="-36"
+              width="336"
+              height="70"
+              rx="35"
+              fill="#fff8e8"
+              stroke="#d68422"
+              strokeWidth="3.5"
+            />
             <text
               x="0"
-              y="222"
+              y="12"
               textAnchor="middle"
               fontFamily="var(--font-serif)"
               fontWeight="900"
-              fontSize="46"
-              fill="#a8580c"
-              letterSpacing="4"
+              fontSize="35"
+              fill="#a8560c"
+              letterSpacing="3"
             >
-              监控瞬间熄火
+              {isBowlPlaced ? '稳稳端住 ✓' : '看向前方餐桌 ✓'}
             </text>
           </g>
         </svg>
       )}
 
       {/* ===================================================================
-          SCENE 5B: GOLDEN REWIND BEDROOM — WARM LAMP & PAPERBACK BOOK! (f145..f278)
+          SCENE 5B: EXACT 41.05s GOLDEN REWIND BEDROOM — WARM LAMP & BOOK!
          =================================================================== */}
-      {phase === '5B' && (
+      {isBedroomRewind && (
         <svg width="1920" height="1080" viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0 }}>
           <defs>
             <radialGradient id="ep10-warm-lamp-cone" cx="50%" cy="46%" r="50%">
@@ -263,12 +249,11 @@ export const Ep10Scene5Breakthrough: React.FC = () => {
             </linearGradient>
           </defs>
 
-          {/* Warm Cozy Bedroom Wall & Wainscoting */}
           <rect x="0" y="648" width="1920" height="432" fill="#e6cfa9" />
           <line x1="0" y1="648" x2="1920" y2="648" stroke="#c8aa7c" strokeWidth="4" />
           <rect x="0" y="796" width="1920" height="284" fill="#dbbe92" />
 
-          {/* Same Architectural Moonlit Window on Left (matching Scene 2A room continuity!) */}
+          {/* Same Architectural Moonlit Window on Left (Matching Scene 2A Room Continuity!) */}
           <g transform="translate(152, 124)" opacity="0.92">
             <rect x="0" y="0" width="420" height="440" rx="14" fill="#89a5c2" stroke="#c4a67c" strokeWidth="10" />
             <rect x="24" y="290" width="68" height="146" fill="#6f8ba8" />
@@ -287,41 +272,27 @@ export const Ep10Scene5Breakthrough: React.FC = () => {
             <rect x="-38" y="-20" width="496" height="9" rx="4.5" fill="#b49266" />
           </g>
 
-          {/* Subtle Warm Framed Wall Art above Bed for Rich Cozy Room Depth */}
           <g transform="translate(756, 174)" opacity="0.75">
             <rect x="0" y="0" width="218" height="156" rx="10" fill="#fffaf0" stroke="#c8a472" strokeWidth="6" />
             <path d="M 16 138 Q 74 74 134 110 Q 176 82 202 138 Z" fill="#e6cfa4" />
             <circle cx="158" cy="52" r="18" fill="#f7dca2" />
           </g>
 
-          {/* SEAMLESS SILKY RADIANT HONEY BEDSIDE LAMP GLOW (Zero Hard Circle Edge!) */}
+          {/* Seamless Silky Radiant Honey Bedside Lamp Glow */}
           <circle cx="1524" cy="480" r="980" fill="url(#ep10-warm-lamp-cone)" />
 
-          {/* SAME BED — NOW COZY, WARM, CHEN MO PROPPED UP PEACEFULLY READING A BOOK! */}
+          {/* SAME BED — COZY, WARM, CHEN MO PROPPED UP PEACEFULLY READING A PAPERBACK BOOK! */}
           <g transform="translate(454, 496)">
             <ellipse cx="470" cy="348" rx="480" ry="26" fill="rgba(96, 68, 36, 0.16)" />
-
-            {/* Oak Headboard */}
             <rect x="780" y="-22" width="136" height="260" rx="14" fill="url(#ep10-warm-wood)" stroke="#68482c" strokeWidth="3.5" />
-            {/* Bed Frame & Mattress */}
             <rect x="20" y="218" width="896" height="96" rx="14" fill="url(#ep10-warm-wood)" stroke="#68482c" strokeWidth="3.5" />
             <rect x="44" y="308" width="26" height="40" rx="6" fill="#735032" />
             <rect x="862" y="308" width="26" height="40" rx="6" fill="#735032" />
             <rect x="34" y="168" width="844" height="62" rx="14" fill="#fffaf0" stroke="#d4bc98" strokeWidth="3" />
-
-            {/* Stacked Plush Backrest Pillows */}
             <rect x="716" y="42" width="76" height="142" rx="28" fill="#fffdf8" stroke="#d4be9e" strokeWidth="3" transform="rotate(-10 754 112)" />
 
-            {/* CHEN MO PROPPED UP COMFORTABLY READING A PAPERBACK ESSAY BOOK! */}
             <g transform="translate(658, 72)">
-              {/* Relaxed cotton pajama torso leaning comfortably back */}
-              <path
-                d="M -34 114 C -24 38 14 14 58 22 C 88 28 104 68 96 116 Z"
-                fill="#8daac6"
-                stroke="#587492"
-                strokeWidth="3"
-              />
-              {/* Neck & Warm Relaxed Head looking gently down at the book */}
+              <path d="M -34 114 C -24 38 14 14 58 22 C 88 28 104 68 96 116 Z" fill="#8daac6" stroke="#587492" strokeWidth="3" />
               <rect x="22" y="-12" width="22" height="28" rx="8" fill="#ecc09e" />
               <g transform={`translate(28, -44) rotate(${sleepyCalm ? -6 : -14})`}>
                 <circle cx="0" cy="0" r="46" fill="#f9d7bc" stroke="#cca07e" strokeWidth="2.5" />
@@ -329,7 +300,6 @@ export const Ep10Scene5Breakthrough: React.FC = () => {
                   d="M -42 -12 C -42 -42 -14 -54 16 -50 C 44 -46 50 -20 44 10 C 34 -10 18 -20 -4 -20 C -22 -20 -34 -18 -42 -12 Z"
                   fill="#2c231e"
                 />
-                {/* Peaceful relaxed eyes: gentle downward reading gaze -> serene sleepy curved smile! */}
                 {!sleepyCalm ? (
                   <g>
                     <path d="M -26 -4 Q -18 -8 -10 -4" fill="none" stroke="#2d221c" strokeWidth="2.8" strokeLinecap="round" />
@@ -338,21 +308,13 @@ export const Ep10Scene5Breakthrough: React.FC = () => {
                   </g>
                 ) : (
                   <g>
-                    {/* Content drooping peaceful closed eyelids + gentle smile! */}
                     <path d="M -28 2 Q -18 9 -8 2" fill="none" stroke="#2d221c" strokeWidth="3.2" strokeLinecap="round" />
                     <path d="M -24 20 Q -15 27 -6 20" fill="none" stroke="#8c503e" strokeWidth="2.8" strokeLinecap="round" />
                   </g>
                 )}
               </g>
 
-              {/* Arms gracefully holding open paperback book */}
-              <path
-                d="M 18 46 C -16 66 -54 78 -88 74 L -84 96 C -42 104 4 92 38 72 Z"
-                fill="#8daac6"
-                stroke="#587492"
-                strokeWidth="2.6"
-              />
-              {/* Open Paperback Book 《散文集》 */}
+              <path d="M 18 46 C -16 66 -54 78 -88 74 L -84 96 C -42 104 4 92 38 72 Z" fill="#8daac6" stroke="#587492" strokeWidth="2.6" />
               <g transform="translate(-118, 66) rotate(-14)">
                 <path d="M -62 -28 Q -30 -40 0 -24 Q 30 -40 62 -28 L 56 36 Q 28 24 0 38 Q -28 24 -56 36 Z" fill="#fffdf6" stroke="#c89e64" strokeWidth="3.2" />
                 <line x1="0" y1="-24" x2="0" y2="38" stroke="#c89e64" strokeWidth="2.5" />
@@ -364,193 +326,24 @@ export const Ep10Scene5Breakthrough: React.FC = () => {
               <circle cx="-78" cy="84" r="13" fill="#f9d7bc" stroke="#c89674" strokeWidth="2.2" />
             </g>
 
-            {/* Warm Cream Blanket draped comfortably over lap */}
-            <path
-              d="M 48 188 C 130 144 330 132 518 144 C 594 148 660 156 712 164 L 708 252 L 42 252 Z"
-              fill="#fff7e8"
-              stroke="#d6ba90"
-              strokeWidth="3.5"
-            />
+            <path d="M 48 188 C 130 144 330 132 518 144 C 594 148 660 156 712 164 L 708 252 L 42 252 Z" fill="#fff7e8" stroke="#d6ba90" strokeWidth="3.5" />
             <path d="M 164 182 Q 320 202 520 178" fill="none" stroke="#e4cda8" strokeWidth="3.2" strokeLinecap="round" />
           </g>
 
-          {/* NIGHTSTAND WITH LIT HONEY LAMP (Clock peacefully dimmed out of mind!) */}
+          {/* NIGHTSTAND WITH LIT HONEY LAMP */}
           <g transform="translate(1524, 536)">
             <ellipse cx="0" cy="308" rx="146" ry="18" fill="rgba(96, 68, 36, 0.16)" />
             <rect x="-128" y="64" width="256" height="226" rx="14" fill="url(#ep10-warm-wood)" stroke="#68482c" strokeWidth="3.5" />
             <rect x="-106" y="88" width="212" height="78" rx="8" fill="#c29468" stroke="#7d5938" strokeWidth="2.4" />
             <rect x="-106" y="182" width="212" height="84" rx="8" fill="#c29468" stroke="#7d5938" strokeWidth="2.4" />
-
-            {/* GLOWING WARM HONEY TABLE LAMP! */}
             <rect x="-24" y="-8" width="48" height="72" rx="12" fill="#e6cfa8" stroke="#ad8654" strokeWidth="2.6" />
-            <path
-              d="M -60 -8 L 60 -8 L 42 -106 L -42 -106 Z"
-              fill={lampOn > 0.2 ? '#fff4c6' : '#f2eadc'}
-              stroke="#d4963a"
-              strokeWidth="3.5"
-            />
-            {/* Warm steaming cup of chamomile tea on nightstand */}
+            <path d="M -60 -8 L 60 -8 L 42 -106 L -42 -106 Z" fill={lampOn > 0.2 ? '#fff4c6' : '#f2eadc'} stroke="#d4963a" strokeWidth="3.5" />
             <rect x="-102" y="24" width="38" height="40" rx="7" fill="#e29842" stroke="#9e5e18" strokeWidth="2.2" />
           </g>
 
-          {/* Soft Golden Rewind Ribbon Sweep on entry (fB 0..22) */}
           {fB < 24 && (
-            <rect
-              x={rewindSweep}
-              y="0"
-              width="260"
-              height="1080"
-              fill="rgba(255, 224, 140, 0.44)"
-              transform="skewX(-14)"
-            />
+            <rect x={rewindSweep} y="0" width="260" height="1080" fill="rgba(255, 224, 140, 0.44)" transform="skewX(-14)" />
           )}
-        </svg>
-      )}
-
-      {/* ===================================================================
-          SCENE 5C: SUNLIT CONFERENCE ROOM CALM SUCCESS & APPLAUSE! (f279..f412)
-         =================================================================== */}
-      {phase === '5C' && (
-        <svg
-          width="1920"
-          height="1080"
-          viewBox="0 0 1920 1080"
-          style={{ position: 'absolute', inset: 0, opacity: enter5C }}
-        >
-          <defs>
-            <linearGradient id="ep10-sun-glass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#fff7e2" />
-              <stop offset="100%" stopColor="#fcead0" />
-            </linearGradient>
-            <linearGradient id="ep10-sun-oak" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#efd8b2" />
-              <stop offset="100%" stopColor="#d8b27e" />
-            </linearGradient>
-          </defs>
-
-          {/* Sunlit Glass Windows (Warm Golden Daylight!) */}
-          <g opacity="0.95">
-            {[1010, 1310, 1610].map((wx, idx) => (
-              <g key={idx}>
-                <rect x={wx} y="92" width="256" height="510" rx="8" fill="url(#ep10-sun-glass)" stroke="#d6b482" strokeWidth="5" />
-                <rect x={wx + 22} y="370" width="60" height="226" fill="#f2dfc0" />
-                <rect x={wx + 100} y="310" width="72" height="286" fill="#ead0a6" />
-                <rect x={wx + 186} y="395" width="52" height="201" fill="#f2dfc0" />
-                <line x1={wx} y1="335" x2={wx + 256} y2="335" stroke="#d6b482" strokeWidth="4.5" />
-              </g>
-            ))}
-          </g>
-
-          {/* Warm Hardwood Floor */}
-          <rect x="0" y="756" width="1920" height="324" fill="#ead8b9" />
-          <line x1="0" y1="756" x2="1920" y2="756" stroke="#c8a878" strokeWidth="4" />
-
-          {/* SAME PROJECTION SCREEN — NOW GLOWING WITH RISING GOLDEN TREND! */}
-          <g transform="translate(124, 128)">
-            <rect x="-12" y="-16" width="764" height="20" rx="6" fill="#a88860" />
-            <rect x="0" y="4" width="740" height="440" rx="8" fill="#fffdf9" stroke="#d4aa70" strokeWidth="5" />
-            <rect x="0" y="4" width="740" height="64" rx="6" fill="#fcf3e2" />
-            <text x="38" y="47" fontFamily="var(--font-sans)" fontWeight="800" fontSize="28" fill="#5e3e1c" letterSpacing="2">
-              Q4 季度复盘与年度增长汇报
-            </text>
-            <line x1="56" y1="376" x2="684" y2="376" stroke="#d6bc96" strokeWidth="3.5" />
-            {[
-              { x: 108, h: 110, c: '#ebd09e' },
-              { x: 224, h: 162, c: '#e6bc74' },
-              { x: 340, h: 144, c: '#e6bc74' },
-              { x: 456, h: 215, c: '#df9d40' },
-              { x: 572, h: 268, c: '#d47c18' },
-            ].map((b, i) => (
-              <rect key={i} x={b.x} y={376 - b.h} width="66" height={b.h} rx="8" fill={b.c} />
-            ))}
-            {/* Smooth rising golden line across bars */}
-            <path
-              d="M 140 256 L 256 202 L 372 218 L 488 150 L 604 96"
-              fill="none"
-              stroke="#c4660c"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </g>
-
-          {/* CHEN MO PRESENTING CALMLY & CONFIDENTLY! */}
-          <ChenMoCharacter
-            x={754}
-            y={604}
-            scale={1.16}
-            mood="confident_present"
-            frame={frame}
-          />
-
-          {/* Subtle Golden Positive Anchor Callout — Generous 364px pill cleanly framed! */}
-          <g transform="translate(768, 326)">
-            <rect
-              x="-182"
-              y="-36"
-              width="364"
-              height="70"
-              rx="35"
-              fill="#fff8e8"
-              stroke="#d68422"
-              strokeWidth="3.5"
-            />
-            <text
-              x="0"
-              y="12"
-              textAnchor="middle"
-              fontFamily="var(--font-serif)"
-              fontWeight="900"
-              fontSize="34"
-              fill="#a8560c"
-              letterSpacing="2"
-            >
-              专注讲好第一句 ✓
-            </text>
-          </g>
-
-          {/* THREE COLLEAGUES SMILING & APPLAUDING WARMLY! */}
-          <SeatedAudienceMember
-            x={1156}
-            y={592}
-            scale={1.12}
-            variant="manager"
-            state={isApplauding ? 'smiling_applause' : 'watching_concerned'}
-            frame={frame}
-          />
-          <SeatedAudienceMember
-            x={1396}
-            y={592}
-            scale={1.12}
-            variant="woman"
-            state={isApplauding ? 'smiling_applause' : 'watching_concerned'}
-            frame={frame}
-          />
-          <SeatedAudienceMember
-            x={1636}
-            y={592}
-            scale={1.12}
-            variant="colleague"
-            state={isApplauding ? 'smiling_applause' : 'watching_concerned'}
-            frame={frame}
-          />
-
-          {/* SUNLIT OAK CONFERENCE TABLE */}
-          <g transform="translate(1036, 650)">
-            <rect x="46" y="34" width="22" height="190" rx="5" fill="#9c7348" />
-            <rect x="742" y="34" width="22" height="190" rx="5" fill="#9c7348" />
-            <rect x="0" y="0" width="810" height="36" rx="10" fill="url(#ep10-sun-oak)" stroke="#b68a54" strokeWidth="3.5" />
-            <g transform="translate(120, -44)">
-              <rect x="-46" y="0" width="92" height="44" rx="6" fill="#465464" stroke="#2c3642" strokeWidth="2.5" />
-              <rect x="-56" y="40" width="112" height="6" rx="3" fill="#708092" />
-            </g>
-            <g transform="translate(366, -44)">
-              <rect x="-46" y="0" width="92" height="44" rx="6" fill="#526273" stroke="#2c3642" strokeWidth="2.5" />
-              <rect x="-56" y="40" width="112" height="6" rx="3" fill="#7c8c9e" />
-            </g>
-            <rect x="242" y="-30" width="22" height="30" rx="4" fill="#e6f4fc" stroke="#96b6ce" strokeWidth="2" />
-            <rect x="520" y="-12" width="84" height="12" rx="3" fill="#fffdf8" stroke="#ccb898" strokeWidth="2" />
-          </g>
         </svg>
       )}
     </AbsoluteFill>
