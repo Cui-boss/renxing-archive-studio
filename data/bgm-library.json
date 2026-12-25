@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-25",
   "defaultTrackId": "midnight_plucked_trap",
-  "note": "按用户明确偏好：自第 08 期起及后续所有视频均默认固定采用 midnight_plucked_trap（暗夜拨弦反转Trap，干净纯音乐，支持 2.8s 强钩子 + 16.65s 高能 Drop）。",
+  "note": "按用户明确偏好：后续所有视频默认固定采用 midnight_plucked_trap（暗夜拨弦反转Trap，干净纯音乐）；自第 11 期起默认精剪为 50s 左右黄金紧凑片长（推荐 51.35s / 1541帧，精准踩 2.8s 钩子切卡、16.65s Drop、41.05s 破局与 49.15s 收束），拟音进一步下调至 BGM 的 0.55x-0.68x（推荐 0.62x）轻柔点缀。",
   "tracks": [
     {
       "id": "ep4_classic_drop",
@@ -68,7 +68,9 @@
         9,
         10
       ],
-      "notes": "用户指定常驻默认 BGM！干净纯音乐，支持直接叠加高饱满 1:1 拟音；标准片长 69.80s（2094帧 @ 30fps），精准踩点 2.8s 钩子切卡、16.65s Drop、41.05s 破局与 65.25s 温暖低音终幕。"
+      "notes": "用户指定常驻默认 BGM！干净纯音乐；自第 11 期起标准精剪片长 51.35s（1541帧 @ 30fps，精准踩点 2.8s 钩子切卡、16.65s Drop、41.05s 破局与 49.15s 收束 + 2.20s 结尾档案卡），拟音柔和控制在 BGM 0.62x。",
+      "recommendedClipSec": 51.35,
+      "recommendedClipFrames30fps": 1541
     }
   ]
 }
