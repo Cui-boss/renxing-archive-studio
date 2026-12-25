@@ -15,7 +15,9 @@ export type CoverMotif =
   | 'clockwork_gear'
   | 'cat_doorway'
   | 'cobra_coin'
-  | 'bystander_beam';
+  | 'bystander_beam'
+  | 'gain_loss_stairs'
+  | 'forbidden_bell';
 
 export interface DouyinCoverProps {
   series?: string;
@@ -697,6 +699,199 @@ const CoverMotifArtwork: React.FC<{
           {/* Subtle floating top focus-lock ring above the illuminated hero */}
           <circle cx="320" cy="76" r="24" fill="none" stroke={accentHex} strokeWidth="2.2" strokeDasharray="6 5" opacity="0.82" />
           <line x1="320" y1="36" x2="320" y2="52" stroke="#fff2ca" strokeWidth="2.2" strokeLinecap="round" opacity="0.88" />
+        </g>
+      )}
+
+      {motif === 'gain_loss_stairs' && (
+        <g>
+          {/* Architectural drafting rings & subtle horizontal baseline grid */}
+          <circle cx="320" cy="216" r="172" fill="none" stroke={accentHex} strokeOpacity="0.18" strokeWidth="1.4" strokeDasharray="6 8" />
+          <line x1="94" y1="354" x2="546" y2="354" stroke={accentHex} strokeOpacity="0.40" strokeWidth="2" />
+          <line x1="94" y1="240" x2="546" y2="240" stroke={accentHex} strokeOpacity="0.14" strokeWidth="1.2" strokeDasharray="6 8" />
+          <line x1="94" y1="130" x2="546" y2="130" stroke={accentHex} strokeOpacity="0.14" strokeWidth="1.2" strokeDasharray="6 8" />
+
+          {/* LEFT CONTRAST: High-Start Sudden Crimson Cliff Plunge (Loss) */}
+          <path
+            d="M 118 148 L 214 148 C 236 148 248 158 260 198 L 292 318"
+            fill="none"
+            stroke="#c94b4b"
+            strokeOpacity="0.78"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            strokeDasharray="9 7"
+          />
+          <circle cx="118" cy="148" r="8" fill="#180d0d" stroke="#d95f5f" strokeWidth="2.4" />
+          <circle cx="292" cy="318" r="9" fill="#c94b4b" opacity="0.92" />
+          {/* Subtle dim cracked cold orb beneath plunge */}
+          <circle cx="292" cy="318" r="22" fill="none" stroke="#c94b4b" strokeOpacity="0.34" strokeWidth="1.5" />
+
+          {/* RIGHT HERO: Four Sculpted Black-Gold Escalating Warmth Pillars (Aronson Gain!) */}
+          {[
+            { x: 256, y: 294, h: 60, op: 0.42 },
+            { x: 320, y: 248, h: 106, op: 0.62 },
+            { x: 384, y: 196, h: 158, op: 0.80 },
+            { x: 448, y: 138, h: 216, op: 1.0 },
+          ].map((b, idx) => (
+            <g key={idx}>
+              <rect
+                x={b.x}
+                y={b.y}
+                width="46"
+                height={b.h}
+                rx="6"
+                fill={idx === 3 ? '#2c1c07' : '#15110a'}
+                stroke={accentHex}
+                strokeOpacity={b.op}
+                strokeWidth={idx === 3 ? 2.8 : 2}
+              />
+              <line
+                x1={b.x + 8}
+                y1={b.y + 8}
+                x2={b.x + 38}
+                y2={b.y + 8}
+                stroke="#fff0be"
+                strokeOpacity={b.op * 0.75}
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            </g>
+          ))}
+
+          {/* Molten-Gold Ascending Warmth Arc Sweeping Upward to the Crown Orb */}
+          <path
+            d="M 278 278 Q 368 232 470 96"
+            fill="none"
+            stroke="#ffe6a2"
+            strokeWidth="3.6"
+            strokeLinecap="round"
+            filter={`url(#${uid}-blur)`}
+          />
+          {/* Radiant Floating Warm Tangerine-Gold Crown Sun Orb Above Highest Step! */}
+          <circle cx="471" cy="84" r="36" fill={accentHex} opacity="0.28" filter={`url(#${uid}-blur)`} />
+          <circle cx="471" cy="84" r="20" fill={accentHex} stroke="#fff7df" strokeWidth="2.6" />
+          <circle cx="465" cy="78" r="6" fill="#fffdf4" opacity="0.88" />
+        </g>
+      )}
+
+      {motif === 'forbidden_bell' && (
+        <g>
+          {/* Architectural ambient radial halo behind sculpted brass experiment bell */}
+          <circle cx="320" cy="222" r="176" fill={`url(#${uid}-glow)`} />
+          <circle cx="320" cy="222" r="154" fill="none" stroke={accentHex} strokeOpacity="0.20" strokeWidth="1.5" strokeDasharray="7 8" />
+
+          {/* Fractured Crimson-Gold Prohibition Ring (Attempted Thought Suppression Breaking Open!) */}
+          <circle
+            cx="320"
+            cy="214"
+            r="116"
+            fill="none"
+            stroke="#c94b4b"
+            strokeOpacity="0.68"
+            strokeWidth="4.2"
+            strokeDasharray="110 26 70 24 140 30"
+          />
+          {/* Subtle fractured diagonal slash */}
+          <line
+            x1="234"
+            y1="130"
+            x2="288"
+            y2="184"
+            stroke="#c94b4b"
+            strokeOpacity="0.58"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+          <line
+            x1="354"
+            y1="250"
+            x2="404"
+            y2="300"
+            stroke="#c94b4b"
+            strokeOpacity="0.58"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+
+          {/* Expanding Molten-Gold Acoustic Rebound Ripples Above Bell */}
+          <path
+            d="M 218 128 Q 320 56 422 128"
+            fill="none"
+            stroke={accentHex}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            opacity="0.72"
+            filter={`url(#${uid}-blur)`}
+          />
+          <path
+            d="M 248 152 Q 320 96 392 152"
+            fill="none"
+            stroke="#fff0be"
+            strokeWidth="3.4"
+            strokeLinecap="round"
+            opacity="0.92"
+          />
+          <path
+            d="M 192 104 Q 320 22 448 104"
+            fill="none"
+            stroke={accentHex}
+            strokeWidth="2"
+            strokeDasharray="8 8"
+            strokeLinecap="round"
+            opacity="0.46"
+          />
+
+          {/* Sculpted Black-Gold 1987 Brass Service Desk Bell */}
+          <g transform="translate(320, 256)">
+            {/* Glowing plunger cap & stem */}
+            <rect x="-7" y="-108" width="14" height="22" fill={accentHex} opacity="0.85" />
+            <rect x="-28" y="-118" width="56" height="14" rx="7" fill="#2c1d08" stroke="#ffeaad" strokeWidth="2.8" />
+            <circle cx="0" cy="-112" r="22" fill={accentHex} opacity="0.24" filter={`url(#${uid}-blur)`} />
+
+            {/* Bell dome silhouette filled with obsidian-gold depth & bright rim light */}
+            <path
+              d="M -98 34 C -98 -44 -56 -88 0 -88 C 56 -88 98 -44 98 34 Z"
+              fill="#191208"
+              stroke={accentHex}
+              strokeWidth="3.8"
+            />
+            {/* Inner dome luminous reflection */}
+            <path
+              d="M -68 18 C -62 -32 -36 -60 -8 -68"
+              fill="none"
+              stroke="#fff4cf"
+              strokeWidth="4.8"
+              strokeLinecap="round"
+              opacity="0.88"
+            />
+            <path
+              d="M 68 18 C 62 -28 38 -56 12 -64"
+              fill="none"
+              stroke={accentHex}
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              opacity="0.58"
+            />
+
+            {/* Flared lower brass collar & sculpted plinth */}
+            <path
+              d="M -108 38 C -108 26 -92 26 0 26 C 92 26 108 26 108 38 L 108 46 L -108 46 Z"
+              fill="#2c1d08"
+              stroke={accentHex}
+              strokeWidth="2.8"
+            />
+            <rect
+              x="-122"
+              y="46"
+              width="244"
+              height="20"
+              rx="10"
+              fill="#120c05"
+              stroke={accentHex}
+              strokeOpacity="0.88"
+              strokeWidth="2.6"
+            />
+            <line x1="-102" y1="54" x2="102" y2="54" stroke="#ffeab0" strokeOpacity="0.52" strokeWidth="2" strokeLinecap="round" />
+          </g>
         </g>
       )}
 

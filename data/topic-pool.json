@@ -211,6 +211,63 @@
       ],
       "coverMotif": "bystander_beam",
       "episodeDir": "episodes/ep08_旁观者效应"
+    },
+    {
+      "episode": 9,
+      "episodeLabel": "第 09 期",
+      "id": "aronson-effect",
+      "title": "阿伦森效应",
+      "enTitle": "ARONSON EFFECT",
+      "tag": "人心落差 · 关系升温",
+      "publishedAt": "2026-12-24",
+      "bgmId": "midnight_plucked_trap",
+      "openingMode": "pure_typography_2.8s_hook_then_cards",
+      "verifiedSource": "Elliot Aronson & Darwyn E. Linder（1965）· Journal of Experimental Social Psychology, 1(2), 156–171（经典得失吸引力实验，量表 -10 至 +10：先贬后褒 +7.67 最高，全程褒奖 +6.42，全程贬低 +2.52，先褒后贬 +0.87 垫底）",
+      "usedVisualMotifs": [
+        "pure_editorial_99_vs_100_typography_hook",
+        "bright_ivory_gold_5cards_aronson_crest",
+        "sunlit_office_99days_hot_soy_milk_breakfast",
+        "cool_slate_day100_fever_empty_cup_whisper_waves",
+        "drop_dual_warmth_curves_minus20_vs_plus25",
+        "classic_1965_four_bar_gain_loss_proof",
+        "post_rain_arched_window_senior_tangerine_candy",
+        "living_room_100pct_overflowing_teacup",
+        "golden_rewind_70pct_boundary_and_late_coffee",
+        "sunlit_dual_playbooks_baseline_and_escalation",
+        "golden_hour_terrace_mug_clink_finale",
+        "end_2sec_pause_to_read_archive_card"
+      ],
+      "coverMotif": "gain_loss_stairs",
+      "episodeDir": "episodes/ep09_阿伦森效应"
+    },
+    {
+      "episode": 10,
+      "episodeLabel": "第 10 期",
+      "id": "white-bear-effect",
+      "title": "白熊效应",
+      "enTitle": "WHITE BEAR EFFECT",
+      "tag": "反内耗 · 心理反噬",
+      "publishedAt": "2026-12-25",
+      "bgmId": "midnight_plucked_trap",
+      "openingMode": "pure_typography_2.8s_hook_then_cards",
+      "verifiedSource": "Daniel M. Wegner, David J. Schneider, Samuel R. Carter & Teri L. White（1987）· Journal of Personality and Social Psychology, 53(1), 5–13（经典五分钟白熊按铃抑制实验与反弹效应实证，实验二证实单一专注替代目标可缓解反弹）；Daniel M. Wegner（1994）· Psychological Review, 101(1), 34–52（讽刺过程理论）",
+      "usedVisualMotifs": [
+        "pure_editorial_dont_want_typography_hook",
+        "bright_ivory_gold_5cards_forbidden_bell_crest",
+        "moonlit_bedroom_insomnia_0015_to_0410_clock",
+        "sunlit_glass_conference_room_presentation_freeze",
+        "drop_dual_system_brain_monitor_radar_loop",
+        "classic_1987_brass_desk_bell_tape_recorder_proof",
+        "afternoon_oak_cafe_desk_phone_flip_empty_chat",
+        "split_negative_jagged_vs_positive_calm_wave",
+        "golden_rewind_warm_lamp_paperback_reading",
+        "sunlit_conference_room_calm_success_applause",
+        "sunlit_dual_playbooks_replace_and_allow",
+        "sunlit_window_breeze_curtain_water_aphorism_finale",
+        "end_2sec_pause_to_read_archive_card"
+      ],
+      "coverMotif": "forbidden_bell",
+      "episodeDir": "episodes/ep10_白熊效应"
     }
   ],
   "backlog": [
@@ -401,23 +458,6 @@
       "addedAt": "2026-12-22"
     },
     {
-      "id": "aronson-effect",
-      "title": "阿伦森效应",
-      "enTitle": "ARONSON EFFECT",
-      "tag": "人心落差 · 关系升温",
-      "summary": "为什么一直对你百依百顺的人，偶尔一次没顺你意就让人瞬间心寒；而平时克制慢热的人，偶尔真诚夸你一句却让你感动很久？因为大脑衡量好感看的不是绝对值，而是“先抑后扬”的增量落差。",
-      "viralHook": "一针见血解释“为什么老好人最容易吃亏 / 斗米恩升米仇”和“慢热给颗糖为什么最上头”，职场、恋爱、友情全员破防共鸣，评论区天然引发故事接龙。",
-      "customVisualMetaphors": [
-        "明亮暖昼办公室与茶水间：天天顺手帮所有人带早餐的老好人同事，唯独一天累倒没带，周围人瞬间冷晴灰蓝变脸抱怨",
-        "同一阳光走廊：平时不苟言笑的前辈/朋友认真停下脚步轻声肯定并递上一颗糖，暖阳蜜糖金光晕瞬间铺满整个画面",
-        "人物故事收尾对比：守住温和底线、把惊喜与赞美留给慢慢升温的时刻，告别一次性透支好感的讨好内耗"
-      ],
-      "verifiedSource": "Elliot Aronson & Darwyn E. Linder（1965）· Journal of Experimental Social Psychology, 1(2), 156–171（经典得失吸引力实验：评价由负转正获得的好感最高，由正转负跌至最低）",
-      "suggestedCoverMotif": "lamp_table",
-      "status": "backlog",
-      "addedAt": "2026-12-23"
-    },
-    {
       "id": "chameleon-effect",
       "title": "变色龙效应",
       "enTitle": "CHAMELEON EFFECT",
@@ -431,22 +471,6 @@
       ],
       "verifiedSource": "Tanya L. Chartrand & John A. Bargh（1999）· Journal of Personality and Social Psychology, 76(6), 893–910（经典变色龙效应实验：自然无意识的肢体同步显著提升互动融洽度与好感）",
       "suggestedCoverMotif": "lamp_table",
-      "status": "backlog",
-      "addedAt": "2026-12-23"
-    },
-    {
-      "id": "white-bear-effect",
-      "title": "白熊效应",
-      "enTitle": "WHITE BEAR EFFECT",
-      "tag": "反向失控 · 反内耗",
-      "summary": "现在立刻命令自己“3 秒内千万别想一只白熊”——大脑反而瞬间被白熊霸屏。失眠时越逼自己快睡越清醒、越想忘掉一个人越满脑子都是TA，都是因为你越用力压抑，大脑的“检查员”越在疯狂提醒你别忘了它。",
-      "viralHook": "开场 2 秒直接拿观众大脑做现场互动实验，瞬间破防留存拉满！精准戳中失眠、忘不掉前任、面试越怕出错越嘴瓢三大全民痛点。",
-      "customVisualMetaphors": [
-        "明亮卧室内主角死命闭眼默念“别想白熊”，一只毛茸茸的实体大白熊却噗通坐上床尾，越推它越胖越大、跟着挤进早餐桌和工位",
-        "倒带换解法：主角不再死扛硬推，而是自然拉开窗帘把注意力交给窗外飞过的红色纸飞机/专注小事，身边那只巨型白熊瞬间缩成小团子自己走开"
-      ],
-      "verifiedSource": "Daniel M. Wegner, David J. Schneider, Samuel R. Carter & Teri White（1987）· Journal of Personality and Social Psychology, 53(1), 5–13（经典白熊思维抑制实验，提出“讽刺过程理论”）",
-      "suggestedCoverMotif": "moon_window",
       "status": "backlog",
       "addedAt": "2026-12-23"
     },
@@ -564,6 +588,74 @@
       "suggestedCoverMotif": "cards_gold",
       "status": "backlog",
       "addedAt": "2026-12-24"
+    },
+    {
+      "id": "foot-in-the-door-effect",
+      "title": "登门槛效应",
+      "enTitle": "FOOT-IN-THE-DOOR EFFECT",
+      "tag": "社交攻防 · 步步破冰",
+      "summary": "直接向人提一个大要求，八成被一口回绝；但只要先请对方顺手帮一个小到不好意思拒绝的小忙，之后再提真正的大请求，对方为了维持“我是一个乐于助人的人”的自我认知一致，同意率会飙升 4 倍以上。",
+      "viralHook": "双向超实用！既是职场协作、约喜欢的人、谈合作的温和破冰法，也是一眼识破“免费小样、软磨硬泡、职场步步甩锅”的防套路指南，收藏转发欲极高。",
+      "customVisualMetaphors": [
+        "明亮阳光社区前院复刻 1966 斯坦福经典实验：直接扛着巨型丑牌子上门请求立院前仅 17% 同意（微笑关门）；先请对方在窗边贴一张迷你小贴纸，两周后再提同一大请求同意率飙升至 76%",
+        "暖昼办公室喜剧升级剧：同事先笑眯眯请求“顺手帮我看两行字”→“顺手调下格式”→“顺手帮我把整份方案做了吧”，桌面文件在冷晴灰蓝里越堆越高",
+        "倒带破局与攻防双解：正向用于拆解大目标温和破冰，反向用一句微笑而清晰的边界线挡住得寸进尺的步步加码"
+      ],
+      "verifiedSource": "Jonathan L. Freedman & Scott C. Fraser（1966）· Journal of Personality and Social Psychology, 4(2), 195–202（斯坦福大学田野实验：直接提大请求同意率 17% vs 先同意小请求后飙升至 76%）",
+      "suggestedCoverMotif": "elevator_doors",
+      "status": "backlog",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "endowment-effect",
+      "title": "禀赋效应",
+      "enTitle": "ENDOWMENT EFFECT",
+      "tag": "诺奖真相 · 拥有即上头",
+      "summary": "同一只普通的马克杯，还没买时你只愿出 $2.87；可只要被放进你手里成为“你的杯子”，转头别人出 $7.12 你才肯卖。人最割舍不下的往往不是它有多好，而是“我已经拥有它了”。",
+      "viralHook": "诺贝尔经济学奖经典实验 + 一刀戳破“7 天免费试用为什么舍不得退订、闲置旧物为什么扔不掉、变质感情为什么拖着不分”三大全民痛点，既好笑又清醒。",
+      "customVisualMetaphors": [
+        "明亮校园市集复刻 1990 诺奖马克杯实验：同一只素白马克杯，刚递入“拥有者”掌心就自动镀上暖杏金滤镜标价 $7.12，而对面“买方”眼中的普通杯子只愿出 $2.87",
+        "暖昼客厅三连日常小剧场：手机弹窗“免费试用 7 天”倒计时结束却舍不得取消、塞满衣柜却挂着滤镜舍不得清的旧物、明明消耗彼此却因“在一起很久了”迟迟放不下的手",
+        "清醒破局换框法：把物品轻轻放回桌面退后一步问自己“如果今天我还没拥有它，还会花同样的代价去换吗？”，滤镜瞬间消散、暖阳清朗回归"
+      ],
+      "verifiedSource": "Daniel Kahneman, Jack L. Knetsch & Richard H. Thaler（1990）· Journal of Political Economy, 98(6), 1325–1348（经典大学马克杯实验：拥有者中位卖价 $7.12 vs 买方中位出价 $2.87）；损失厌恶理论基础：Kahneman & Tversky（1979）",
+      "suggestedCoverMotif": "lamp_table",
+      "status": "backlog",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "anchoring-effect",
+      "title": "锚定效应",
+      "enTitle": "ANCHORING EFFECT",
+      "tag": "诺奖博弈 · 先手定价",
+      "summary": "买东西砍价、面试谈薪、看餐厅菜单时，大脑最先听到的那个数字就像一颗扔进心底的隐形铁锚——哪怕它完全荒谬随机，也会悄悄锁死你后面的所有判断区间。",
+      "viralHook": "从餐厅为什么故意放一道 888 元天价菜，到面试谈薪/二手砍价谁先开口谁定生死，每一秒都是普通人立刻能省钱、能涨薪的实用人心博弈术。",
+      "customVisualMetaphors": [
+        "明亮周末市集与阳光餐厅：摊主微笑先亮出 800 元吊牌、菜单顶栏赫然印着 888 元镇店菜，一颗暖铜数字锚坠入主角视线，原本 260 元的标价瞬间被映出“超划算”金光",
+        "1974 经典幸运转盘教室实景：同一道“联合国非洲国家占比”提问，转盘停在 10 的学生估出 25%，停在 65 的学生估出 45%",
+        "倒带破局与职场谈薪：主角面对对方先抛出的低薪锚，微笑轻轻“剪断锚绳”清零重报自己锚点，阳光面试室天平稳稳回正"
+      ],
+      "verifiedSource": "Amos Tversky & Daniel Kahneman（1974）· Science, 185(4157), 1124–1131（经典幸运转盘实验：随机停在 10 时估算中位数 25%，停在 65 时飙升至 45%）",
+      "suggestedCoverMotif": "anchor_dawn",
+      "status": "backlog",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "halo-effect",
+      "title": "光环效应",
+      "enTitle": "HALO EFFECT",
+      "tag": "第一印象 · 识人避坑",
+      "summary": "只要一个人在某一个显眼点上惊艳了你（体面穿搭、从容微笑或亮眼头衔），大脑就会顺手给TA全身镀上一层暖金滤镜，连TA的普通甚至缺点都自动美化；反之一处冷漠邋遢，也会把TA所有努力全盘抹黑。",
+      "viralHook": "面试前 30 秒、相亲初见、职场汇报全通杀！既教你用一个干净细节撬动全场高分滤镜，又提醒别被渣人/画饼老板的“局部光环”蒙蔽双眼。",
+      "customVisualMetaphors": [
+        "明亮玻璃会议室 / 午后咖啡馆双版本人物对照：同一个人说同一句话、带同一口音，A 版本整洁微笑主动递水瞬间周身绽开暖杏金光环，对方笔记全是加分项；B 版本迟到皱衣冷脸，对方眼里同一句口音瞬间变成冷晴灰蓝刺耳噪点",
+        "1977 经典讲师访谈实验对照条：热情版 vs 冷漠版同一人外貌、口音、举止评价全盘反转，受试者却坚称“我绝对很客观”",
+        "倒带清醒法：对己抓住前 30 秒关键亮点，对人学会“关掉滤镜逐条拆看事实”"
+      ],
+      "verifiedSource": "Edward L. Thorndike（1920）· Journal of Applied Psychology, 4(1), 25–29；Richard E. Nisbett & Timothy D. Wilson（1977）· Journal of Personality and Social Psychology, 35(4), 250–256（讲师访谈实验：证明整体好恶会无意识篡改对客观特征的评价）",
+      "suggestedCoverMotif": "glowing_eyes",
+      "status": "backlog",
+      "addedAt": "2026-12-25"
     }
   ]
 }

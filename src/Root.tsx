@@ -15,6 +15,10 @@ import { Ep07Video } from './ep07/Ep07Video';
 import { EP07_DURATION_IN_FRAMES, EP07_FPS, EP07_HEIGHT, EP07_WIDTH } from './ep07/timeline';
 import { Ep08Video } from './ep08/Ep08Video';
 import { EP08_DURATION_IN_FRAMES, EP08_FPS, EP08_HEIGHT, EP08_WIDTH } from './ep08/timeline';
+import { Ep09Video } from './ep09/Ep09Video';
+import { EP09_DURATION_IN_FRAMES, EP09_FPS, EP09_HEIGHT, EP09_WIDTH } from './ep09/timeline';
+import { Ep10Video } from './ep10/Ep10Video';
+import { EP10_DURATION_IN_FRAMES, EP10_FPS, EP10_HEIGHT, EP10_WIDTH } from './ep10/timeline';
 import { DouyinCover, DouyinCoverProps } from './components/DouyinCover';
 import { DouyinProfilePreview } from './components/DouyinProfilePreview';
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from './timeline';
@@ -113,6 +117,26 @@ export const RemotionRoot: React.FC = () => {
         fps={EP08_FPS}
         width={EP08_WIDTH}
         height={EP08_HEIGHT}
+        defaultProps={{ includeAudio: true }}
+      />
+
+      <Composition
+        id="Ep09AronsonEffect"
+        component={Ep09Video}
+        durationInFrames={EP09_DURATION_IN_FRAMES}
+        fps={EP09_FPS}
+        width={EP09_WIDTH}
+        height={EP09_HEIGHT}
+        defaultProps={{ includeAudio: true }}
+      />
+
+      <Composition
+        id="Ep10WhiteBearEffect"
+        component={Ep10Video}
+        durationInFrames={EP10_DURATION_IN_FRAMES}
+        fps={EP10_FPS}
+        width={EP10_WIDTH}
+        height={EP10_HEIGHT}
         defaultProps={{ includeAudio: true }}
       />
 

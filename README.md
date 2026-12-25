@@ -31,7 +31,7 @@
 
 ---
 
-## 二、已更新剧集一览（共 8 期）
+## 二、已更新剧集一览（共 10 期）
 
 | 期数 | 片名 | 英文标题 | 核心标签 | 本期专属原创视觉意象 | 封面图腾 | Composition ID | 更新日期 | 发布文案 |
 |---|---|---|---|---|---|---|---|---|
@@ -43,8 +43,10 @@
 | **第 06 期** | **踢猫效应** | `KICK THE CAT EFFECT` | 情绪传递 · 亲密关系 | 全片明亮暖昼插画首作：写字楼训斥→餐桌冷脸→书桌发火→踢开小橘猫五人全景多米诺链、玄关 3 秒深呼吸金色倒带、结尾 2.2s 档案注脚卡 | `cat_doorway` | `Ep06KickTheCatEffect` | 2026-12-22 | [publish.md](./episodes/ep06_踢猫效应/publish.md) |
 | **第 07 期** | **眼镜蛇效应** | `COBRA EFFECT` | 人性钻空子 · 逆向反噬 | 明亮德里悬赏捕蛇与私养蛇群喜剧、Drop 撕榜放蛇 128+ 暴涨、当代职场造 Bug 拿奖金 / 孩子哭闹换糖 / 冷战换礼物三幕喜剧、黄铜逆向激励天平与金色倒带 | `cobra_coin` | `Ep07CobraEffect` | 2026-12-23 | [publish.md](./episodes/ep07_眼镜蛇效应/publish.md) |
 | **第 08 期** | **旁观者效应** | `BYSTANDER EFFECT` | 第一视角 · 打破冷漠 | 纯排版杂志级高张力开场钩子、全程第一人称 POV 林荫街角摔倒（1 位路人伸手扶你 vs 6 人左右偷瞄僵持）、Drop 俯视 `100%` 光球碎成 `6×1/6`、1968 实验 `85% vs 31%`、第一视角 86 人工作群 `已读 68·0 回复`、伸手精准指向黄外套小哥 `100%` 金光破局与共享橘子暖阳终幕 | `bystander_beam` | `Ep08BystanderEffect` | 2026-12-24 | [publish.md](./episodes/ep08_旁观者效应/publish.md) |
+| **第 09 期** | **阿伦森效应** | `ARONSON EFFECT` | 人心落差 · 关系升温 | 纯排版「99 次 vs 第 100 次」强钩子、阳光工位 99 天带热早餐 vs 第 100 天发烧空手遭冷脸议论、Drop 红金双轨心温落差曲线（`-20` vs `+25`）、1965 得失实验四柱对比（`+7.67` vs `+0.87`）、雨后拱窗走廊慢热前辈递橘子糖、客厅 100% 满溢茶杯、41.05s 金色倒带 70 分底线设界与雪中送炭热咖啡、夕阳露台举杯暖阳终幕 | `gain_loss_stairs` | `Ep09AronsonEffect` | 2026-12-24 | [publish.md](./episodes/ep09_阿伦森效应/publish.md) |
+| **第 10 期** | **白熊效应** | `WHITE BEAR EFFECT` | 反内耗 · 心理反噬 | 纯排版「为什么越不想怎样，就偏偏越怎样？」强钩子、精细写实生活三幕（月光卧室失眠 00:15→04:10、阳光会议室汇报当场卡壳、午后咖啡桌手机反扣又翻开空聊天框）、Drop 大脑执行/监控双系统雷达反噬闭环、1987 韦格纳复古磁带机与黄铜桌铃反弹实验、41.05s 金色倒带暖灯读闲书与会议室从容获掌声、白纱窗台晴空暖阳终幕 | `forbidden_bell` | `Ep10WhiteBearEffect` | 2026-12-25 | [publish.md](./episodes/ep10_白熊效应/publish.md) |
 
-> **备选选题池**：[data/topic-pool.json](./data/topic-pool.json) 中另已沉淀 **21 个完成学术出处核验的候选爆款选题**（以谢代歉、抢先自曝、蔡格尼克效应、留面子效应、峰终定律、出丑效应、禁果效应、巴纳姆效应、达克效应、曝光效应、皮格马利翁效应、阿伦森效应、变色龙效应、白熊效应、螃蟹效应、吊桥效应、心理账户、破窗效应、刺猬法则、从众效应、狄德罗效应），随时可直接翻牌制作。
+> **备选选题池**：[data/topic-pool.json](./data/topic-pool.json) 中另已沉淀 **23 个完成学术出处核验的候选爆款选题**（以谢代歉、抢先自曝、蔡格尼克效应、留面子效应、峰终定律、出丑效应、禁果效应、巴纳姆效应、达克效应、曝光效应、皮格马利翁效应、变色龙效应、螃蟹效应、吊桥效应、心理账户、破窗效应、刺猬法则、从众效应、狄德罗效应、登门槛效应、禀赋效应、锚定效应、光环效应），随时可直接翻牌制作。
 
 ---
 
@@ -61,9 +63,9 @@ human-nature-law-video/
 ├── .agents/skills/renxing-archive-video/   # 项目级 AI 制作 SOP 技能、视觉/单轨阅读/混音铁律与文案模板
 ├── assets/bgm/                             # 轻量压缩后的 BGM 底轨库（常驻默认：midnight_plucked_trap.mp3）
 ├── data/
-│   ├── topic-pool.json                     # 已发布剧集台账（第 01–08 期）+ 21 个已核验备选选题池
+│   ├── topic-pool.json                     # 已发布剧集台账（第 01–10 期）+ 23 个已核验备选选题池
 │   └── bgm-library.json                    # BGM 节拍库（BPM / Drop 时间点 / 强拍网格 / 常驻配置）
-├── episodes/                               # 各期抖音发布配套文案包（ep01 ~ ep08）
+├── episodes/                               # 各期抖音发布配套文案包（ep01 ~ ep10）
 ├── public/                                 # 静态资源（平铺胶片颗粒 grain.png 与本地生成的混音轨）
 ├── scripts/
 │   ├── build-audio*.cjs                    # 各期 48kHz 程序化 Foley 拟音合成与混音脚本
@@ -78,6 +80,8 @@ human-nature-law-video/
 │   ├── ep06/                               # 第 06 期《踢猫效应》（明亮暖昼人物故事首作 + BrightCinemaChrome）
 │   ├── ep07/                               # 第 07 期《眼镜蛇效应》
 │   ├── ep08/                               # 第 08 期《旁观者效应》（第一人称 POV 沉浸叙事）
+│   ├── ep09/                               # 第 09 期《阿伦森效应》（明亮暖昼人物故事 + 0.85× 拟音黄金平衡）
+│   ├── ep10/                               # 第 10 期《白熊效应》（精细写实生活三幕 + 1987 黄铜桌铃实验）
 │   └── Root.tsx                            # Remotion 全剧集与封面 Composition 注册入口
 └── out/                                    # 本地渲染产物目录（MP4 / 封面 / 抽检静帧，已由 .gitignore 忽略）
 ```
@@ -150,7 +154,7 @@ node scripts/render-cover.cjs \
   --motif "bystander_beam" \
   --watermark "人性档案 Archive"
 ```
-可用内置暗黑黑金封面插画母题（共 12 种）：`moon_window` | `glowing_eyes` | `lamp_table` | `cards_gold` | `crowd_ignite` | `book_glow` | `anchor_dawn` | `elevator_doors` | `clockwork_gear` | `cat_doorway` | `cobra_coin` | `bystander_beam`。
+可用内置暗黑黑金封面插画母题（共 14 种）：`moon_window` | `glowing_eyes` | `lamp_table` | `cards_gold` | `crowd_ignite` | `book_glow` | `anchor_dawn` | `elevator_doors` | `clockwork_gear` | `cat_doorway` | `cobra_coin` | `bystander_beam` | `gain_loss_stairs` | `forbidden_bell`。
 
 ### 5. 新增纯音乐入库（如需扩展曲库）
 ```bash
